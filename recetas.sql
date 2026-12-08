@@ -208,6 +208,9 @@ grant execute on function public.proponer_cambio(text, text, text, jsonb, text, 
 grant execute on function public.cambios_pendientes() to anon, authenticated;
 grant execute on function public.ver_cambio(uuid, text) to anon, authenticated;
 grant execute on function public.resolver_cambio(uuid, text, boolean) to anon, authenticated;
+-- La función que manda el correo (avisar-cambio) lee las recetas y marca los cambios como avisados.
+grant select on public.recetas to service_role;
+grant select, update on public.recetas_cambios to service_role;
 
 -- 5. Fotos: carpeta pública "recetas" en Storage (máx. 8 MB, solo imágenes).
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
