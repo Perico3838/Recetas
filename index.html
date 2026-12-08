@@ -218,8 +218,13 @@ body.con-relojes { padding-bottom: 150px; }
 .photos img { width: 100%; height: auto; display: block; }
 .nophoto { color: var(--muted); }
 .recipe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.btn.whatsapp { display: inline-flex; align-items: center; gap: 6px; }
-.btn.whatsapp svg { flex: none; }
+.btn.compartir-btn { display: inline-flex; align-items: center; gap: 7px; }
+.btn.compartir-btn svg { flex: none; }
+.caja.compartir .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.caja.compartir .opciones .btn { justify-content: center; text-decoration: none; }
+.caja.compartir .copiar { display: flex; gap: 8px; margin-bottom: 14px; }
+.caja.compartir .copiar .input { flex: 1; min-width: 0; font-size: 13px; }
+.caja.compartir .form-actions { margin: 0; }
 .stamp { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
 /* Formulario */
@@ -331,7 +336,7 @@ footer.foot { padding: 30px var(--pad) 40px; display: flex; justify-content: spa
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="foot small muted"><span>Recetas de cocina familiares</span><span id="modo"></span></footer>
-<script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

@@ -277,7 +277,49 @@
   const ir = (vista, id) => { location.hash = enlace(vista, id); };
   const enMarco = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
-  const ICONO_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>';
+  const ICONO_COMPARTIR = '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+
+  // Compartir: en el móvil abre el menú del teléfono (WhatsApp, Telegram, correo, SMS…);
+  // donde no lo hay, una ventana con varias opciones y «Copiar enlace».
+  async function compartir(titulo, texto, url) {
+    if (navigator.share && !enMarco) {
+      try { await navigator.share({ title: titulo, text: texto, url: url }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const todo = texto + '\n' + url, c = encodeURIComponent;
+    const opciones = [
+      ['WhatsApp', 'https://wa.me/?text=' + c(todo)],
+      ['Telegram', 'https://t.me/share/url?url=' + c(url) + '&text=' + c(texto)],
+      ['Correo', 'mailto:?subject=' + c(titulo) + '&body=' + c(todo)],
+      ['SMS', 'sms:?&body=' + c(todo)],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + c(url)],
+      ['X (Twitter)', 'https://twitter.com/intent/tweet?text=' + c(texto) + '&url=' + c(url)]
+    ];
+    const d = document.createElement('div');
+    d.className = 'dialogo';
+    d.innerHTML = '<div class="caja compartir" role="dialog" aria-modal="true" aria-labelledby="dlg-c"><p id="dlg-c"></p>' +
+      '<div class="opciones">' + opciones.map(([n, u]) => '<a class="btn" target="_blank" rel="noopener" href="' + esc(u) + '">' + esc(n) + '</a>').join('') + '</div>' +
+      '<div class="copiar"><input class="input" readonly aria-label="Enlace"><button class="btn solid" type="button" data-copiar>Copiar enlace</button></div>' +
+      '<div class="form-actions"><button class="btn quiet" type="button" data-cerrar>Cerrar</button></div></div>';
+    d.querySelector('p').textContent = 'Compartir «' + titulo + '»';
+    const campo = d.querySelector('input'); campo.value = url;
+    const cerrar = () => { d.remove(); document.removeEventListener('keydown', tecla); };
+    const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
+    d.addEventListener('click', async (e) => {
+      if (e.target === d || e.target.closest('[data-cerrar]')) return cerrar();
+      const b = e.target.closest('[data-copiar]');
+      if (b) {
+        let ok = false;
+        try { await navigator.clipboard.writeText(url); ok = true; } catch (x) {
+          campo.focus(); campo.select(); try { ok = document.execCommand('copy'); } catch (y) {}
+        }
+        b.textContent = ok ? '✓ Copiado' : 'Cópialo de la casilla';
+      }
+    });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(d);
+    d.querySelector('.opciones a').focus();
+  }
 
   // Ventana de confirmación propia (los avisos del navegador no siempre están permitidos).
   function preguntar(texto, si, peligro, sinCancelar) {
@@ -309,6 +351,9 @@
     const b = document.getElementById('instalar');
     if (b) b.hidden = enMarco || instalada() || !(pedirInstalar || esIOS);
   }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#compartir-web')) compartir('Recetas de cocina familiares', 'El recetario de la familia', WEB);
+  });
   document.addEventListener('click', async (e) => {
     if (!e.target.closest('#instalar')) return;
     if (pedirInstalar) { pedirInstalar.prompt(); await pedirInstalar.userChoice.catch(() => {}); pedirInstalar = null; pintarInstalar(); return; }
@@ -355,6 +400,7 @@
           '<div class="tools">' +
             '<input class="search" id="buscar" type="search" placeholder="Buscar receta o ingrediente" value="' + esc(filtro.q) + '" aria-label="Buscar">' +
             '<a class="btn" href="#nueva">+ Añadir receta</a>' +
+            '<button class="btn quiet" id="compartir-web" type="button">Compartir la web</button>' +
             '<button class="btn quiet" id="instalar" type="button" hidden>Instalar app</button>' +
           '</div>' +
         '</div>' +
@@ -658,7 +704,7 @@
   const WEB = CFG.web || (/\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://perico3838.github.io/Recetas/');
   // Las recetas del libro tienen su propia página (r/<id>) para que en WhatsApp salgan su foto y su título.
   const enlacePublico = (r) => r.deLibro && libro.some((x) => x.id === r.id) ? WEB + 'r/' + r.id : WEB + '#receta-' + encodeURIComponent(r.id);
-  const enlaceWhatsApp = (r) => 'https://wa.me/?text=' + encodeURIComponent('*' + r.titulo + '*' + (r.autor ? '\nReceta de ' + r.autor : '') + '\n' + enlacePublico(r));
+  const compartirReceta = (r) => compartir(r.titulo, r.titulo + (r.autor ? ' · receta de ' + r.autor : ''), enlacePublico(r));
 
   function vistaReceta(id) {
     const r = recetas.find((x) => x.id === id);
@@ -676,7 +722,7 @@
         '<div class="page"><div id="hoja"></div>' +
           '<div class="recipe-actions">' +
             '<a class="btn" href="#inicio">← Índice</a>' +
-            (DEMO && !r.deLibro ? '' : '<a class="btn whatsapp" href="' + esc(enlaceWhatsApp(r)) + '" target="_blank" rel="noopener">' + ICONO_WA + 'WhatsApp</a>') +
+            (DEMO && !r.deLibro ? '' : '<button class="btn compartir-btn" id="compartir" type="button">' + ICONO_COMPARTIR + 'Compartir</button>') +
             (enMarco ? '' : '<button class="btn" id="imprimir" type="button">Imprimir</button>') +
             '<a class="btn quiet" href="' + enlace('editar', r.id) + '">Editar</a>' +
           '</div>' +
@@ -686,6 +732,8 @@
         '</div>' +
         '<div class="page photo-page">' + fotosHTML(r) + '</div>' +
       '</div>';
+    const comp = document.getElementById('compartir');
+    if (comp) comp.addEventListener('click', () => compartirReceta(r));
     const imp = document.getElementById('imprimir');
     if (imp) imp.addEventListener('click', () => window.print());
     if (modoCocina) mantenerPantalla(true);

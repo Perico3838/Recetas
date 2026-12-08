@@ -12,7 +12,9 @@ Es la misma web que se ha preparado en Claude; la única diferencia es `config.j
   «Revisar y aprobar» que abre una página con las dos versiones, una al lado de la otra, para aprobarlo o rechazarlo.
   Mientras tanto, en la web se sigue viendo la receta como estaba.
 - **Imprimir:** cada receta se imprime como una página del libro.
-- **Mandar por WhatsApp:** botón en cada receta. En el chat sale con su foto y su título.
+- **Compartir:** botón en cada receta y «Compartir la web» en el índice. En el móvil abre el menú del teléfono
+  (WhatsApp, Telegram, correo, SMS…); en el ordenador, una ventana con varias opciones y «Copiar enlace».
+  Las recetas del libro salen en el chat con su foto y su título.
 - **Instalarla como app:** botón «Instalar app» en el índice (en iPhone explica cómo hacerlo desde Safari).
   Una vez abierta, se ve sin internet: las recetas del libro, las nuevas que se hayan visto y sus fotos.
 - **No hace falta clave:** cualquiera con el enlace puede añadir recetas, y los cambios y borrados esperan tu aprobación.
@@ -31,7 +33,7 @@ Todo va en la misma carpeta (así se puede subir a GitHub de una vez desde la ta
 | `reescribir-receta.ts` | La función que reescribe las recetas nuevas al estilo del libro (opcional, se pega en Supabase) |
 | `mammoth.browser.min.js` | Lector de archivos Word (licencia BSD en `mammoth-LICENSE.txt`) |
 | `sw.js`, `manifest.webmanifest`, `icono-*.png` | Lo que permite instalarla como app y verla sin internet |
-| carpeta `r/` y `portada-compartir.jpg` | Una página por receta del libro para que en WhatsApp salgan su foto y su título |
+| carpeta `r/` y `portada-compartir.jpg` | Una página por receta del libro para que al compartirla salgan su foto y su título |
 
 ## Ponerla en marcha (una sola vez, todo se puede hacer desde la tablet con Chrome)
 
