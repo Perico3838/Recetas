@@ -7,6 +7,22 @@
 <meta name="claude:search" content="Recetario familiar con aspecto de libro impreso: portada, índice con fotos, buscador, filtros por tipo de plato y por familia, favoritas, temporizadores en los pasos, y cada receta en doble página con ingredientes, pasos numerados y foto. Permite añadir recetas nuevas escribiéndolas o subiendo un Word, con foto obligatoria, y las pasa a limpio con el mismo formato. Recetario, libro de cocina, cookbook.">
 <meta name="description" content="El recetario de la familia: todas las recetas y un sitio para añadir las nuevas.">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recetas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Recetas de cocina familiares">
+<meta property="og:title" content="Recetas de cocina familiares">
+<meta property="og:description" content="El recetario de la familia: todas las recetas y un sitio para añadir las nuevas.">
+<meta property="og:image" content="https://perico3838.github.io/Recetas/portada-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://perico3838.github.io/Recetas/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='48' font-family='Georgia,serif' font-weight='700' font-size='46' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,6 +218,8 @@ body.con-relojes { padding-bottom: 150px; }
 .photos img { width: 100%; height: auto; display: block; }
 .nophoto { color: var(--muted); }
 .recipe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.btn.whatsapp { display: inline-flex; align-items: center; gap: 6px; }
+.btn.whatsapp svg { flex: none; }
 .stamp { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
 /* Formulario */
@@ -313,7 +331,7 @@ footer.foot { padding: 30px var(--pad) 40px; display: flex; justify-content: spa
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="foot small muted"><span>Recetas de cocina familiares</span><span id="modo"></span></footer>
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

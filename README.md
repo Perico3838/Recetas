@@ -12,6 +12,9 @@ Es la misma web que se ha preparado en Claude; la única diferencia es `config.j
   «Revisar y aprobar» que abre una página con las dos versiones, una al lado de la otra, para aprobarlo o rechazarlo.
   Mientras tanto, en la web se sigue viendo la receta como estaba.
 - **Imprimir:** cada receta se imprime como una página del libro.
+- **Mandar por WhatsApp:** botón en cada receta. En el chat sale con su foto y su título.
+- **Instalarla como app:** botón «Instalar app» en el índice (en iPhone explica cómo hacerlo desde Safari).
+  Una vez abierta, se ve sin internet: las recetas del libro, las nuevas que se hayan visto y sus fotos.
 - **No hace falta clave:** cualquiera con el enlace puede añadir recetas, y los cambios y borrados esperan tu aprobación.
 
 ## Qué es cada archivo
@@ -27,6 +30,8 @@ Todo va en la misma carpeta (así se puede subir a GitHub de una vez desde la ta
 | `avisar-cambio.ts` | La función que te manda el correo cuando alguien edita o quiere borrar una receta (se pega en Supabase) |
 | `reescribir-receta.ts` | La función que reescribe las recetas nuevas al estilo del libro (opcional, se pega en Supabase) |
 | `mammoth.browser.min.js` | Lector de archivos Word (licencia BSD en `mammoth-LICENSE.txt`) |
+| `sw.js`, `manifest.webmanifest`, `icono-*.png` | Lo que permite instalarla como app y verla sin internet |
+| carpeta `r/` y `portada-compartir.jpg` | Una página por receta del libro para que en WhatsApp salgan su foto y su título |
 
 ## Ponerla en marcha (una sola vez, todo se puede hacer desde la tablet con Chrome)
 
@@ -37,7 +42,7 @@ La app de GitHub para Android no deja subir archivos: usa github.com en el naveg
 2. En github.com, entra con tu cuenta → botón **+** (arriba) → **New repository**.
    Nombre: `Recetas`, marca **Public** y pulsa **Create repository**.
 3. En la página del repositorio vacío, pulsa **uploading an existing file**. Elige **todos** los archivos de la carpeta descomprimida
-   (son 62) → espera a que terminen de subir → **Commit changes**.
+   (son 121, con la carpeta `r`) → espera a que terminen de subir → **Commit changes**.
 4. **Settings** → **Pages** → en «Build and deployment», Source: **Deploy from a branch**, rama **main**, carpeta **/ (root)** → **Save**.
    A los 1-2 minutos la web está en `https://perico3838.github.io/Recetas/`.
 

@@ -23,7 +23,8 @@
   let libro = [];
   let remotas = {};
   let pendientes = new Set(); // ids de recetas con algún cambio esperando aprobación
-  let pideClave = false;        // true solo si en Supabase se ha puesto una clave de la familia
+  let pideClave = false;
+  let deCopia = false;          // true si, sin internet, se usan las recetas nuevas guardadas en el móvil        // true solo si en Supabase se ha puesto una clave de la familia
   let recetas = [];
   let estado = 'cargando'; // cargando | ok | demo | sin-tablas | sin-conexion
   let filtro = { q: '', autor: '', cat: '', fav: false };
@@ -219,12 +220,20 @@
   async function cargarRemotas() {
     try {
       const filas = await api.listar();
+      if (!DEMO) escribir('recetas-copia', JSON.stringify(filas || []));
+      deCopia = false;
       remotas = {};
       (filas || []).forEach((f) => { remotas[f.id] = f; });
       estado = DEMO ? 'demo' : 'ok';
       await Promise.all([cargarPendientes(), mirarClave()]);
     } catch (e) {
       estado = e.code === 'sin-tablas' ? 'sin-tablas' : 'sin-conexion';
+      // Sin internet: las recetas nuevas que se vieron la última vez siguen guardadas en este móvil.
+      let copia = null;
+      try { copia = JSON.parse(leer('recetas-copia') || 'null'); } catch (x) {}
+      if (estado === 'sin-conexion' && Array.isArray(copia)) {
+        remotas = {}; copia.forEach((f) => { remotas[f.id] = f; }); deCopia = true;
+      }
     }
     mezclar();
     // No se repinta un formulario que ya se está rellenando.
@@ -248,7 +257,7 @@
     m.textContent = {
       demo: 'Modo prueba: lo que añadas se guarda solo en este navegador.',
       'sin-tablas': 'Falta preparar la base de datos (ver LEEME.md).',
-      'sin-conexion': 'Sin conexión: se muestran las recetas del libro.',
+      'sin-conexion': deCopia ? 'Sin conexión: recetas guardadas en este móvil.' : 'Sin conexión: se muestran las recetas del libro.',
       ok: recetas.length + ' recetas', cargando: ''
     }[estado] || '';
   }
@@ -268,14 +277,17 @@
   const ir = (vista, id) => { location.hash = enlace(vista, id); };
   const enMarco = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
+  const ICONO_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>';
+
   // Ventana de confirmación propia (los avisos del navegador no siempre están permitidos).
-  function preguntar(texto, si, peligro) {
+  function preguntar(texto, si, peligro, sinCancelar) {
     return new Promise((ok) => {
       const d = document.createElement('div');
       d.className = 'dialogo';
       d.innerHTML = '<div class="caja" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t"><p id="dlg-t"></p>' +
         '<div class="form-actions"><button class="btn solid' + (peligro ? ' danger-solid' : '') + '" type="button" data-r="1"></button><button class="btn quiet" type="button" data-r="0">Cancelar</button></div></div>';
       d.querySelector('p').textContent = texto;
+      if (sinCancelar) d.querySelector('[data-r="0"]').remove();
       d.querySelector('[data-r="1"]').textContent = si;
       const cerrar = (v) => { d.remove(); document.removeEventListener('keydown', tecla); ok(v); };
       const tecla = (e) => { if (e.key === 'Escape') cerrar(false); };
@@ -286,6 +298,25 @@
     });
   }
   window.addEventListener('hashchange', () => { render(); });
+
+  /* ---------- instalar como app y funcionar sin internet ---------- */
+  const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const esIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let pedirInstalar = null;  // lo da Chrome (Android y ordenador) cuando se puede instalar
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedirInstalar = e; pintarInstalar(); });
+  window.addEventListener('appinstalled', () => { pedirInstalar = null; pintarInstalar(); });
+  function pintarInstalar() {
+    const b = document.getElementById('instalar');
+    if (b) b.hidden = enMarco || instalada() || !(pedirInstalar || esIOS);
+  }
+  document.addEventListener('click', async (e) => {
+    if (!e.target.closest('#instalar')) return;
+    if (pedirInstalar) { pedirInstalar.prompt(); await pedirInstalar.userChoice.catch(() => {}); pedirInstalar = null; pintarInstalar(); return; }
+    preguntar('Para tenerla como una app: en Safari pulsa el botón Compartir (el cuadrado con una flecha hacia arriba) y luego «Añadir a pantalla de inicio».', 'Entendido', false, true);
+  });
+  if ('serviceWorker' in navigator && !enMarco && location.protocol === 'https:') {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
   window.addEventListener('scroll', () => { document.getElementById('bar').classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
 
   function render() {
@@ -304,6 +335,7 @@
     if (cambio && rutaAnterior) window.scrollTo(0, r.vista === 'inicio' ? scrollIndice : 0);
     rutaAnterior = key;
     pintarModo();
+    pintarInstalar();
   }
 
   /* ---------- portada e índice ---------- */
@@ -323,6 +355,7 @@
           '<div class="tools">' +
             '<input class="search" id="buscar" type="search" placeholder="Buscar receta o ingrediente" value="' + esc(filtro.q) + '" aria-label="Buscar">' +
             '<a class="btn" href="#nueva">+ Añadir receta</a>' +
+            '<button class="btn quiet" id="instalar" type="button" hidden>Instalar app</button>' +
           '</div>' +
         '</div>' +
         '<div class="filtros">' +
@@ -362,7 +395,9 @@
   }
 
   function avisoEstado() {
-    if (estado === 'sin-conexion') return '<p class="notice warn">No se ha podido conectar para ver las recetas nuevas. Se muestran las del libro.</p>';
+    if (estado === 'sin-conexion') return deCopia
+      ? '<p class="notice warn">Sin conexión. Se muestran las recetas guardadas en este móvil; para añadir o editar hace falta internet.</p>'
+      : '<p class="notice warn">No se ha podido conectar para ver las recetas nuevas. Se muestran las del libro.</p>';
     return '';
   }
 
@@ -619,6 +654,12 @@
   // Para imprimir: las recetas muy largas llevan la letra un poco más pequeña, como en el libro, para que quepan en una hoja.
   const largoTexto = (r) => [].concat(r.intro || [], r.notas || [], (r.pasos || []).map((p) => (p && typeof p === 'object') ? p.nota : p)).join('').length;
 
+  // Dirección pública de la web (dentro de Claude se usa la de GitHub, que es la que tiene la familia).
+  const WEB = CFG.web || (/\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://perico3838.github.io/Recetas/');
+  // Las recetas del libro tienen su propia página (r/<id>) para que en WhatsApp salgan su foto y su título.
+  const enlacePublico = (r) => r.deLibro && libro.some((x) => x.id === r.id) ? WEB + 'r/' + r.id : WEB + '#receta-' + encodeURIComponent(r.id);
+  const enlaceWhatsApp = (r) => 'https://wa.me/?text=' + encodeURIComponent('*' + r.titulo + '*' + (r.autor ? '\nReceta de ' + r.autor : '') + '\n' + enlacePublico(r));
+
   function vistaReceta(id) {
     const r = recetas.find((x) => x.id === id);
     if (!r) {
@@ -635,6 +676,7 @@
         '<div class="page"><div id="hoja"></div>' +
           '<div class="recipe-actions">' +
             '<a class="btn" href="#inicio">← Índice</a>' +
+            (DEMO && !r.deLibro ? '' : '<a class="btn whatsapp" href="' + esc(enlaceWhatsApp(r)) + '" target="_blank" rel="noopener">' + ICONO_WA + 'WhatsApp</a>') +
             (enMarco ? '' : '<button class="btn" id="imprimir" type="button">Imprimir</button>') +
             '<a class="btn quiet" href="' + enlace('editar', r.id) + '">Editar</a>' +
           '</div>' +
