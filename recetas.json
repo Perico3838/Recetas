@@ -1,0 +1,1737 @@
+[
+ {
+  "id": "albondigas-de-mama",
+  "autor": "Nacha y Pedro",
+  "titulo": "Albóndigas de Mamá",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "1 kg de carne picada de ternera",
+   "2 cebollas grandes",
+   "2 huevos",
+   "2 dientes de ajo",
+   "Sal",
+   "1 bote tomate frito Ida",
+   "Harina para rolar las bolitas",
+   "Perejil",
+   "Nuez moscada"
+  ],
+  "intro": [],
+  "pasos": [
+   "En un vaso de minipimer echamos todos los ingredientes, menos la carne, una cebolla y el tomate y los pasamos para que quede un puré gordito.",
+   "Todo esto lo volcamos encima de la carne reservando una cebolla y el tomate para hacer la salsa.",
+   "Bien mezclado vamos haciendo bolitas (a mí me gustan pequeñas) y las rolamos en harina en el mismo momento de freírlas.",
+   "Una vez fritas las reservamos",
+   "En el mismo aceite freímos la cebolla pochándola y le echamos el tomate frito encima",
+   "A continuación, echamos las albóndigas y les damos un hervor a fuego lento para que tomen el sabor del tomate y la cebolla",
+   "Se sirven con puré de patata. ¡Riquísimas!!!"
+  ],
+  "notas": [],
+  "fotos": [
+   "albondigas-de-mama.jpg"
+  ],
+  "orden": 0,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "alcachofas-con-limon-de-la-abuela-concha",
+  "autor": "Nacha y Pedro",
+  "titulo": "Alcachofas con limón de la abuela Concha",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "12 alcachofas",
+   "1 limón",
+   "5 cucharadas soperas de AOVE",
+   "1 vaso de agua",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Limpiamos las alcachofas, les quitamos las hojas exteriores y las puntas.",
+   "Las cortamos por la mitad. (Para evitar que se pongan negras las vamos echando en un bol con zumo de limón).",
+   "En la olla rápida ponemos las alcachofas, el zumo de limón, el aceite y el agua; sazonamos y cocemos a presión durante 10 m. (La cantidad de limón se puede ajustar al gusto).",
+   "Para espesar un poco el caldito se puede añadir una cucharadita de pan rallado después de abrir y hervir un par de minutos.",
+   "Se conserva muy bien en la nevera 2 o 3 días y luego calentarlas en el microondas a la temperatura deseada."
+  ],
+  "notas": [],
+  "fotos": [
+   "alcachofas-con-limon-de-la-abuela-concha.jpg"
+  ],
+  "orden": 1,
+  "categoria": "Verduras"
+ },
+ {
+  "id": "all-cremat",
+  "autor": "Nacha y Pedro",
+  "titulo": "All Cremat",
+  "raciones": "Ingredientes para 2 personas:",
+  "ingredientes": [
+   "4 rodajas de rape",
+   "3 patatas medianas",
+   "1 tomate grande maduro",
+   "4 dientes de ajo",
+   "2 rebanadas de pan",
+   "Fume o caldo de pescado",
+   "50 gr de almendras sin piel",
+   "Perejil",
+   "Aceite de oliva virgen",
+   "Sal"
+  ],
+  "intro": [
+   "El all cremat (ajo quemado) es un plato de pescadores típico de la cocina catalana, y que se puede hacer con cualquier pescado de carne consistente, pero está especialmente bueno con rape.",
+   "Uno de los puntos importantes de este plato es el ajo (que por algo le da el nombre). Éste debe quedar bien frito, crujiente y, contradiciendo a su título, sin que llegue a quemarse."
+  ],
+  "pasos": [
+   "Poner al fuego una cazuela con aceite de oliva. Freír en ella los ajos, cortados en láminas, procurando que queden bien fritos; retirarlos y reservarlos.",
+   "En ese mismo aceite freímos las rebanadas de pan y reservarlas.",
+   "Echar en la cazuela los tomates rallados y sofreírlos bien.",
+   "Cuando el tomate esté frito añadimos las patatas chascadas y las rehogamos un par de minutos y agregamos el fume o caldo de pescado hasta cubrirlas y sazonamos.",
+   "Con una minipimer trituramos los ajos, el pan frito, las almendras y el perejil, añadiendo un poco de caldo si es preciso.",
+   "Lo incorporaremos a la cazuela con las rodajas de rape cuando las patatas estén medio cocidas, rectificando de sal si es preciso.",
+   "Dejaremos cocer hasta que el pescado y las patatas estén en su punto."
+  ],
+  "notas": [],
+  "fotos": [
+   "all-cremat.jpg"
+  ],
+  "orden": 2,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "almejas-de-la-abuela-nachi",
+  "autor": "Nacha y Pedro",
+  "titulo": "Almejas de la abuela Nachi",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "4 rodajas de rape",
+   "1 kg de almejas",
+   "3 cucharadas de aceite",
+   "2 cebollas",
+   "2 dientes de ajo",
+   "Un ramito de perejil",
+   "1 vaso de vino blanco",
+   "No sal",
+   "Opcional ½ cuchara de harina"
+  ],
+  "intro": [],
+  "pasos": [
+   "Ponemos el aceite a calentar en una olla y le echamos la cebolla y el ajo picaditos dejándolos pochar (que no se dore).",
+   "Luego añadimos el vino dejándolo cocer un rato.",
+   "Si queremos que la salsa sea espesa, añadiríamos la harina cociéndola también un ratito.",
+   "A continuación, echamos las almejas poniendo el fuego fuerte. Y un ratito antes de que se abran todas, echamos el perejil, (es más rico que este no cueza.)"
+  ],
+  "notas": [],
+  "fotos": [
+   "almejas-de-la-abuela-nachi.jpg"
+  ],
+  "orden": 3,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "arroz-blanco-olla-rapida",
+  "autor": "Nacha y Pedro",
+  "titulo": "Arroz blanco olla rápida",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "2 vasos de arroz redondo",
+   "2 vasos de agua",
+   "2 dientes de ajos",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "En primer lugar, freímos en la olla los ajos fileteados con un chorro de aceite. Los ajos podemos dejarlos o sacarlos.",
+   "Dejamos que se enfríe el aceite y añadimos el agua y la sal y la llevamos a ebullición.",
+   "Añadimos el arroz, removemos y probamos de sal. El líquido debe de estar ligeramente salado ya que el arroz absorberá parte de la sal.",
+   "Cuando empiece a hervir otra vez removemos el fondo para que no se pegue y cerramos la olla.",
+   "Coceremos a presión 5 minutos, sacaremos la olla del fuego y dejaremos que baje la presión antes de abrir.",
+   "Probamos y si nos gusta el arroz menos entero lo dejaremos reposar tapado. También podemos dejarlo cocer a presión dos o tres minutos más.",
+   "Hay que tener cuidado y dejar que se enfríe el aceite antes de añadir el agua. Si no como norma general se debe añadir el aceite caliente sobre el agua y no al revés."
+  ],
+  "notas": [],
+  "fotos": [
+   "arroz-blanco-olla-rapida.jpg"
+  ],
+  "orden": 4,
+  "categoria": "Arroces y pasta"
+ },
+ {
+  "id": "arroz-con-acelgas",
+  "autor": "Marta y Gonzalo",
+  "titulo": "Arroz con acelgas",
+  "raciones": "Ingredientes para 6 personas:",
+  "ingredientes": [
+   "Un buen chorro de aceite de oliva",
+   "1 cebolla grande",
+   "2 patatas medianas",
+   "1 bolsa de acelgas frescas",
+   "1 bote de judías blancas",
+   "Colorante",
+   "Caldo de pollo o agua. 1,5l.",
+   "7 puñados de arroz."
+  ],
+  "intro": [],
+  "pasos": [
+   "Se pica la cebolla muy pequeñita y se pone a pochar con el aceite en una olla.",
+   "Cuando esté pochada la cebolla se chascan las patatas y se rehogan un poco.",
+   "Se echa el caldo de pollo y un poco de sal y se calienta hasta que hierva.",
+   "Cuando haya hervido se echan las acelgas y se deja hervir hasta que las patatas estén cocidas.",
+   "Se apaga el fuego y se echa el bote de judías blancas muy lavadas previamente.",
+   "Se deja de un día para otro.",
+   "Cuando se vaya a comer, se calienta, se añade un poco de colorante y cuando empiece a hervir se añade el arroz y se baja el fuego.",
+   "Se deja hervir hasta que el arroz esté hecho."
+  ],
+  "notas": [
+   "(Si quiero hacer menos cantidad, preparo todo el caldo y lo divido en 2. Aguanta perfecto una semana en la nevera)"
+  ],
+  "fotos": [
+   "arroz-con-acelgas.jpg"
+  ],
+  "orden": 5,
+  "categoria": "Arroces y pasta"
+ },
+ {
+  "id": "bacalao-a-la-riojana",
+  "autor": "Nacha y Pedro",
+  "titulo": "Bacalao a la riojana",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "2 cebollas",
+   "2 dientes de ajo",
+   "4 pimientos del piquillo",
+   "1 lata de tomate frito.",
+   "4 huevos",
+   "Harina",
+   "Laurel",
+   "Pimentón",
+   "4 lomos de bacalao desalado"
+  ],
+  "intro": [],
+  "pasos": [
+   "Deberemos escoger unos lomos gruesos que podrán ser: de bacalao desalado “en su punto de sal” que se vende en los mercados, o desalarlo nosotros.",
+   "En este caso quitaremos, en primer lugar, la capa de sal exterior en el chorro del grifo.",
+   "A continuación, los colocaremos en un recipiente cubiertos totalmente de agua en abundancia, y los dejaremos tapados en el frigorífico durante 48 horas, cambiándoles el agua cada 8.",
+   "Antes de cocinarlo sacamos el bacalao de la nevera y ponemos los trozos sobre un trapo de cocina o papel absorbente. El pescado debe estar seco antes de utilizarlo en la elaboración.",
+   "Rebozamos los lomos en harina y los freímos ligeramente, con el aceite fuerte, de dos en dos. No queremos que se hagan sino dorarlos únicamente. Sacamos y reservamos.",
+   "Picamos la cebolla y los ajos y los pochamos a fuego lento en la misma sartén con el laurel, quitando el aceite sobrante.",
+   "Una vez pochados añadimos una cucharadita de pimentón, el tomate frito y los pimientos del piquillo cortados en tiras rehogándolos unos minutos. Puede hacerse con tomate rallado, pero en ese caso deberemos freír más tiempo hasta que se haga el tomate, añadiendo una cucharadita de azúcar, y los pimientos. (A mí, siempre digo que, me gusta mezclar el tomate rallado con el frito ya que el rallado aporta acidez y el frito dulzor, especialmente si es Ida).",
+   "En una fuente de horno la manchamos con un poco del refrito y a continuación los lomos que cubriremos con el refrito.",
+   "Precalentaremos el horno a 180 grados y hornearemos durante 10 minutos.",
+   "Transcurrido el tiempo sacaremos la fuente y añadiremos los 4 huevos volviendo a hornear hasta que se cuajen. Lo ideal es que se cuajen las claras, pero no las yemas; para ello podremos ayudarnos de papel de aluminio colocándolo sobre la fuente, si vemos que es necesario.",
+   "Hay que tener cuidado con la sal ya que el bacalao puede conservar sal y el tomate frito ya lo lleva."
+  ],
+  "notas": [],
+  "fotos": [
+   "bacalao-a-la-riojana.jpg"
+  ],
+  "orden": 6,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "bacalao-dourada",
+  "autor": "Isa e Iñigo",
+  "titulo": "Bacalao dourada",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 cebolla",
+   "2 dientes de ajo",
+   "Bacalao desmigado y desalado (100gr/persona)",
+   "4 o 5 patatas",
+   "Sal",
+   "Pimienta",
+   "Aceite",
+   "Huevos"
+  ],
+  "intro": [],
+  "pasos": [
+   "Sofrito con el ajo y la cebolla, se aparta.",
+   "Se cuece el bacalao en agua hirviendo durante 2 mins.",
+   "Se escurre y se mezcla con el sofrito.",
+   "Se pelan y se cortan las patatas muy finas (truco: con el pelador)",
+   "Se fríen y se apartan, cuando estén doraditas y crujientes.",
+   "Se junta todo en una sartén grande",
+   "Se baten los huevos",
+   "Con el bacalao y las patatas calientes, se echa el huevo y se deja jugosito",
+   "Se añade sal y pimienta al gusto."
+  ],
+  "notas": [],
+  "fotos": [
+   "bacalao-dourada.jpg"
+  ],
+  "orden": 7,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "bacalao-con-salsa-verde-y-almejas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Bacalao con salsa verde y almejas",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "4 lomos o rodajas de bacalao fresco o desalado",
+   "1 cebolla",
+   "2 dientes de ajo",
+   "250 ml. de fumé",
+   "75 ml. vino blanco",
+   "2 cucharaditas de harina",
+   "½ kilo de almejas",
+   "Perejil picado"
+  ],
+  "intro": [],
+  "pasos": [
+   "Deja las almejas en un bol con agua fresca y sal durante una hora para que se limpien y suelte la arena que puedan tener.",
+   "Picar la cebolla y los ajos y pocharlos a fuego lento en una cazuela o tartera en la que podamos cocinar el pescado tapado.",
+   "Incorporamos la harina removiendo unos segundos para que se cocine y no se pegue.",
+   "Añadimos el vino blanco, que dejaremos hervir unos minutos para que se evapore el alcohol, y por último el fumé dejando cocer todo para que espese un poco.",
+   "Por último añadimos el perejil y el bacalao, y una vez caliente (como tres minutos), las almejas. Tapar y dejar cocinar hasta que se abran las almejas. Sazonar antes de servir.",
+   "Mover la cazuela mientras que se cocina, teniendo cuidado porque el bacalao es un pescado que se hace pronto.",
+   "Puede añadirse a la vez que el perejil unos guisantes baby."
+  ],
+  "notas": [],
+  "fotos": [
+   "bacalao-con-salsa-verde-y-almejas.jpg"
+  ],
+  "orden": 8,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "bacalao-skrei-con-tomate",
+  "autor": "Nacha y Pedro",
+  "titulo": "Bacalao skrei con tomate",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "Dos rodajas gruesas de bacalao skrei fresco.",
+   "1 cebolla",
+   "1 puerro",
+   "2 tomates grandes",
+   "1 pimiento verde y rojo",
+   "1 diente de ajo",
+   "1 ramita tomillo o romero",
+   "Sal",
+   "Aceite de oliva virgen extra"
+  ],
+  "intro": [
+   "El Skrei noruego, tiene fama de ser el mejor bacalao del mundo. Obtiene sus mejores virtudes de las condiciones naturales que lo rodean: mientras las aguas frías del mar de Barents favorece la carne más sabrosa, la larga emigración para desovar hasta las islas Lofoten donde lo capturan, la hacen más consistente.",
+   "El bacalao es un pescado que se cocina muy rápidamente, por lo que hay que tener mucho cuidado para que no se pase. Este plato consiste en cocinarlo prácticamente al vapor sobre una cama de fritada de tomate, puerro y pimientos, para lo que utilizaremos una sartén o tartera que permita ser tapada."
+  ],
+  "pasos": [
+   "En primer lugar, picaremos muy bien la cebolla, el puerro y los ajos y los pocharemos con un poco de sal.",
+   "Añadiremos los pimientos cortados en taquitos y sofreiremos.",
+   "Subiremos el fuego e incorporaremos los tomates rallados, el tomillo y una cucharita de azúcar y aceite si vemos que es necesario. Esta fritada la concentraremos bastante con cuidado de que no se pegue.",
+   "Por último pondremos las rodajas sobre la fritada, taparemos, pondremos a fuego medio y dejaremos que se cueza el bacalao en su propio jugo durante unos 5 minutos, vigilando que ni se pegue ni se pase.",
+   "En cuanto al tomate yo prefiero utilizar un tomate rallado y media lata de tomate frito Aida, porque uno aporta acidez y el otro dulzura.",
+   "Puede hacerse también con lomos en vez de rodajas."
+  ],
+  "notas": [],
+  "fotos": [
+   "bacalao-skrei-con-tomate.jpg"
+  ],
+  "orden": 9,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "berenjenas-rellenas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Berenjenas rellenas",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "2 berenjenas",
+   "300gr. de carne picada de vacuno o 3 latas de 60gr. de bonito al natural.",
+   "1 cebolla",
+   "1 puerro",
+   "2 tomates",
+   "1 pimiento rojo pequeño",
+   "2 dientes de ajo",
+   "Queso grana padano rallado",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Empezamos cociendo las berenjenas en el microondas, para ello las lavamos, las secamos con papel absorbente, les cortamos la punta (por donde está el tallo), las cortamos longitudinalmente y les damos unos cortes en la carne sin llegar a la piel tal como se ve en las fotos.",
+   "Salamos ligeramente y las colocamos dentro de una o dos bolsas de plástico sin cerrar totalmente.",
+   "Las cocinamos en el microondas durante unos doce o quince minutos (800-900 w de potencia). Deberán estar tiernas pudiendo separarse la carne fácilmente.",
+   "Cuando estén listas las berenjenas, las sacamos del microondas y retiramos la carne con ayuda de una cuchara, con cuidado de no quemarnos.",
+   "Mientras se cocinan las berenjenas picamos la cebolla, el puerro y los ajos, pochándolos con aceite de oliva y un poco de sal, a fuego lento.",
+   "Rallamos los tomates y los agregamos junto con el pimiento cortado en taquitos, aumentando la fuerza al fuego.",
+   "Cuando esté terminado el sofrito añadiremos la carne salpimentada y la salteamos durante unos 5 minutos.",
+   "Añadiremos a continuación la carne de las berenjenas, mezclando y dejando cocinar el conjunto un par de minutos. En caso de hacerlas con bonito añadir este, una vez terminado el sofrito, con la carne de las berenjenas.",
+   "En una fuente de horno colocamos nuestras mitades de berenjenas cocidas y vacías, las rellenamos, las cubrimos con el queso rallado y horneamos con el grill hasta que el queso esté fundido y tostado a nuestro gusto.",
+   "Una variante es añadir al refrito, ya con la carne o el bonito y las berenjenas, un par de cucharas de postre de harina y un poco de leche y dejándolo hasta que se cocine la harina, y/o un poco de orégano."
+  ],
+  "notas": [],
+  "fotos": [
+   "berenjenas-rellenas.jpg"
+  ],
+  "orden": 10,
+  "categoria": "Verduras"
+ },
+ {
+  "id": "bicocho-1-2-3",
+  "autor": "Nacha y Pedro",
+  "titulo": "Bizcocho 1, 2, 3",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 yogurt natural",
+   "1 medida del vaso de yogurt de aceite de oliva suave tipo arbequina",
+   "2 medidas de azúcar",
+   "3 medidas de harina",
+   "3 huevos",
+   "1 sobre de levadura tipo royal",
+   "La ralladura de un limón",
+   "El zumo de un limón"
+  ],
+  "intro": [],
+  "pasos": [
+   "Poner el horno a calentar a 150 grados",
+   "Mientras, introducir todos los ingredientes en la thermomix y batir a velocidad 5 o 6 hasta que la mezcla sea homogénea. Si los bordes no quedaran bien mezclarlo con un cuchillo y batir durante unos segundos.",
+   "Vaciar sobre un molde que habremos forrado con papel de horno, y hornear una vez el horno caliente, media hora larga.",
+   "Para comprobar que está hecho, pinchar con una aguja de hacer calceta o pincho largo y cuando esta salga sin restos de masa estará en su punto. No probar hasta que la superficie del bizcocho esté tostada pues si se enfría el horno el bizcocho no sube bien.",
+   "Si queréis hacerlo con chocolate, sustituir una de las medidas de harina por cacao en polvo y no poner el limón.",
+   "Un truco para poner el papel de horno al molde es ayudarse con unas pinzas de la ropa para ir sujetando el papel a los bordes."
+  ],
+  "notas": [],
+  "fotos": [
+   "bicocho-1-2-3.jpg"
+  ],
+  "orden": 11,
+  "categoria": "Postres"
+ },
+ {
+  "id": "caballa-a-la-parrilla-con-aceitunas-verdes-apio-y-salsa-de-p",
+  "autor": "Clara y Jaime",
+  "titulo": "Caballa a la parrilla con aceitunas verdes, apio y salsa de pasas",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "8 filetes de caballa (o merluza) sin espinas",
+   "",
+   "Salsa",
+   "125g. de apio, cortado en trozos finos.",
+   "60g. de aceitunas verdes de las buenas cortadas en láminas.",
+   "3 cucharadas soperas de alcaparras",
+   "70g. de pasas amarillas y marrones (cubiertas con agua caliente para que se hinchen).",
+   "1½ cucharada de vinagre de jerez",
+   "4 cucharadas soperas de aceite",
+   "3 cucharadas soperas de miel",
+   "15g. de perejil fresco en trocitos",
+   "Sal y pimienta"
+  ],
+  "intro": [],
+  "pasos": [
+   "Para hacer la salsa, coloca todos los ingredientes de la salsa juntos, pruébalo. Debería ser dulce, agrio y salado. Sazónalo con sal, pimienta y déjalo reposar durante 15 minutos para que los ingredientes se liguen bien entre ellos.",
+   "Antes de servir, asegúrate de que esté a temperatura ambiente, añade un poco más de perejil y remueve.",
+   "Precalienta la parrilla. Cubre la caballa con aceite, sal y pimienta. Coloca los filetes con la piel hacia abajo, ponlos en la parrilla durante 3-4 minutos hasta que estén cocinados.",
+   "Servir el pescado caliente o a temperatura ambiente con la salsa por encima."
+  ],
+  "notas": [],
+  "fotos": [
+   "caballa-a-la-parrilla-con-aceitunas-verdes-apio-y-salsa-de-p.jpg"
+  ],
+  "orden": 12,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "calamares-en-aceite",
+  "autor": "Nacha y Pedro",
+  "titulo": "Calamares en aceite",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 calamar grande del mediterráneo",
+   "5 dientes de ajo",
+   "1 hoja de laurel",
+   "Aceite de oliva virgen extra",
+   "10 granos de pimienta negra"
+  ],
+  "intro": [
+   "Esta es una receta típica de Almería y más concretamente de los pueblos del Cabo de Gata y su preparación es un confitado y por tanto deberemos hacerlo en una sartén a fuego muy suave durante 15 minutos o en una crock-pot a temperatura baja durante 1 hora.",
+   "El calamar debe de ser grande y de los llamados de potera y al limpiarlo debe quedar entero, pero con la piel."
+  ],
+  "pasos": [
+   "En primer lugar, se le harán unos cortes superficiales y a los ajos, enteros y sin pelar, les daremos un golpe.",
+   "Ponemos todos los ingredientes juntos en la sartén o en la crockpot y casi los cubriremos con el aceite, dándole la vuelta a mitad de cocción",
+   "Hay que tener cuidado con la sal porque a veces los calamares ya tienen sal."
+  ],
+  "notas": [],
+  "fotos": [
+   "calamares-en-aceite.jpg"
+  ],
+  "orden": 13,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "calamares-en-su-tinta",
+  "autor": "Nacha y Pedro",
+  "titulo": "Calamares en su tinta",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "750gr. Calamares (pueden ser congelados)",
+   "1 cebolla",
+   "1 puerro",
+   "1 pimiento verde",
+   "1 tomate grande",
+   "1 diente de ajo",
+   "1 vaso de vino blanco",
+   "Chorrito de jerez o vino añejo",
+   "1 hoja de laurel",
+   "1 bolsita de tinta de calamar",
+   "Sal",
+   "Aceite oliva virgen extra"
+  ],
+  "intro": [],
+  "pasos": [
+   "Limpiar y cortar los calamares. Yo los corto en trozos ya que para limpiarlos más fácilmente los abro de arriba abajo, y no les quito la piel.",
+   "Picamos la cebolla, el puerro, el diente de ajo y el pimiento, en trozos finitos.",
+   "Pochamos la cebolla, el puerro y el diente de ajo.",
+   "A continuación, añadimos el pimiento y sofreímos.",
+   "Por último añadimos el tomate rallado con una cucharadita de azúcar, que dejaremos freír. Se puede utilizar tomate frito en conserva (Ida).",
+   "Incorporamos los calamares, mezclamos y sofreímos unos segundos y añadimos el vino blanco, la tinta de calamar y el jerez o vino añejo y los dejamos cocer alrededor de 20 minutos."
+  ],
+  "notas": [
+   "Deberemos comprobar si los calamares han quedado tiernos o necesitan más tiempo. Si han quedado muy líquidos, dejaremos al fuego un rato más hasta que espese y si están muy densos, añadiremos un chorrito de agua.",
+   "Hay que tener cuidado con la sal ya que los calamares suelen llevarla.",
+   "Se suelen acompañar de arroz blanco; si no, y para espesarlos un poco se puede añadir al final una cucharada de harina y dejando que se cueza, removiendo para que no se pegue."
+  ],
+  "fotos": [
+   "calamares-en-su-tinta.jpg"
+  ],
+  "orden": 14,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "callos-con-garbanzos-o-menudo-gaditano",
+  "autor": "Nacha y Pedro",
+  "titulo": "Callos con garbanzos o menudo gaditano",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "500gr. de callos de ternera bien limpios.",
+   "250gr. de garbanzos pedrosillanos.",
+   "1 hueso de pata de vaca 150gr.",
+   "100gr. trozo de jamón serrano",
+   "150gr. de chorizo dulce, sarta o jabugo.",
+   "2 dientes de ajo",
+   "1 cebolla",
+   "1 puerro",
+   "1 zanahoria",
+   "2 tomates",
+   "3 cucharadas pequeñas de pimentón",
+   "Sal",
+   "1 hoja de laurel",
+   "1 cucharada de hierbabuena",
+   "1 limón para limpiar los callos",
+   "",
+   "2 cucharadas pequeñas de especias",
+   "para menudo:",
+   "—1 Clavo en grano",
+   "—12 granos de pimienta negra",
+   "—½ cucharadita de comino en grano",
+   "—½ cucharadita de cilantro en grano"
+  ],
+  "intro": [],
+  "pasos": [
+   "Poner a remojo los garbanzos la noche anterior.",
+   "Aunque se compren los callos bien limpios siempre es bueno darle un buen repaso en casa para quedarnos tranquilos. Limpiamos bajo el grifo con el hueso.",
+   "Los ponemos en un cacharro con abundante agua, el zumo de un limón y el limón durante al menos una hora.",
+   "Escurrimos y ponemos al fuego los callos y el trozo de pata en una olla cubiertos con agua, hirviendo durante 15 minutos.",
+   "Escurrimos los callos tirando toda el agua. Ahora ya estarán listos para cocinar.",
+   "Cortamos y pochamos la cebolla, el puerro y el laurel, en la olla rápida donde vamos a cocinar.",
+   "Una vez pochados, añadimos la zanahoria pelada y cortada en rodajas, rehogamos y añadimos los tomates rallados dejando que se frían.",
+   "Escurrimos los garbanzos y los añadimos junto con los callos, el chorizo cortado en rodajas, el jamón en taquitos y el pimentón.",
+   "Cubrimos con agua cerramos la olla y cocemos a presión 15 a 20 minutos.",
+   "Mientras cuecen, en un mortero picamos los ajos pelados, la hierbabuena y las especias para el menudo o los trituramos con una termomix.",
+   "Comprobamos si los garbanzos y los callos están tiernos y añadimos el majado con las especias.",
+   "Removemos y sazonamos si es preciso.",
+   "Dejamos hervir a fuego bajo durante unos minutos. Como casi todos los potajes, está más bueno de un día para otro o por lo menos dejándolo reposar unas horas."
+  ],
+  "notas": [],
+  "fotos": [
+   "callos-con-garbanzos-o-menudo-gaditano.jpg"
+  ],
+  "orden": 15,
+  "categoria": "Legumbres y guisos"
+ },
+ {
+  "id": "canelones-de-atun-de-mama",
+  "autor": "Nacha y Pedro",
+  "titulo": "Canelones de atún de Mamá",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "Una caja de canelones, pueden ser",
+   "precocidos o para cocer",
+   "4 latitas de atún en aceite",
+   "Un bote de tomate IDA",
+   "Queso parmesano rallado",
+   "",
+   "Para la bechamel",
+   "Harina",
+   "Leche",
+   "Mantequilla",
+   "Nuez moscada rallada",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se cuecen los canelones o se ponen en agua caliente para hidratarlos.",
+   "Una vez hidratados, los extendemos y rellenamos con el atún mezclado con el tomate. Hay quien le añade un huevo duro cortado muy pequeñito.",
+   "Ponemos los canelones en una fuente de horno y los cubrimos con la bechamel.",
+   "Le ponemos el queso rallado por encima y lo gratinamos en el horno.",
+   {
+    "nota": "Para hacer la bechamel hay dos maneras",
+    "reinicia": true
+   },
+   "Tostamos en una sartén la harina con un poco de mantequilla dando vueltas con una cuchara",
+   "Incorporamos la nuez y la leche sin dejar de remover hasta que se haga una crema ligera. A veces se quedan grumos y hay que recurrir al minipimer y homogeneizar la mezcla.",
+   {
+    "nota": "La otra manera es",
+    "reinicia": true
+   },
+   "Ponemos mantequilla en una sartén y calentamos brevemente",
+   "Diluimos la harina en un bol con la leche, y cuando esté sin grumos la añadimos a la mantequilla.",
+   "Le ponemos la sal y la nuez y a dar vueltas con paciencia (si hay termomix, no hay problema a seguir la receta). El secreto es cocerla mucho hasta que se separe del centro cuando pasamos la cuchara de madera."
+  ],
+  "notas": [],
+  "fotos": [
+   "canelones-de-atun-de-mama.jpg"
+  ],
+  "orden": 16,
+  "categoria": "Arroces y pasta"
+ },
+ {
+  "id": "chipirones-encebollados",
+  "autor": "Nacha y Pedro",
+  "titulo": "Chipirones encebollados",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 kg de chopitos",
+   "2 cebollas",
+   "2 dientes de ajo",
+   "1 vaso de vino blanco",
+   "8 granos de pimienta",
+   "1 hoja de laurel"
+  ],
+  "intro": [],
+  "pasos": [
+   "Limpiamos los chipirones, dejándolos enteros si no son muy grandes, escurrimos bien y los secamos con un trapo de cocina.",
+   "Cortamos las cebollas en juliana y las pochamos a fuego lento con los ajos y el laurel, con bastante aceite.",
+   "Cuando estén bien pochadas subimos el fuego y añadimos los chipirones.",
+   "Mezclamos y añadimos el vino blanco y la pimienta y los dejamos cociendo. La salsa debe reducir casi al máximo, jugando con el fuego para ello",
+   "Procura que los chipirones estén muy bien escurridos porque en caso contrario soltarán demasiado líquido y la sobre cocción los puede endurecer."
+  ],
+  "notas": [
+   "Hay que tener cuidado con la sal y sazonar al final porque a veces vienen ya con algo de sal. Puede hacerse igual con calamares, voladores o potas."
+  ],
+  "fotos": [
+   "chipirones-encebollados.jpg"
+  ],
+  "orden": 17,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "codillo-cocido-al-estilo-aleman",
+  "autor": "Nacha y Pedro",
+  "titulo": "Codillo cocido al estilo alemán",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "2 Codillos salmuerizados",
+   "1 bote de chucrut",
+   "1 cebolla",
+   "1 puerro",
+   "1 manzana (opcional)",
+   "2 zanahorias",
+   "3 clavos de olor",
+   "1 vaso de vino blanco"
+  ],
+  "intro": [],
+  "pasos": [
+   "Para preparar el chucrut enjuagar un poco el contenido del bote con un colador en el chorro del grifo para quitar el sabor de la conserva y escurrirlo bien",
+   "Cocer durante 15min en la olla rápida con un vaso de vino blanco. Sacar, escurrir y reservar.",
+   "En la olla poner los codillos, la cebolla entera pelada con los clavos incrustados, el puerro partido (no importa incluir la parte verde) y lavado para que no tenga tierra, las zanahorias sin piel, la manzana partida en dos y el vino blanco.",
+   "Cubrir bien con agua y cocer durante 1 hora, en la olla a presión. Para que esté en su punto la carne debe de desprenderse fácilmente del hueso.",
+   "Sacar desechando las verduras y el líquido.",
+   "Para presentarlos se quita la piel y los huesos utilizando únicamente la parte magra y se acompaña del chucrut y puré de patatas, que si se ha enfriado calentaremos en el microondas.",
+   "No echar sal porque el codillo ya viene con ella. Si queda soso sazonar al gusto en la mesa",
+   "En caso de utilizar salchichas Frankfurt u otro tipo cocidas, darles un hervor en el líquido de cocción una vez sacados los codillos."
+  ],
+  "notas": [],
+  "fotos": [
+   "codillo-cocido-al-estilo-aleman.jpg"
+  ],
+  "orden": 18,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "coliflor",
+  "autor": "Marta y Gonzalo",
+  "titulo": "Coliflor",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 coliflor",
+   "Ajo en polvo",
+   "Aceite",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se dejan solo los arbolitos de la coliflor y se separan dejándolos muy pequeñitos.",
+   "Se embadurnan bien de aceite",
+   "Se añade el ajo y la sal y se revuelve bien.",
+   "Se pone sobre papel de horno en la bandeja del horno y bien extendido. Que solo haya una capa.",
+   "Mientras se precalienta el horno a tope, arriba y abajo.",
+   "Mientras se cocina hay que revolverlo alguna vez.",
+   "Cuando empiece a estar dorado se saca."
+  ],
+  "notas": [],
+  "fotos": [
+   "coliflor.jpg"
+  ],
+  "orden": 19,
+  "categoria": "Verduras"
+ },
+ {
+  "id": "crema-de-alcachofas-y-espinacas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Crema de alcachofas y espinacas",
+  "raciones": "Ingredientes para 8 personas:",
+  "ingredientes": [
+   "1kg. de alcachofas limpias troceadas (pueden ser congeladas)",
+   "500gr. de espinacas (pueden ser congeladas)",
+   "1 cebolla grande",
+   "1 puerro",
+   "100ml. de aceite de oliva virgen extra",
+   "1l. de agua o caldo de verdura",
+   "250ml. de leche evaporada o nata líquida para cocinar",
+   "50gr. de queso grana padano rallado",
+   "Sal",
+   "Pimienta"
+  ],
+  "intro": [],
+  "pasos": [
+   "Descongelar las alcachofas y espinacas",
+   "Se pican la cebolla y el puerro pequeñas.",
+   "Se pochan la cebolla y el puerro con un poco de sal en la misma olla que vamos a hacer la crema.",
+   "Se añaden las alcachofas y a fuego medio darles unas vueltas hasta que se doren un poco y procurando que no se peguen.",
+   "Añadir el agua o caldo, las espinacas y la leche evaporada",
+   "Dejar hervir unos minutos y cerrar la olla rápida.",
+   "Cocer con presión durante 15 m y dejar que baje la presión fuera del fuego antes de abrir.",
+   "Triturar y pasar por un colador para eliminar las fibras. Añadir el parmesano y rectificar de sal y pimienta (si se tritura con la termomix durante 2 o 3 minutos no es necesario colarla)."
+  ],
+  "notas": [
+   "Con las cantidades mencionadas salen casi tres litros de crema, y si sobra puede congelarse perfectamente y utilizarla con posterioridad."
+  ],
+  "fotos": [],
+  "orden": 20,
+  "categoria": "Sopas y cremas"
+ },
+ {
+  "id": "ensalada-de-espinacas-queso-pasas-y-pinones",
+  "autor": "Nacha y Pedro",
+  "titulo": "Ensalada de espinacas, queso, pasas y piñones",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 bolsa de brotes tiernos de espinacas o baby",
+   "Queso tipo filadelfia",
+   "Pasas sultanas",
+   "Piñones",
+   "Mermelada de frambuesa"
+  ],
+  "intro": [],
+  "pasos": [
+   "Forramos la fuente en la que vamos a servir la ensalada con una capa fina de queso, con una espátula de silicona.",
+   "Añadimos sobre ella las hojas de espinacas.",
+   "En una sartén pequeña y con aceite caliente pero no muy fuerte, añadimos en primer lugar las pasas y a continuación los piñones, procurando que estos no se quemen.",
+   "Apartamos y reservamos con su aceite. Hay que tener en cuenta que los piñones siguen friéndose, aunque los apartemos.",
+   "Un momento antes de llevar la ensalada a la mesa rociamos las espinacas con la fritura y añadimos cinco o seis cucharaditas de mermelada de frambuesa repartidas por la superficie de la ensalada."
+  ],
+  "notas": [],
+  "fotos": [],
+  "orden": 21,
+  "categoria": "Entrantes y ensaladas"
+ },
+ {
+  "id": "ensalada-de-melocoton-y-jamon-serrano-con-salsa-de-agua-de-a",
+  "autor": "Clara y Jaime",
+  "titulo": "Ensalada de melocotón y jamón serrano con salsa de agua de azahar",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "5 melocotones maduros",
+   "1 cucharada sopera de aceite de oliva",
+   "2 endivias rojas o blancas con las hojas separadas",
+   "50gr. de canónigos",
+   "50gr. de pequeños brotes frescos de lechuga",
+   "100gr. de jamón serrano fino en lonchas (10-12 lonchas)",
+   "Sal y pimienta",
+   "",
+   "Aliño",
+   "3 cucharadas soperas de agua de azahar",
+   "1 cucharada sopera de vinagre balsámico",
+   "1 cucharada sopera de sirope de arce",
+   "3 cucharadas soperas de aceite de oliva"
+  ],
+  "intro": [],
+  "pasos": [
+   "Corta por la mitad los melocotones y quita el hueso. Corta cada mitad en 3 gajos, colócalos en un bol y añade de aceite de oliva un poco de sal y pimienta. Remuévelo bien para cubrir bien todos los trozos.",
+   "Coloca en una parrilla muy caliente los melocotones déjalos 1 minuto por cada lado. Así consigues que se doren sin que se cocinen, quieres que se vean las líneas marrones. Retira los melocotones y déjalos reposar.",
+   {
+    "nota": "Para hacer el aliño:",
+    "reinicia": true
+   },
+   "Coloca el agua de azahar, el vinagre, y el sirope de arce en un bol y mezcla bien. Añade el aceite poco a poco y sigue removiendo, el aliño queda denso.",
+   "En la ensaladera pon capas de melocotón, endivia, canónigos, brotes frescos de lechuga y el jamón serrano. Cubre con el aliño sin empapar todo. Listo!"
+  ],
+  "notas": [],
+  "fotos": [
+   "ensalada-de-melocoton-y-jamon-serrano-con-salsa-de-agua-de-a.jpg"
+  ],
+  "orden": 22,
+  "categoria": "Entrantes y ensaladas"
+ },
+ {
+  "id": "esparragos-trigueros-de-la-abuela-concha",
+  "autor": "Nacha y Pedro",
+  "titulo": "Espárragos trigueros de la abuela Concha",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "2 manojos de espárragos trigueros, si son de campo mejor",
+   "4 huevos",
+   "1 pimiento seco o ñora",
+   "Aceite virgen extra",
+   "Pimentón de la Vera",
+   "Vinagre",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se le quitan las semillas al pimiento, se limpia en el chorro de agua y se pone a remojo en un vaso con agua caliente.",
+   "Una vez hidratados se les quita la carne y se reserva con el agua de hidratarse.",
+   "Se trocean los espárragos uno a uno con las manos hasta el trozo en que ya no se deja.",
+   "Se enjuagan, se escurren, se sazonan y se fríen en una sartén con no mucho aceite.",
+   "Una vez fritos se echa una cucharada de postre de pimentón y se sofríe procurando que no se queme, para lo cual se puede echar medio vaso de agua para parar la fritura.",
+   "En un cazo se echan los espárragos fritos con el pimentón, la carne y el líquido del pimentón seco y agua suficiente para los comensales.",
+   "Se sazona y se hierven durante unos 15 minutos.",
+   "Transcurrido ese tiempo, y con el caldo hirviendo se van escalfando los huevos uno a uno procurando que se cuaje la clara pero no la yema. (Otra manera de escalfar los huevos es hacer una bolsita con un film trasparente con el huevo dentro, y cogiéndola por la parte superior con los dedos, introducirla sin soltarla en un cazo con agua hirviendo y una vez cuajado sacarla).",
+   "Se van sirviendo en cuencos en los que luego se rellenan con los espárragos y su caldo."
+  ],
+  "notas": [
+   "A mí me gusta ya en la mesa, aderezarlos con un poco de vinagre."
+  ],
+  "fotos": [
+   "esparragos-trigueros-de-la-abuela-concha.jpg"
+  ],
+  "orden": 23,
+  "categoria": "Verduras"
+ },
+ {
+  "id": "gazpacho-perez-de-los-cobos",
+  "autor": "Nacha y Pedro",
+  "titulo": "Gazpacho Pérez de los Cobos",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1,5kg. de tomates",
+   "1 pimiento verde italiano",
+   "1/3 de diente de ajo",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se introducen en la thermomix los tomates lavados y cortados, el pimiento lavado y sin semillas, el ajo, un buen chorro de aceite y la sal, y se tritura al máximo durante 3 minutos.",
+   "Se prueba y rectifica de sal y aceite si es necesario, triturándolo unos segundos.",
+   "A continuación, se cuela con un colador removiendo con un cucharón (es mucho más rápido) y se mete en la nevera. — Dependiendo del tipo de tomate es posible que resulte un poco espeso, en ese caso añadir un poco de agua fría al final del colado. — Si no se quiere colar es necesario triturarlo durante al menos 6 minutos."
+  ],
+  "notas": [
+   "La cantidad de aceite y sal depende del gusto de cada uno, pero yo lo hago generalmente bastante “aceitoso”, y puede ilustrarse con un poco de jamón picado y un chorrito de aceite por encima.",
+   "A veces, si no ha estado suficiente tiempo triturando, adquiere una textura como de cortado. En este caso basta, a la hora de comerlo, con darle unas vueltas con una minipimer para darle la textura mucho más agradable.",
+   "Cuando más rico está es el mismo día de hacerlo pues se conserva mal. Si quiere conservarse más tiempo, sin que cambie el sabor, hay que añadirle un poco de vinagre.",
+   "Debe comerse bien frío por lo que hay que hacerlo con tiempo suficiente.",
+   "A mí me gusta ya en la mesa, aderezarlos con un poco de vinagre."
+  ],
+  "fotos": [
+   "gazpacho-perez-de-los-cobos.jpg"
+  ],
+  "orden": 24,
+  "categoria": "Sopas y cremas"
+ },
+ {
+  "id": "huevos-fritos-con-pimenton",
+  "autor": "Nacha y Pedro",
+  "titulo": "Huevos fritos con pimentón",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 o 2 huevos por persona",
+   "Aceite de oliva virgen extra",
+   "Pimentón",
+   "Vinagre",
+   "Sal"
+  ],
+  "intro": [
+   "Esta receta sí que es fácil. Se trata de tomar los huevos fritos de una manera ligeramente distinta."
+  ],
+  "pasos": [
+   "En una sartén pequeña y con abundante aceite y muy caliente se van friendo los huevos uno a uno con esmero.",
+   "Cuando se echa en la sartén hay que recogerlo con la ayuda de la espumadera para que no se esparza (si es muy fresco casi no hace falta) y luego se mueve y salpica el aceite para que caiga sobre la yema y clara hasta el punto que se desee. A mí me gustan con “puntilla” y sin cuajar excesivamente.",
+   "Una vez fritos se retira la sartén del fuego, quitamos un poco de aceite si este es muy abundante dejándolo enfriar ligeramente y añadimos una cucharadita de pimentón y un poquito de vinagre, removiendo rápidamente con cuidado de que no se queme",
+   "Por último rociamos los huevos con este mejunje y acompañamos con un buen pan."
+  ],
+  "notas": [],
+  "fotos": [
+   "huevos-fritos-con-pimenton.jpg"
+  ],
+  "orden": 25,
+  "categoria": "Huevos"
+ },
+ {
+  "id": "huevos-benedict-new-york-style",
+  "autor": "Clara y Jaime",
+  "titulo": "Huevos Benedict New York style :-)",
+  "raciones": "Ingredientes para 2 personas:",
+  "ingredientes": [
+   "4 rebanadas de english muffins o volován / o pan de molde en su defecto",
+   "Un paquete de salmón ahumado o jamón york en lonchas",
+   "4 huevos frescos",
+   "Sal y Pimienta",
+   "",
+   "Salsa",
+   "1 yema de huevo",
+   "75 g de mantequilla",
+   "1 cucharada de zumo de limón",
+   "½ cucharada de agua fría",
+   "Pizca de sal"
+  ],
+  "intro": [
+   "Para hacer la salsa"
+  ],
+  "pasos": [
+   "Echar en un cazo la yema de huevo, el limón, el agua y la sal. Batir con unas varillas.",
+   "Poner el cazo a fuego bajo y agregar un trozo pequeño de mantequilla. En cuanto empiece a disolverse, remover con las varillas y añadir el resto de la mantequilla.",
+   "Seguir batiendo, con cuidado de no subir la temperatura del fuego y vigilando que no se cree vapor.",
+   "Aparte el cazo del calor de vez en cuando y batir con energía. En cuanto las varillas dejen surcos en el fondo, calentar un poco más hasta conseguir una consistencia cremosa. Verter la salsa en un recipiente tibio, para que no se solidifique la mantequilla.",
+   {
+    "nota": "Para hacer los huevos",
+    "reinicia": true
+   },
+   "Hay varios métodos de hacer los huevos poché. Nosotros cortamos 4 trozos de film transparente de 15x15cm y los ponemos cada uno encima de un bol.",
+   "Aplicamos una capa de aceite en cada uno (para evitar que se queden pegados los huevos al film) y cascamos un huevo en cada bol con film. Les echamos sal.",
+   "Luego doblamos el film para hacer paquetitos ajustándonos al tamaño del huevo y los cerramos sin dejar casi aire con los cierres de hielo metálico (o las pinzas de Ikea)",
+   "Los ponemos en un cazo hirviendo durante 4 minutos. Si son muy grandes, 5min."
+  ],
+  "notas": [
+   "Mientras se hacen los huevos, tostamos las english muffin, ponemos 2 capas de salmón ahumado. Cuando el huevo está listo, lo sacamos y sin quemarnos lo abrimos y lo dejamos caer encima del salmón (cae dado la vuelta, al revés de como se ha cocido). Cubrimos con salsa holandesa y espolvoreamos un poquito de perejil. Servir acompañado de ensalada y/o patatas panaderas."
+  ],
+  "fotos": [
+   "huevos-benedict-new-york-style.jpg"
+  ],
+  "orden": 26,
+  "categoria": "Huevos"
+ },
+ {
+  "id": "huevos-rellenos-con-bechamel-o-mayonesa",
+  "autor": "Nacha y Pedro",
+  "titulo": "Huevos rellenos con bechamel o mayonesa",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "6 huevos",
+   "2 latas de atún",
+   "Tomate frito",
+   "Bechamel o mayonesa"
+  ],
+  "intro": [],
+  "pasos": [
+   "Cocemos los huevos y una vez fríos, los pelamos, los cortamos en dos y le vaciamos la yema.",
+   "Dejamos dos de las yemas aparte para luego adornar la fuente.",
+   "Machacamos las restantes con el atún (mejor en aceite de oliva) y dos cucharadas de tomate (buscar uno que tire a dulcito el Ida a mí me gusta mucho).",
+   "Una vez todo mezclado rellenamos cada mitad abundantemente y las colocamos en una fuente boca abajo y, o bien los cubrimos con mahonesa o bien con bechamel",
+   "Rallamos el huevo que habíamos reservado y lo espolvoreamos por encima",
+   "Si es con bechamel añadimos queso rallado y lo metemos en el horno para calentar y gratinar. Con mayonesa es mejor servirlos fríos."
+  ],
+  "notas": [],
+  "fotos": [
+   "huevos-rellenos-con-bechamel-o-mayonesa.jpg"
+  ],
+  "orden": 27,
+  "categoria": "Huevos"
+ },
+ {
+  "id": "jibia-o-sepia-a-la-plancha",
+  "autor": "Nacha y Pedro",
+  "titulo": "Jibia o sepia a la plancha",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "6 huevos",
+   "2 latas de atún",
+   "Tomate frito",
+   "Bechamel o mayonesa"
+  ],
+  "intro": [],
+  "pasos": [
+   "Pon la plancha a calentar y mientras se calienta prepara el aliño de ajo y perejil. Para ello, pica finamente los ajos y el perejil y los machacas en un mortero junto con un poco de sal hasta formar una pasta. Añade un chorro de aceite y el zumo del limón, mezcla y reserva.",
+   "Limpia bien la sepia y trocea en cuadros medianos, no los piques muy pequeños ya que al calor estos reducirán su tamaño. Escurre bien y sécala con ayuda de un paño de cocina o papel absorbente.",
+   "Pon unas gotas de aceite en la plancha que ya debe estar bien caliente y añade los trozos de sepia y cocina removiendo durante un minuto.",
+   "Verás como la sepia suelta agua, sácala de la plancha y ponla sobre un papel de cocina para secarla, y seca también la plancha pasándole un papel con cuidado de no quemarte. Cuando vuelva a estar caliente, añade unas gotas de aceite y cocina la sepia durante dos minutos a fuego fuerte para que se dore.",
+   "Añade inmediatamente el aliño de ajo y perejil y saltea todo junto durante unos segundos y sirve. También se puede añadir el majado en la fuente, fuera de la plancha."
+  ],
+  "notas": [],
+  "fotos": [
+   "jibia-o-sepia-a-la-plancha.jpg"
+  ],
+  "orden": 28,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "judias-con-almejas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Judías con almejas",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "½ kg de judías blancas",
+   "½ kg de almejas",
+   "1 cebolla",
+   "1 puerro",
+   "2 dientes de ajo",
+   "100ml. de vino blanco",
+   "Fumé",
+   "Perejil picado",
+   "Laurel",
+   "Azafrán"
+  ],
+  "intro": [],
+  "pasos": [
+   "La noche anterior ponemos las judías a remojo.",
+   "En la olla en que vamos a cocinar pondremos a pochar a fuego lento la cebolla, el puerro, y el laurel.",
+   "Dejamos las almejas en un bol con agua fresca y sal durante una hora para que se limpien y suelte la arena que puedan tener.",
+   "En una olla aparte ponemos las judías cubiertas de agua y las “asustamos” dos o tres veces. Para ello las pondremos a hervir y rompiendo el hervor al echarle un poco de agua fría y quitando la espuma que se forma. Con ello parece ser que las judías estarán más tiernas y producirán menos gases en la digestión.",
+   "Una vez asustadas las añadimos al refrito y las cubrimos con el fumé, procurando que no nos queden ni muy caldosas ni secas",
+   "Incorporamos el azafrán sazonamos y cocemos a presión durante 20 m.",
+   "En una sartén freímos los ajos picados con cuidado de que no se quemen para lo que añadiremos el vino blanco. Dejamos que hierva y evapore el alcohol y añadimos las almejas escurridas y el perejil y tapamos. Cuando se abran apartamos y reservamos.",
+   "A los 20 m de cocción a presión apartaremos la olla del fuego y comprobamos si están tiernas, rectificando de sal y líquido si es necesario. En caso de que el caldo no esté trabado se pueden machacar unas cuantas judías y añadirlas.",
+   "A continuación, se añaden las almejas con su líquido agitando la olla con movimientos circulares o de vaivén para evitar que las judías se rompan.",
+   "Dejamos cocinar dos minutos con el fuego al mínimo y dejamos reposar para que los sabores se mezclen."
+  ],
+  "notas": [],
+  "fotos": [
+   "judias-con-almejas.jpg"
+  ],
+  "orden": 29,
+  "categoria": "Legumbres y guisos"
+ },
+ {
+  "id": "judias-o-lentejas-con-verduras-en-olla-rapida",
+  "autor": "Nacha y Pedro",
+  "titulo": "Judías o lentejas con verduras en olla rápida",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "500gr. de legumbres",
+   "1 cebolla",
+   "1 puerro",
+   "2 tomates",
+   "1 pimiento rojo mediano",
+   "1 pimiento verde",
+   "3 zanahorias",
+   "200gr. de calabaza",
+   "3 dientes de ajo",
+   "2 pimientos secos",
+   "1 cucharada de postre de pimentón",
+   "Laurel"
+  ],
+  "intro": [],
+  "pasos": [
+   "La noche anterior ponemos las judías a remojo. Los pimientos secos les quitaremos las semillas los lavaremos y los pondremos también a remojo en un vaso. Las lentejas si son pardinas pueden hacerse sin poner en remojo, en cuyo caso tendremos que cocinarlas con mucho más líquido, pero siempre que sea posible es mejor ponerlas a remojo.",
+   "En la olla en que vamos a cocinar pondremos a pochar a fuego lento la cebolla, el puerro, los ajos previamente picados y el laurel, agregando a continuación los pimientos, las zanahorias peladas y la calabaza cortados todos ellos en tacos. Una vez rehogados añadimos los tomates rallados subiendo un poco el fuego y añadiendo aceite si fuera necesario hasta que el tomate esté hecho y por último la cucharada de pimentón que mezclaremos bien.",
+   "Previamente habremos sacado la carne de los pimientos con una cuchara o cuchillo de postre y lo añadimos al refrito con el agua de hidratación de los pimientos secos.",
+   "En una olla aparte ponemos las judías cubiertas de agua y las “asustamos” dos o tres veces. Para ello las pondremos a hervir y rompiendo el hervor al echarle un poco de agua fría y quitando la espuma que se forma. Con ello parece ser que las judías estarán más tiernas y producirán menos gases en la digestión.",
+   "Una vez asustadas las añadimos al refrito y las cubrimos con agua, procurando que no nos queden ni muy caldosas ni secas, sazonamos y cerramos la olla.",
+   "A los 20 m de cocción a presión o 10 m para las lentejas (algo más si no son a remojo), apartaremos la olla del fuego y comprobamos si están tiernas, rectificando de sal y líquido si es necesario. En caso de que el caldo no esté trabado se pueden machacar unas cuantas judías y las mezclamos."
+  ],
+  "notas": [
+   "Pueden utilizarse más tipos de verduras como judías verdes, granos de habas etc., así como judías pintas, rojas o de otra clase. Si queremos darles un poco más de sabor puede utilizarse caldo de verduras en vez de agua o añadir una pastilla de caldo."
+  ],
+  "fotos": [
+   "judias-o-lentejas-con-verduras-en-olla-rapida.jpg"
+  ],
+  "orden": 30,
+  "categoria": "Legumbres y guisos"
+ },
+ {
+  "id": "lomo-de-cerdo-al-horno-con-mostaza-y-miel",
+  "autor": "Nacha y Pedro",
+  "titulo": "Lomo de cerdo al horno con mostaza y miel",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 kg. de lomo de cerdo limpito",
+   "Una cuchara grande de mostaza",
+   "Dos cucharas de miel",
+   "Sal",
+   "Pimienta"
+  ],
+  "intro": [],
+  "pasos": [
+   "Calentamos el horno a 200 grados, salpimentamos y embadurnamos el lomo, primero con mostaza y luego con miel, procurando que quede bien impregnada.",
+   "En una fuente de horno echamos un chorrito de agua y el lomo, colocándolo a asar.",
+   "Hay que mirar de vez en cuando para que no se queme. Cuando veamos que nos gusta la pinta, le damos la vuelta para que se dore también por la otra cara.",
+   "Cuando esté hecho, lo retiramos de la fuente y…veremos que el fondo de la fuente tiene pegado el azúcar y mostaza medio quemada: la rascamos con una cuchara y le echamos agua para hacer una salsa.",
+   "La servimos en lonchas finas echándole la salsa por encima acompañado de puré de patatas o ensalada."
+  ],
+  "notas": [],
+  "fotos": [
+   "lomo-de-cerdo-al-horno-con-mostaza-y-miel.jpg"
+  ],
+  "orden": 31,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "merluza-al-horno-con-mayonesa",
+  "autor": "Nacha y Pedro",
+  "titulo": "Merluza al horno con mayonesa",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "Una merluza o pescadilla grande sin cabeza ni raspa",
+   "Mayonesa"
+  ],
+  "intro": [],
+  "pasos": [
+   "Al comprar la merluza diremos al pescadero que nos la prepare sin cabeza y sin raspa, de manera que se quede abierta para luego untarle la mahonesa",
+   "Precalentaremos el horno a 220 º. En una fuente o bandeja de horno echamos una cuchara de aceite para que la merluza no descanse en seco.",
+   "Sazonamos, ponemos la merluza en la bandeja, con la piel hacia abajo, y cubrimos toda ella con una capa gruesa de mayonesa. Antes de esto y para mejorar el plato podemos colocar encima de la merluza unas gambas o gambones y luego cubrimos.",
+   "Lo metemos en el horno y cuando veamos que la mayonesa está doradita lo sacamos…. y a la mesa!",
+   "Puede hacerse exactamente igual por ejemplo con unos lomos en vez de la merluza entera."
+  ],
+  "notas": [],
+  "fotos": [
+   "merluza-al-horno-con-mayonesa.jpg"
+  ],
+  "orden": 32,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "migas-de-harina-de-trigo-en-microondas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Migas de harina de trigo en microondas",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 vaso (250ml.) de harina de sémola de trigo",
+   "1 vaso (250ml.) de agua",
+   "3 dientes de ajo",
+   "40ml. de aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "intro": [
+   "Estas migas son típicas de una zona del sur de España que va desde las Alpujarras granadinas hasta Albacete, pasando por las provincias de Almería y Murcia. Se hacían en el campo en una sartén con el trébede sobre fuego de leña, y se comían de “cuchará y paso atrás” acompañadas de multitud de cosas: pimientos fritos, ensalada de tomate, rábanos, aceitunas, chistorra, morcilla, chorizo, tocino, boquerones fritos, uvas, pepino etc. etc. incluso acompañando a un huevo frito. Esta receta es una manera de hacerlas muy fácil (las de sartén llevan mucho trabajo y tiempo) y están muy buenas."
+  ],
+  "pasos": [
+   "En una sartén freímos los ajos laminados, con cuidado de que no se quemen, y los echamos a continuación junto con el aceite, en un recipiente de microondas de cristal con tapadera, junto con el agua y la sal, y calentamos durante 2 minutos a máxima potencia. Sacamos y añadimos, poco a poco y removiendo con un tenedor o cuchara la harina.",
+   "Introducimos el recipiente en el microondas tapado durante 4 minutos.",
+   "Sacamos del micro que estará hecho un bloque (es lo normal). Con ayuda de un tenedor lo “deshacemos” rompiendo ese bloque y dejándolo con aspecto un poco migajoso. Tapamos y lo volvemos a introducir otros 4 minutos para que terminen de hacerse. Al sacarlas se mueven nuevamente y ya están listas.",
+   "Para que tome el típico sabor de las migas de sartén, las pasamos por la sartén manchada de aceite calentándolas un rato y removiendo para que no se quemen.",
+   "Se sirven acompañadas de lo que más nos guste."
+  ],
+  "notas": [],
+  "fotos": [
+   "migas-de-harina-de-trigo-en-microondas.jpg"
+  ],
+  "orden": 33,
+  "categoria": "Panes y masas"
+ },
+ {
+  "id": "naranjas-con-aceite-de-oliva-miel-y-hierbabuena",
+  "autor": "Nacha y Pedro",
+  "titulo": "Naranjas con aceite de oliva, miel y hierbabuena",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "4 naranjas",
+   "2 cucharadas de miel",
+   "4 cucharadas soperas de AOVE",
+   "El zumo de media naranja",
+   "Hojas de menta o hierbabuena"
+  ],
+  "intro": [],
+  "pasos": [
+   "Para pelar las naranjas, cortar los 2 extremos (superior e inferior) y colocar una de las bases sobre la tabla de cortar. Con el cuchillo ir cortando de arriba abajo de modo que quede en carne viva (sin que queden trozos de piel ni membranas) sin alterar la forma de la fruta y por último cortarlas en rodajas.",
+   "Poner la miel, el aceite y zumo de media naranja en un bote de cristal y calentarlo unos segundos en el microondas para que se ponga fluido únicamente. Cerrar el bote y agitar bien. La otra media naranja se puede pelar, cortar y añadir al resto",
+   "En una fuente colocamos las naranjas cortadas y las regamos con el mejunje, y por último espolvoreamos con las hojas de hierbabuena previamente lavada y cortada en trocitos con unas tijeras."
+  ],
+  "notas": [],
+  "fotos": [
+   "naranjas-con-aceite-de-oliva-miel-y-hierbabuena.jpg"
+  ],
+  "orden": 34,
+  "categoria": "Postres"
+ },
+ {
+  "id": "ossobuco",
+  "autor": "Nacha y Pedro",
+  "titulo": "Ossobuco",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "4 trozos de ossobuco de ternera",
+   "2 cebollas",
+   "1 puerro",
+   "1 zanahoria",
+   "1 pimiento rojo pequeño",
+   "3 dientes de ajo",
+   "2 tomates maduros",
+   "Caldo de carne o verduras",
+   "1 vaso de vino tinto",
+   "2 hojas de laurel",
+   "Aceite de oliva virgen extra",
+   "Harina",
+   "Pimienta molida",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Comenzamos dando unos cortes con el cuchillo en los bordes de la carne. Esto se hace para que al cocerlo no se deforme la pieza y quede plana.",
+   "Salpimentamos y rebozamos con harina los trozos de ossobuco y los sellamos con aceite de oliva en la misma olla donde vayamos a cocinar y reservamos.",
+   "Picamos las cebollas, el puerro y los ajos y los pochamos en ese mismo aceite con las hojas de laurel.",
+   "Una vez pochado añadimos el pimiento, la zanahoria pelada y cortada en tacos y por último los tomates rallados y dejamos que se frían. Podemos utilizar tomate ya frito o mezcla de ambos, que es como a mí más me gusta, ya que resulta mucho más rico, por el conjunto de acidez y dulzor que aportan cada uno de ellos.",
+   "Incorporamos a la olla la carne y el vaso de vino tinto, cociendo unos 3 minutos a fuego fuerte para que se evapore el alcohol. Una vez evaporado, cubrimos con el caldo de carne o verduras y dejamos cocer 30 minutos en una olla rápida.",
+   "Una vez la carne en su punto puede concentrarse un poco la salsa, si esta está excesivamente caldosa y servirse, o retirar la carne y triturar el resto para dejar una salsa homogénea.",
+   "Se puede acompañar de patatas fritas, puré de patatas o arroz blanco."
+  ],
+  "notas": [],
+  "fotos": [
+   "ossobuco.jpg",
+   "ossobuco-2.jpg"
+  ],
+  "orden": 35,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "paella-de-calamares-en-olla-rapida",
+  "autor": "Nacha y Pedro",
+  "titulo": "Paella de calamares en olla rápida",
+  "raciones": "Ingredientes para 6 personas:",
+  "ingredientes": [
+   "½ kg de arroz bomba",
+   "Fume de pescado",
+   "½ kg de mejillones",
+   "½ kg de sepia o chopitos",
+   "½ kg de gambas arroceras",
+   "2 tomates grandes",
+   "2 pimientos, uno rojo y el otro verde",
+   "3 dientes de ajos",
+   "Sal",
+   "Azafrán o colorante alimentario"
+  ],
+  "intro": [],
+  "pasos": [
+   "La sepia o chopitos pueden ser congelados o frescos. En este caso deberemos limpiarlos y cortarlos en trozos o tiras.",
+   "Las gambas las pelaremos y herviremos las cáscaras con las cabezas colando y reservando tanto el líquido como los cuerpos crudos.",
+   "Los mejillones los abriremos al vapor en una cacerola tapada que pondremos al fuego sin echarle agua. En cuanto estén abiertos, dejamos enfriar y quitaremos las cáscaras y reservaremos. El líquido lo juntaremos con el de las gambas.",
+   "En la olla freiremos en primer lugar los ajos, que dejaremos o retiraremos, para a continuación añadir los pimientos, a los que habremos quitado las semillas y troceado.",
+   "A continuación, añadimos los tomates rallados y dejamos que se frían, añadiendo aceite si vemos que es necesario. Podremos utilizar también tomate frito, en ese caso no será necesario freír sino mezclar.",
+   "Añadimos los calamares y dejamos unos minutos a fuego medio fuerte que suelten el agua y se pongan blancos, añadiendo los mejillones, las gambas, el azafrán o colorante y por último el líquido de cocer los restos de gambas y mejillones. Es importante que el volumen de líquido que echemos sea el mismo que el arroz, completándolo con fumé, caldo de pescado o agua. Probaremos y sazonaremos debiendo quedar ligeramente salado ya que luego el arroz absorberá parte de la sal.",
+   "Calentamos y una vez llegue a ebullición echaremos el arroz y dejamos que vuelva a hervir tapado, pero sin cerrar. En cuanto empiece a hervir, con una rasera removemos ligeramente el fondo de la olla para despegar cualquier adherencia, cerramos y dejamos cocer durante 5 a 7 minutos con presión.",
+   "Apartamos del fuego y dejamos bajar la presión. En caso de que huela a pegado, (a mí siempre se me pega) es bueno enfriar el culo de la olla colocándola en el fregadero con un par de centímetros de agua.",
+   "Una vez sin presión abrimos, si tiene un poco de líquido removemos ligeramente sin llegar al fondo, y dejamos reposar tapado 5 o 10 minutos."
+  ],
+  "notas": [],
+  "fotos": [
+   "paella-de-calamares-en-olla-rapida.jpg"
+  ],
+  "orden": 36,
+  "categoria": "Arroces y pasta"
+ },
+ {
+  "id": "paletilla-o-pata-de-cordero-al-horno-estilo-castellano",
+  "autor": "Nacha y Pedro",
+  "titulo": "Paletilla o pata de cordero al horno estilo castellano",
+  "raciones": "Ingredientes para 1-2 personas:",
+  "ingredientes": [
+   "1 paletilla o pata de cordero lechal",
+   "4 dientes de ajo",
+   "1 ramita de romero o tomillo",
+   "Aceite de oliva virgen extra",
+   "Agua",
+   "Sal"
+  ],
+  "intro": [
+   "A la hora de elegir la paletilla, pata delantera del cordero, buscaremos las más pequeñas calculando una por persona o si es trasera una para dos personas y diremos al carnicero que le dé un par de golpes para romper el hueso sin llegar a partirla. Es importante fijarse en que sean de cordero lechal o lechazo y no ternasco, recental u otras variedades de más edad que no serán igual de tiernas y tendrán un sabor más fuerte. En este caso, y para quitarle un poco de sabor, es recomendable dejarlas la noche anterior o por lo menos tres o cuatro horas en un recipiente cubiertas totalmente de agua con un buen chorro de vinagre."
+  ],
+  "pasos": [
+   "Ponemos a calentar el horno a 150 grados",
+   "Mientras se calienta colocaremos la paletilla en una cazuela de barro o cristal para horno, que previamente habremos secado, salado y embadurnado bien con aceite las dos caras, e introducido algo de ajo y hierbas en las ranuras.",
+   "A continuación, echamos agua en la cazuela hasta que alcance a aproximadamente 1cm de grosor.",
+   "Con el horno caliente la hornearemos durante dos horas aproximadamente, procurando que no se seque, echándole agua si es preciso pero que tampoco quede muy caldosa, dándole la vuelta de vez en cuando y regándola por encima.",
+   "El punto de cocción estará cuando además de separarse fácilmente la carne del hueso, se deshilache."
+  ],
+  "notas": [],
+  "fotos": [
+   "paletilla-o-pata-de-cordero-al-horno-estilo-castellano.jpg"
+  ],
+  "orden": 37,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "pasta-con-anchoas-y-rucula",
+  "autor": "Nacha y Pedro",
+  "titulo": "Pasta con anchoas y rúcula",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "400gr. de espaguetis",
+   "4-6 anchoas",
+   "3 ajos",
+   "1 limón",
+   "Aceite de oliva virgen extra",
+   "1 sobre rúcula",
+   "Queso grana padano"
+  ],
+  "intro": [],
+  "pasos": [
+   "En primer lugar, picamos los ajos bien picaditos, rallamos el limón con cuidado de no pasarnos de la zona blanca y lo exprimimos, reservando todo",
+   "En una sartén lo suficiente grande para que quepan todos los espaguetis, freímos a fuego lento las anchoas con bastante aceite. Cuando hayan desaparecido, echamos los ajos y antes de que empiecen a tostarse añadimos la ralladura del limón, también con cuidado de que no se queme, para lo cual pararemos la fritura con el zumo de limón y lo dejaremos unos segundos después de arrancar otra vez. Reservamos.",
+   "En una olla con suficiente agua sazonada coceremos los espaguetis hasta nuestro gusto, pasándolos una vez cocidos a la sartén que habremos calentado previamente, sin escurrirlos excesivamente para que no queden muy secos y removemos y mezclamos bien.",
+   "Una vez servidos y en la mesa añadiremos la rúcula y el queso rallado al gusto.",
+   "Una variante podría ser añadir unos tallos de albahaca."
+  ],
+  "notas": [],
+  "fotos": [],
+  "orden": 38,
+  "categoria": "Arroces y pasta"
+ },
+ {
+  "id": "pencas-de-acelgas-rellenas-de-jamon-y-queso",
+  "autor": "Nacha y Pedro",
+  "titulo": "Pencas de acelgas rellenas de jamón y queso",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 manojo de acelgas con pencas",
+   "anchas",
+   "Jamón en lonchas",
+   "Queso en lonchas",
+   "1 huevo",
+   "Pan rallado"
+  ],
+  "intro": [],
+  "pasos": [
+   "En primer lugar, lavamos y cortamos el manojo de acelgas, separando y limpiando los troncos (pencas), que conservaremos enteros.",
+   "A continuación, las cocemos procurando no mezclar las hojas y las pencas. Lo mejor es cocer todo ello al vapor en una olla rápida, colocando sobre el cacharro separador en primer lugar las hojas y encima las pencas. Echamos un vaso de agua, salamos, cerramos y cocemos a presión unos siete minutos, dejando que baje la presión fuera del fuego.",
+   "Una vez sin presión separamos las pencas y reservaremos. La parte verde podremos comerlas con aceite y vinagre, esparragada: salteadlas con un poco de aceite, ajos laminados, vinagre y pimentón o cualquier otra receta.",
+   "Pondremos las pencas sobre un paño de cocina para secarlas. A continuación, cogeremos una y sobre ella colocaremos una loncha de jamón y otra de queso y cerraremos con otra del mismo tamaño, como si fuera un sándwich. También se pueden cortar cada penca por la mitad para formar el sándwich.",
+   "Batiremos el huevo y prepararemos un plato con pan rallado para rebozarlos, pasándolas primero por el huevo, friéndolas por tandas.",
+   "Una vez fritas las iremos dejando en una bandeja con papel de cocina."
+  ],
+  "notas": [],
+  "fotos": [],
+  "orden": 39,
+  "categoria": "Verduras"
+ },
+ {
+  "id": "perdices-o-codornices-en-escabeche",
+  "autor": "Nacha y Pedro",
+  "titulo": "Perdices o codornices en escabeche",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "2 perdices o 4 codornices",
+   "1 cebolla",
+   "1 puerro",
+   "2 zanahorias",
+   "⅔ de vaso de vino blanco",
+   "⅓ de vaso de vinagre",
+   "6 dientes de ajo",
+   "2 hojas de laurel",
+   "12 granos de pimienta",
+   "1 ramita de tomillo",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "Limpiar bien las perdices o codornices especialmente la zona de la tripa, secarlas, sazonarlas, introducir el tomillo en la zona de la tripa y atarlas para que cuando las guisemos salgan enteras.",
+   "En la olla rápida y con el aceite fuerte se sellan dorándolas por todos lados. Se sacan y reservan.",
+   "En ese mismo aceite se pocha la cebolla cortada en juliana y el puerro picado y a continuación la zanahoria pelada y cortada en rodajas, el laurel, los ajos y la pimienta.",
+   "Reincorporamos las perdices o codornices a la olla asentándolas sobre el pochado, vertemos el vino y el vinagre y la sal y lo dejamos hervir unos minutos para que se evapore el alcohol y cerramos la olla",
+   "Dado que la carne de las perdices suele ser dura, las coceremos entre 25 o 30 minutos y las codornices 10 o 15 m.",
+   "Transcurrido el tiempo, retiramos la olla del fuego y dejamos que se libere totalmente la presión antes de abrir la olla. Comprobamos el punto de cocción, rectificando de sal si es necesario y si están duras las tendremos un poco más de tiempo.",
+   "Este escabeche se puede servirse frío, tibio o caliente y acompañado de patatas fritas. En todo caso es conveniente dejarlo reposar unas horas antes de consumir."
+  ],
+  "notas": [],
+  "fotos": [
+   "perdices-o-codornices-en-escabeche.jpg"
+  ],
+  "orden": 40,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "pescado-al-horno-con-patatas",
+  "autor": "Nacha y Pedro",
+  "titulo": "Pescado al horno con patatas",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 pescado de 750gr.",
+   "4 patatas medianas",
+   "1 cebolla",
+   "1 pimiento verde",
+   "1 pimiento rojo",
+   "2 tomates pequeños"
+  ],
+  "intro": [
+   "Esta receta es buena para todo tipo de pescados y especialmente para pescados de roca como: pargo, urta, dorada, sama, sargo, lubina, corvina etc. Al pescadero le pediremos que lo prepare para el horno, es decir: entero sin vísceras y sin escamas. Ya en casa a mí me gusta repasarlo: desescamándolo y limpiando bien la zona de las vísceras, así como los restos de sangre cuajada que se forman pegados a la raspa central, con el dedo y raspando con la punta de un cuchillo si fuera necesario."
+  ],
+  "pasos": [
+   "Cortamos las patatas en rodajas no muy finas y la cebolla y los pimientos en juliana y los freímos todos juntos a fuego no excesivamente fuerte.",
+   "Sazonamos el pescado por fuera y por la zona de la tripa y haremos uno o varios cortes, dependiendo del tamaño del pescado, donde incrustaremos unas rodajas de limón.",
+   "Cuando las patatas estén a medio hacer (ya que se terminarán de hacer en el horno), las pondremos en una fuente de horno, escurriéndolas ligeramente, en forma de cama y sobre ella colocaremos el pescado, que regaremos con unas cucharadas de aceite sobrante o AOVE, y los tomates cortados a la mitad.",
+   "El horno se deberá precalentar a 190 grados y el tiempo de cocción unos 20 minutos, dependiendo del tamaño. Su punto de cocción será cuando se separe fácilmente la carne de la espina en la zona central."
+  ],
+  "notas": [],
+  "fotos": [
+   "pescado-al-horno-con-patatas.jpg"
+  ],
+  "orden": 41,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "pescado-en-blanco",
+  "autor": "Nacha y Pedro",
+  "titulo": "Pescado en blanco",
+  "raciones": "Ingredientes para 5 personas:",
+  "ingredientes": [
+   "1 kg de pescadilla o merluza congelada o fresca.",
+   "5 patatas grandes",
+   "Una cebolla grande",
+   "Aceite de oliva",
+   "2 hojas de laurel",
+   "Pimienta en granos"
+  ],
+  "intro": [],
+  "pasos": [
+   "En una olla ponemos las patatas cortadas trozos grandes, la cebolla en dos mitades (por si alguno le gusta poder quitarla al servirla), un chorro grandecito de aceite, el laurel, los granos de pimienta y la sal. Cubrimos con agua y ponemos a cocer.",
+   "Una vez cocidas y un ratito antes de llevar el plato a la mesa, echamos el pescado cortado en rodajas y lo dejamos cocer tapado de manera que no esté cociendo mucho tiempo para que quede jugoso.",
+   "Este plato puede servirse todo junto o bien separarse, por un lado, el líquido y tomarlo como una sopa con unas gotas de limón, y el resto por otro acompañado de mayonesa.",
+   "Este plato, sirviéndose junto, es la comida típica que se da cuando uno está malo de la barriga."
+  ],
+  "notas": [],
+  "fotos": [
+   "pescado-en-blanco.jpg"
+  ],
+  "orden": 42,
+  "categoria": "Pescados y mariscos"
+ },
+ {
+  "id": "picos",
+  "autor": "Marta y Gonzalo",
+  "titulo": "Picos",
+  "raciones": "Ingredientes para 4 horneadas:",
+  "ingredientes": [
+   "500gr. harina de fuerza",
+   "290gr. agua",
+   "5gr. levadura liofilizada",
+   "10gr. sal",
+   "1 cucharadita de malta",
+   "50gr. aceite de oliva"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se prepara un prefermento con 100g de harina, 100g de agua y toda la levadura.",
+   "Se amasa hasta obtener una masa de textura suave sin grumos.",
+   "Se deja que fermente hasta que doble.",
+   "Se añaden el resto del agua, harina, la sal y la malta y se amasa un poco.",
+   "Se añade el aceite y se sigue amasando.",
+   "Se hace una bola con la masa obtenida y se deja fermentar hasta que doble el volumen, más o menos.",
+   "Se saca y se aplasta bien con las manos hasta obtener una forma de rectángulo como de 30x10.",
+   "Se pincela la masa con aceite de oliva.",
+   "Se cubre y se deja fermentar ¾ de hora.",
+   "Mientras tanto, se calienta el horno a 200º.",
+   "Una vez fermentado se destapa la masa y se cortan a cuchillo tiras de masa de 1cm de ancho más o menos y se estiran hasta la longitud de la bandeja.",
+   "Se meten en el horno de 15 a 20mins y se dejan enfriar."
+  ],
+  "notas": [],
+  "fotos": [
+   "picos.jpg",
+   "picos-2.jpg"
+  ],
+  "orden": 43,
+  "categoria": "Panes y masas"
+ },
+ {
+  "id": "potaje-de-hinojos",
+  "autor": "Nacha y Pedro",
+  "titulo": "Potaje de hinojos",
+  "raciones": "Ingredientes para 6 personas:",
+  "ingredientes": [
+   "1 manojo de hinojos frescos y tiernos",
+   "1 bote mediano de judías blancas cocidas",
+   "2 cebollas",
+   "6 patatas",
+   "½ vaso de arroz",
+   "Aceite de oliva virgen extra",
+   "Colorante"
+  ],
+  "intro": [],
+  "pasos": [
+   "Picamos las cebollas y las pochamos en la misma olla donde vamos a hacer el potaje. Picamos el manojo de hinojos y una vez pochada la cebolla echamos el hinojo y lo sofreímos un par de minutos para que suelten el aroma.",
+   "Añadimos las patatas cascándolas y les damos un par de vueltas antes de añadir el agua y las judías, que habremos enjuagado en el chorro del agua sobre un colador para quitarle el líquido y el sabor de la conserva. Por último sazonamos y añadimos el colorante.",
+   "Todo ello se pone a cocer y cuando las patatas estén casi cocidas añadiremos el arroz y rectificamos de sal. Es un potaje que debe quedar trabado, ni muy caldoso, ni muy espeso.",
+   "Si utilizamos la olla rápida, tendremos que calcular para abrir antes de que la patata esté totalmente hecha.",
+   "Lo divertido es organizar, con tal motivo, una excursión al campo para coger el manojo de hinojos, cogiendo solo los tallos más tiernos, que son los extremos recién salidos."
+  ],
+  "notas": [
+   "Dada la dificultad para encontrar los hinojos en las grandes ciudades se podría utilizar, en vez del manojo, un bulbo de hinojo que se vende fácilmente en los mercados. Se me ocurre que podría sustituir a una de las cebollas y pocharse igualmente. Yo no lo he hecho, pero lo intentaré."
+  ],
+  "fotos": [
+   "potaje-de-hinojos.jpg"
+  ],
+  "orden": 44,
+  "categoria": "Legumbres y guisos"
+ },
+ {
+  "id": "potaje-de-vigilia-en-olla-rapida",
+  "autor": "Nacha y Pedro",
+  "titulo": "Potaje de vigilia en olla rápida",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "300gr. de garbanzos",
+   "300gr. de espinacas (una bolsa)",
+   "250gr. de bacalao desmigado desalado",
+   "1 cebolla",
+   "1 puerro",
+   "2 dientes de ajo",
+   "1 tomate grande rallado",
+   "2 pimientos secos",
+   "2 rebanadas de pan",
+   "1 huevo",
+   "1 hoja de laurel",
+   "Agua, caldo de pescado o caldo de verduras",
+   "1 cucharada de postre de pimentón de la Vera",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "El día anterior ponemos los garbanzos en agua fría y los dejamos en remojo durante la noche. Hacemos lo mismo con los pimientos secos que habremos lavado y quitado las semillas, dejándolos en un vaso con agua.",
+   "Si no se utiliza bacalao ya desalado ponerlo a remojo 24 horas antes, cambiándole el agua un par de veces.",
+   "En la misma olla que vamos a cocinar el potaje ponemos a freír a fuego medio con bastante aceite los ajos y reservamos.",
+   "A continuación, en el mismo aceite y con el fuego más fuerte freímos las rebanadas de pan y reservamos.",
+   "Sacamos la carne de los pimientos con una cuchara o cuchillo de postre y lo reservamos junto con el agua de hidratación.",
+   "A continuación, y también en la misma olla, se pican y pochan la cebolla y el puerro a fuego lento tapados, y cuando estén listos añadimos la hoja de laurel y los tomates rallados subiendo el fuego.",
+   "Una vez frito se añade el pimentón, removiendo para que se mezcle bien y añadiendo a continuación la carne de los pimientos y su líquido así como otro vaso del líquido que vayamos a utilizar. Echamos ahora en varias tandas las espinacas, que en poco tiempo irán reduciendo su tamaño, el bacalao y los garbanzos previamente escurridos y cubrimos ligeramente con el líquido. Sazonamos, cerramos y cocemos a presión durante unos 20 m.",
+   "Hacemos un majado con los ajos y el pan frito o bien trituramos los ajos y el pan con un poco de líquido con una minipimer.",
+   "Transcurrido el tiempo de cocción, abrimos la olla y comprobamos que los garbanzos están tiernos. Si no es así los coceremos un poco más hasta que estén a nuestro gusto. Una vez logrado echaremos el majado y el huevo, que previamente habremos cocido, pelado y cortado en pequeños trozos y dejaremos reposar un poco antes de servir."
+  ],
+  "notas": [
+   "Se puede sustituir el tomate rallado por tres cucharadas de tomate frito. A mí me gusta mezclar el tomate frito y el rallado porque el frito da un poco de dulzor y el crudo acidez. En cuanto al líquido se puede utilizar cualquiera de los tres o mezclarlos. También se puede utilizar espinacas congeladas."
+  ],
+  "fotos": [
+   "potaje-de-vigilia-en-olla-rapida.jpg"
+  ],
+  "orden": 45,
+  "categoria": "Legumbres y guisos"
+ },
+ {
+  "id": "pure-de-dos-pisos",
+  "autor": "Nacha y Pedro",
+  "titulo": "Puré de dos pisos",
+  "raciones": "Ingredientes para 6 personas:",
+  "ingredientes": [
+   "1 kg carne picada de ternera",
+   "2 cebollas grandes",
+   "3 dientes de ajo",
+   "1 sobre de puré de patata Maggi natural",
+   "1 cucharada de mantequilla",
+   "1 vaso de leche",
+   "1 vaso de agua",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "En una sartén freímos a fuego lento el ajo y la cebolla picados hasta que estén pochados. Añadimos la carne removiendo bien y con el fuego fuerte, añadimos sal y reservamos.",
+   "Aparte hacemos un puré de patatas. Para ello en un cazo ponemos el vaso de agua, la leche, la mantequilla un poco de sal y calentamos casi a ebullición. Apartamos y agregamos el sobre de puré, dejándolo reposar unos segundos y removemos, dándole vueltas, hasta que esté suave.",
+   "En una fuente echamos una capa fina de puré, a continuación, otra de carne, puré, carne y la última de puré. Añadimos queso grana padano rallado, lo gratinamos en el horno y …a la mesa!!!"
+  ],
+  "notas": [],
+  "fotos": [
+   "pure-de-dos-pisos.jpg"
+  ],
+  "orden": 46,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "rabo-de-toro",
+  "autor": "Nacha y Pedro",
+  "titulo": "Rabo de toro",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1,5 Kg de rabo de buey o ternera",
+   "2 cebollas",
+   "1 puerro",
+   "1 zanahoria",
+   "1 pimiento rojo pequeño",
+   "3 dientes de ajo",
+   "2 tomates maduros",
+   "Caldo de carne o verduras",
+   "1 vaso de vino tinto",
+   "2 hojas de laurel",
+   "Aceite de oliva virgen extra",
+   "Harina",
+   "Pimienta molida",
+   "Sal"
+  ],
+  "intro": [
+   "La manera de cocinar este plato, e incluso los ingredientes excepto la carne, es exactamente igual que el ossobuco."
+  ],
+  "pasos": [
+   "Salpimentamos y rebozamos con harina los trozos de rabo y los sellamos con aceite de oliva en la misma olla donde vayamos a cocinar y reservamos.",
+   "Picamos las cebollas, el puerro y los ajos y los pochamos en ese mismo aceite con las hojas de laurel. Una vez pochado añadimos el pimiento, la zanahoria pelada y cortada en tacos y por último los tomates rallados y dejamos que se frían. Podemos utilizar tomate ya frito o mezcla de ambos, que es como a mí más me gusta, ya que resulta mucho más rico, por el conjunto de acidez y dulzor que aportan cada uno de ellos.",
+   "Incorporamos a la olla los rabos y el vaso de vino tinto, cociendo unos 3 minutos a fuego fuerte para que se evapore el alcohol. Una vez evaporado, cubrimos con el caldo de carne o verduras y dejamos cocer 30 minutos en una olla rápida.",
+   "Una vez la carne en su punto, debe de separarse fácilmente la carne del hueso, puede concentrarse un poco la salsa, si esta está excesivamente caldosa y servirse, o retirar los trozos de rabo y triturar el resto para dejar una salsa homogénea."
+  ],
+  "notas": [
+   "Se puede acompañar de patatas fritas, puré de patatas o arroz blanco. Con las sobras si es que quedan, puede hacerse un aperitivo de lujo otro día, con unos saquitos de pasta filo.",
+   "Para ello precalentamos el horno a 200º. Limpiamos los trozos de rabo quitándole los huesos, nos quedamos con la carne y añadimos una ramita de romero y/o tomillo. Extendemos la hoja de pasta filo, colocamos en el centro una cucharada de carne y hacemos un paquetito atándolo en la parte superior con un cordel de cocinar.",
+   "Horneamos los paquetitos hasta que estén dorados, un minuto debería ser suficiente. No los perdáis de vista"
+  ],
+  "fotos": [
+   "rabo-de-toro.jpg",
+   "rabo-de-toro-2.jpg"
+  ],
+  "orden": 47,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "sopaconsome",
+  "autor": "Nacha y Pedro",
+  "titulo": "Sopa—Consomé",
+  "raciones": "Ingredientes para 6 personas:",
+  "ingredientes": [
+   "4 litros de agua",
+   "200gr. de carne de segunda de vacuno (morcillo)",
+   "200gr. de fada o costilla de vacuno",
+   "1 trozo de hueso de vacuno",
+   "1 hueso o codillo de jamón curado",
+   "1 o 2 carcasas de pollo campero",
+   "3 zanahorias",
+   "1 puerro grande incluida la parte verde",
+   "1 nabo",
+   "1 rama de apio",
+   "Sal"
+  ],
+  "intro": [],
+  "pasos": [
+   "En una olla grande se echan los 4 l. de agua y a continuación todos los ingredientes menos el apio, bien lavados especialmente los puerros por si tuviera tierra, y las zanahorias y nabo pelados con un pelapatatas. Sazonamos y ponemos al fuego. Cuando rompa a hervir desespumamos, bajamos el fuego, tapamos la olla y la dejamos hervir al mínimo por lo menos tres horas. Una hora antes de terminar añadimos el apio.",
+   "Trascurrido el tiempo de cocción reponemos el agua evaporada, para ello nos habremos fijado como estaba de llena la olla una vez introducidos todos los ingredientes y antes de ponerla al fuego. Vaciamos todo el líquido en otra olla procurando que no caiga ningún trozo poniendo para ello un colador grande y ayudados de una rasera si es necesario. Si se quiere ser muy purista o delicado se puede utilizar un colador de tela.",
+   "Por último, rectificaremos de sal y dejaremos enfriar y reposar durante la noche en un sitio fresco tapada, para que se separe y solidifique la grasa que quedará en superficie y que quitaremos con una rasera de agujeros pequeños fácilmente. Si se quiere tomar antes habrá que quitarle la grasa de soplando en superficie o con recipientes separadores de grasas como el de la foto."
+  ],
+  "notas": [
+   "Se puede tomar añadiéndole fideos, arroz, menudillos o cualquier otro acompañamiento. Se puede congelar para conservar largo tiempo."
+  ],
+  "fotos": [
+   "sopaconsome.jpg"
+  ],
+  "orden": 48,
+  "categoria": "Sopas y cremas"
+ },
+ {
+  "id": "sopa-de-huevo-frito",
+  "autor": "Nacha y Pedro",
+  "titulo": "Sopa de huevo frito",
+  "raciones": "Ingredientes para 2 personas:",
+  "ingredientes": [
+   "2 huevos",
+   "4 rebanadas de pan",
+   "Taquitos de jamón",
+   "Ajos",
+   "Aceite virgen extra"
+  ],
+  "intro": [],
+  "pasos": [
+   "Se fríen en primer lugar los huevos, se reservan y en el mismo aceite las rebanadas de pan que también se reservan.",
+   "Dejaremos en la sartén un poco de aceite en el que freiremos los ajos fileteados y a continuación una vez sacados, los taquitos de jamón ligeramente.",
+   "En un mortero machacaremos los huevos fritos.",
+   "En un cazo con agua suficiente para el número de comensales, se hierve durante 15 m los ajos y el jamón. Una vez cocidos y ya fuera del fuego, echaremos los huevos machacados.",
+   "Se sirve en un cuenco o plato en el que se pondrá la sopa y encima las rebanadas de pan.",
+   "El secreto es que el líquido con los huevos machacados no hierva ya que entonces se cuajaría la yema."
+  ],
+  "notas": [
+   "Si se quiere ilustrar un poco en vez de agua puede utilizarse algún caldo de verdura o carne rebajado con agua o incluso pastillas de avecrén."
+  ],
+  "fotos": [
+   "sopa-de-huevo-frito.jpg"
+  ],
+  "orden": 49,
+  "categoria": "Sopas y cremas"
+ },
+ {
+  "id": "steak-tartar",
+  "autor": "Nacha y Pedro",
+  "titulo": "Steak tartar",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "300gr. de solomillo de ternera",
+   "10gr. de alcaparras",
+   "30gr. de cebolla tierna",
+   "30gr. de mostaza de la de bolitas",
+   "50gr. de aceite de oliva virgen",
+   "Unas gotas de salsa Worcestershire",
+   "Unas gotas de tabasco.",
+   "Sal.",
+   "Una yema de huevo."
+  ],
+  "intro": [],
+  "pasos": [
+   "Se corta la carne muy pequeña con cuchillo.",
+   "Se preparan todos los ingredientes juntos, menos la yema de huevo.",
+   "Se mezcla con la carne",
+   "Se añade la yema de huevo, se mezcla y se sirve."
+  ],
+  "notas": [],
+  "fotos": [
+   "steak-tartar.jpg"
+  ],
+  "orden": 50,
+  "categoria": "Carnes"
+ },
+ {
+  "id": "tarta-de-manzana",
+  "autor": "Nacha y Pedro",
+  "titulo": "Tarta de manzana",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "Pasta brisa o hojaldre",
+   "1 kg Manzanas reineta (importante), o",
+   "manzana gallega rojita y crujiente.",
+   "1 limón",
+   "Azúcar"
+  ],
+  "intro": [],
+  "pasos": [
+   "Si es pasta brisa pasarle un rodillo o botella de cristal para afinarla, y si es de hojaldre la extendemos en la bandeja de horno forrada con papel y la pinchamos varias veces con un tenedor para que al cocer no suba.",
+   "Una vez puesta la masa en la bandeja, cortamos las manzanas en gajitos finos y las echamos en un bol junto con el zumo del limón, removiendo para que no se pongan negras y le den también un punto rico al sabor.",
+   "Las colocamos en el molde ocupando toda la base de hojaldre o brisa",
+   "Precalentado el horno a 200 grados, y una vez caliente espolvoreamos con azúcar sobre las manzanas y las ponemos a cocer, vigilando que no se queme."
+  ],
+  "notas": [
+   "¡La masa tiene que ser finita para que quede crujiente y rico rico!!!!"
+  ],
+  "fotos": [
+   "tarta-de-manzana.jpg"
+  ],
+  "orden": 51,
+  "categoria": "Postres"
+ },
+ {
+  "id": "zarangollo",
+  "autor": "Nacha y Pedro",
+  "titulo": "Zarangollo",
+  "raciones": "Ingredientes para 4 personas:",
+  "ingredientes": [
+   "1 cebolla",
+   "1 calabacín",
+   "4 – 6 huevos, dependiendo de su",
+   "tamaño",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "intro": [
+   "El zarangollo es un plato típico de la huerta murciana y es realmente un revuelto de estos productos de la huerta y el secreto es dejar que las verduras se hagan lentamente, en sus propios jugos, hasta que queden tiernas."
+  ],
+  "pasos": [
+   "En primer lugar, cortamos la cebolla en juliana fina, y la ponemos a pochar en una sartén con un poco de sal, a fuego suave.",
+   "Lavamos y cortamos el calabacín en rodajas finas, no es necesario pelarlo, y lo juntamos con la cebolla pochada.",
+   "Mezclamos, salamos y subimos un poco el fuego para que todo se caliente, y volvemos a bajarlo hasta que se hagan las verduras.",
+   "A continuación, extraemos el exceso de aceite, si es que lo hay, e incorporamos los huevos previamente batidos, a modo de revuelto."
+  ],
+  "notas": [
+   "Se puede ilustrar con un puñadito de piñones o jamón picado, que previamente sofreiremos en los dos casos en sartén aparte, y añadiremos antes de los huevos."
+  ],
+  "fotos": [
+   "zarangollo.jpg"
+  ],
+  "orden": 52,
+  "categoria": "Verduras"
+ }
+]

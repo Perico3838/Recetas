@@ -1,0 +1,87 @@
+# Recetas de cocina familiares
+
+Una web con las 53 recetas del libro y un sitio para añadir recetas nuevas, con el mismo diseño que los PDFs.
+Es la misma web que se ha preparado en Claude; la única diferencia es `config.js`, que la conecta con la base de datos.
+
+- **Ver recetas:** cualquiera con el enlace. Buscador (por nombre o ingrediente), filtros por tipo de plato y por familia, y favoritas (cada uno las suyas).
+- **En cada receta:** cambiar el número de personas, modo cocina (tachar lo hecho; la pantalla no se apaga), temporizadores en los tiempos de los pasos,
+  y pasar a la receta anterior o siguiente (también deslizando el dedo).
+- **Añadir una receta:** escribiéndola en la web o subiendo un Word (.docx). La foto es obligatoria (si el Word trae una, se usa esa).
+  Se pasa a limpio con el estilo del libro, se revisa y se publica directamente.
+- **Editar o borrar una receta:** el cambio **no se publica hasta que lo apruebes**. Te llega un correo con lo que ha cambiado y un botón
+  «Revisar y aprobar» que abre una página con las dos versiones, una al lado de la otra, para aprobarlo o rechazarlo.
+  Mientras tanto, en la web se sigue viendo la receta como estaba.
+- **Imprimir:** cada receta se imprime como una página del libro.
+- Para añadir o editar hace falta la **clave de la familia**. Se pide una vez en cada móvil u ordenador.
+
+## Qué es cada archivo
+
+Todo va en la misma carpeta (así se puede subir a GitHub de una vez desde la tablet).
+
+| Archivo | Qué es |
+|---|---|
+| `index.html`, `app.js` | La web |
+| `config.js` | Conexión con Supabase (la base de datos donde se guardan las recetas nuevas y los cambios) |
+| `recetas.json` y los `.jpg` | Las recetas y fotos del libro |
+| `recetas.sql` | Las tablas, la clave de la familia, los cambios pendientes y la carpeta de fotos (se pega en Supabase) |
+| `avisar-cambio.ts` | La función que te manda el correo cuando alguien edita o quiere borrar una receta (se pega en Supabase) |
+| `reescribir-receta.ts` | La función que reescribe las recetas nuevas al estilo del libro (opcional, se pega en Supabase) |
+| `mammoth.browser.min.js` | Lector de archivos Word (licencia BSD en `mammoth-LICENSE.txt`) |
+
+## Ponerla en marcha (una sola vez, todo se puede hacer desde la tablet con Chrome)
+
+La app de GitHub para Android no deja subir archivos: usa github.com en el navegador.
+
+### A. Subir la web a GitHub
+1. Descomprime `recetas-familiares.zip` en la tablet (en la app Archivos: mantener pulsado → Extraer).
+2. En github.com, entra con tu cuenta → botón **+** (arriba) → **New repository**.
+   Nombre: `Recetas`, marca **Public** y pulsa **Create repository**.
+3. En la página del repositorio vacío, pulsa **uploading an existing file**. Elige **todos** los archivos de la carpeta descomprimida
+   (son 62) → espera a que terminen de subir → **Commit changes**.
+4. **Settings** → **Pages** → en «Build and deployment», Source: **Deploy from a branch**, rama **main**, carpeta **/ (root)** → **Save**.
+   A los 1-2 minutos la web está en `https://perico3838.github.io/Recetas/`.
+
+### B. Preparar la base de datos (Supabase)
+5. En supabase.com → tu proyecto → **SQL Editor** → **New query**. Pega todo el contenido de `recetas.sql`
+   (lo más fácil: ábrelo en GitHub → botón «Copy raw file»), cambia `CAMBIA-ESTA-CLAVE` por la clave de la familia y pulsa **Run**.
+   Se puede volver a ejecutar más adelante sin perder nada.
+
+### C. Que te lleguen los correos para aprobar los cambios
+6. Entra en **resend.com** y regístrate **con el correo donde quieres recibir los avisos** (es gratis).
+   Ve a **API Keys** → **Create API Key** → copia la clave (empieza por `re_`).
+7. En Supabase → **Edge Functions** → **Secrets** (o Project Settings → Edge Functions), añade estos tres secretos:
+   - `RESEND_API_KEY` = la clave de Resend
+   - `EMAIL_AVISOS` = tu correo (el mismo con el que te registraste en Resend)
+   - `WEB_URL` = `https://perico3838.github.io/Recetas/`
+8. En Supabase → **Edge Functions** → **Deploy a new function** → **Via editor**. Llámala exactamente `avisar-cambio`,
+   borra el código de ejemplo, pega el contenido de `avisar-cambio.ts` y pulsa **Deploy**.
+   Después, en los ajustes de la función, desactiva **Verify JWT** (Enforce JWT verification) y guarda.
+
+### D. (Opcional) Reescritura con el estilo del libro
+9. Consigue una clave de la API de Claude en console.anthropic.com → API Keys, y añádela en Supabase → Edge Functions → Secrets como `ANTHROPIC_API_KEY`.
+10. Crea otra función como en el paso 8, llamada `reescribir-receta`, con el contenido de `reescribir-receta.ts`, y desactiva también «Verify JWT».
+    Sin este paso la web funciona igual: ordena la receta ella sola (ingredientes, pasos numerados, notas), pero sin corregir el tono ni las faltas.
+
+### E. Probarla y compartirla
+11. Abre la web, entra en una receta → **Editar** → cambia algo → pon tu nombre → **Enviar cambio a revisar**.
+    Te tiene que llegar el correo (mira también en Spam la primera vez). Pulsa «Revisar y aprobar» → **Aprobar y publicar**.
+12. Manda a la familia el enlace de la web y la clave.
+
+## Cambiar cosas más adelante
+
+- **Clave de la familia** (SQL Editor):
+  ```sql
+  update public.recetas_ajustes set valor = 'nueva-clave' where clave = 'clave_familia';
+  ```
+- **Correo de los avisos:** cambia el secreto `EMAIL_AVISOS` (y regístrate en Resend con ese correo: sin un dominio propio, Resend solo envía a la dirección de tu cuenta).
+- **Actualizar la web:** en GitHub → **Add file** → **Upload files**, sube los archivos nuevos (sustituyen a los que tienen el mismo nombre) → **Commit changes**.
+- **Cambios pendientes:** si se perdiera algún correo, en Supabase → **Table Editor** → `recetas_cambios` se ven todos (los de estado `pendiente` esperan tu visto bueno).
+
+## Notas
+
+- Las tipografías del libro (Noe Display y Founders Grotesk) son de pago; la web usa Fraunces y Hanken Grotesk, gratuitas y muy parecidas.
+- Las recetas nuevas guardan también el texto tal como lo escribió cada uno (`texto_original`), por si hay que recuperarlo.
+- Si en `config.js` se dejan vacíos `url` y `anonKey`, la web funciona en modo prueba (como en Claude): lo que se añade se queda solo en ese navegador,
+  y en lugar de mandar el correo enseña directamente el enlace de revisión.
+- `config.js` apunta al proyecto de Supabase que ya tenías. Si prefieres uno solo para las recetas, crea otro proyecto gratis en supabase.com y cambia `url` y `anonKey` (Project Settings → API).
+- En el texto del libro se corrigieron erratas de ortografía de los PDFs. El texto tal cual venía en los PDFs está aparte, en `recetas-texto-original-pdf.json` (no hace falta subirlo a GitHub).
