@@ -1,6 +1,6 @@
 -- Recetas de cocina familiares · base de datos en Supabase
 -- Ejecutar una sola vez en Supabase → SQL Editor → New query → Run.
--- Antes, cambia 'CAMBIA-ESTA-CLAVE' (abajo) por la clave que vais a compartir en la familia.
+-- No hace falta clave: cualquiera con el enlace puede añadir recetas, y los cambios y borrados esperan tu aprobación.
 
 -- Se puede volver a ejecutar entero sin perder nada (por ejemplo, al actualizar la web).
 
@@ -14,17 +14,17 @@ create table if not exists public.recetas (
 );
 alter table public.recetas enable row level security;  -- sin políticas: solo se accede con las funciones de abajo
 
--- 2. Clave de la familia (necesaria para añadir, editar o borrar).
+-- 2. Clave de la familia: vacía = no se pide (lo normal). Si algún día se quiere una, la web la pedirá sola.
 create table if not exists public.recetas_ajustes (clave text primary key, valor text not null);
 alter table public.recetas_ajustes enable row level security;
-insert into public.recetas_ajustes (clave, valor) values ('clave_familia', 'CAMBIA-ESTA-CLAVE')
+insert into public.recetas_ajustes (clave, valor) values ('clave_familia', '')
   on conflict (clave) do nothing;
--- Para cambiarla más adelante:
---   update public.recetas_ajustes set valor = 'nueva-clave' where clave = 'clave_familia';
+-- Para poner una clave:   update public.recetas_ajustes set valor = 'la-clave' where clave = 'clave_familia';
+-- Para quitarla otra vez: update public.recetas_ajustes set valor = '' where clave = 'clave_familia';
 
 create or replace function public.recetas_clave_ok(p_clave text) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from recetas_ajustes where clave = 'clave_familia' and valor = coalesce(p_clave, ''));
+  select exists (select 1 from recetas_ajustes where clave = 'clave_familia' and (valor = '' or valor = coalesce(p_clave, '')));
 $$;
 
 -- Leer: cualquiera con el enlace.
@@ -102,7 +102,7 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from recetas where id = p_id and not borrada) or exists (select 1 from recetas_libro where id = p_id);
 $$;
 
--- Añadir una receta nueva: solo con la clave. Se publica directamente.
+-- Añadir una receta nueva: se publica directamente (como mucho 20 por hora, para que nadie pueda llenarla de basura).
 -- (Para cambiar o borrar una que ya existe hay que usar proponer_cambio: pasa por revisión.)
 drop function if exists public.guardar_receta(text, text, jsonb);
 create or replace function public.guardar_receta(p_clave text, p_id text, p_datos jsonb) returns public.recetas
@@ -114,6 +114,9 @@ begin
   if coalesce(length(p_datos->>'titulo'), 0) = 0 then raise exception 'falta el título'; end if;
   if jsonb_array_length(coalesce(p_datos->'fotos', '[]'::jsonb)) = 0 then raise exception 'falta la foto'; end if;
   if recetas_existe(p_id) then raise exception 'ya existe una receta con ese id' using errcode = '23505'; end if;
+  if (select count(*) from recetas where creada > now() - interval '1 hour') >= 20 then
+    raise exception 'demasiadas recetas seguidas; prueba más tarde';
+  end if;
   insert into recetas (id, datos) values (p_id, p_datos)
     on conflict (id) do update set datos = excluded.datos, borrada = false, creada = now(), actualizada = now()
     returning * into r;

@@ -12,7 +12,7 @@ Es la misma web que se ha preparado en Claude; la única diferencia es `config.j
   «Revisar y aprobar» que abre una página con las dos versiones, una al lado de la otra, para aprobarlo o rechazarlo.
   Mientras tanto, en la web se sigue viendo la receta como estaba.
 - **Imprimir:** cada receta se imprime como una página del libro.
-- Para añadir o editar hace falta la **clave de la familia**. Se pide una vez en cada móvil u ordenador.
+- **No hace falta clave:** cualquiera con el enlace puede añadir recetas, y los cambios y borrados esperan tu aprobación.
 
 ## Qué es cada archivo
 
@@ -23,7 +23,7 @@ Todo va en la misma carpeta (así se puede subir a GitHub de una vez desde la ta
 | `index.html`, `app.js` | La web |
 | `config.js` | Conexión con Supabase (la base de datos donde se guardan las recetas nuevas y los cambios) |
 | `recetas.json` y los `.jpg` | Las recetas y fotos del libro |
-| `recetas.sql` | Las tablas, la clave de la familia, los cambios pendientes y la carpeta de fotos (se pega en Supabase) |
+| `recetas.sql` | Las tablas, los cambios pendientes y la carpeta de fotos (se pega en Supabase) |
 | `avisar-cambio.ts` | La función que te manda el correo cuando alguien edita o quiere borrar una receta (se pega en Supabase) |
 | `reescribir-receta.ts` | La función que reescribe las recetas nuevas al estilo del libro (opcional, se pega en Supabase) |
 | `mammoth.browser.min.js` | Lector de archivos Word (licencia BSD en `mammoth-LICENSE.txt`) |
@@ -43,13 +43,14 @@ La app de GitHub para Android no deja subir archivos: usa github.com en el naveg
 
 ### B. Preparar la base de datos (Supabase)
 5. En supabase.com → tu proyecto → **SQL Editor** → **New query**. Pega todo el contenido de `recetas.sql`
-   (lo más fácil: ábrelo en GitHub → botón «Copy raw file»), cambia `CAMBIA-ESTA-CLAVE` por la clave de la familia y pulsa **Run**.
+   (lo más fácil: ábrelo en GitHub → botón «Copy raw file») y pulsa **Run**.
    Se puede volver a ejecutar más adelante sin perder nada.
 
 ### C. Que te lleguen los correos para aprobar los cambios
 6. Entra en **resend.com** y regístrate **con el correo donde quieres recibir los avisos** (es gratis).
    Ve a **API Keys** → **Create API Key** → copia la clave (empieza por `re_`).
-7. En Supabase → **Edge Functions** → **Secrets** (o Project Settings → Edge Functions), añade estos tres secretos:
+7. En Supabase, en el menú de la izquierda (en el móvil, el botón ☰ de arriba): **Edge Functions** (el icono de rayo/llaves `{ }`) → **Secrets**.
+   También se llega desde **Project Settings** → **Edge Functions**. Añade estos tres secretos:
    - `RESEND_API_KEY` = la clave de Resend
    - `EMAIL_AVISOS` = tu correo (el mismo con el que te registraste en Resend)
    - `WEB_URL` = `https://perico3838.github.io/Recetas/`
@@ -65,14 +66,15 @@ La app de GitHub para Android no deja subir archivos: usa github.com en el naveg
 ### E. Probarla y compartirla
 11. Abre la web, entra en una receta → **Editar** → cambia algo → pon tu nombre → **Enviar cambio a revisar**.
     Te tiene que llegar el correo (mira también en Spam la primera vez). Pulsa «Revisar y aprobar» → **Aprobar y publicar**.
-12. Manda a la familia el enlace de la web y la clave.
+12. Manda a la familia el enlace de la web.
 
 ## Cambiar cosas más adelante
 
-- **Clave de la familia** (SQL Editor):
+- **Poner una clave de la familia** (si algún día hace falta), en SQL Editor. La web la pedirá sola una vez en cada móvil:
   ```sql
-  update public.recetas_ajustes set valor = 'nueva-clave' where clave = 'clave_familia';
+  update public.recetas_ajustes set valor = 'la-clave' where clave = 'clave_familia';
   ```
+  Para quitarla otra vez, lo mismo con `valor = ''`.
 - **Correo de los avisos:** cambia el secreto `EMAIL_AVISOS` (y regístrate en Resend con ese correo: sin un dominio propio, Resend solo envía a la dirección de tu cuenta).
 - **Actualizar la web:** en GitHub → **Add file** → **Upload files**, sube los archivos nuevos (sustituyen a los que tienen el mismo nombre) → **Commit changes**.
 - **Cambios pendientes:** si se perdiera algún correo, en Supabase → **Table Editor** → `recetas_cambios` se ven todos (los de estado `pendiente` esperan tu visto bueno).

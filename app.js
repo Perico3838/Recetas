@@ -23,6 +23,7 @@
   let libro = [];
   let remotas = {};
   let pendientes = new Set(); // ids de recetas con algún cambio esperando aprobación
+  let pideClave = false;        // true solo si en Supabase se ha puesto una clave de la familia
   let recetas = [];
   let estado = 'cargando'; // cargando | ok | demo | sin-tablas | sin-conexion
   let filtro = { q: '', autor: '', cat: '', fav: false };
@@ -75,7 +76,10 @@
     if (!r.ok) {
       let cuerpo = {};
       try { cuerpo = await r.json(); } catch (e) {}
-      if (cuerpo.code === '28000' || /clave incorrecta/.test(cuerpo.message || '')) throw { code: 'clave' };
+      if (cuerpo.code === '28000' || /clave incorrecta/.test(cuerpo.message || '')) {
+        if (fn !== 'resolver_cambio') pideClave = true;  // si algún día se pone clave, el formulario la pedirá
+        throw { code: 'clave' };
+      }
       if (r.status === 404 || cuerpo.code === 'PGRST202' || cuerpo.code === '42883') throw { code: 'sin-tablas' };
       throw { code: 'servidor', message: cuerpo.message || ('Error ' + r.status) };
     }
@@ -184,7 +188,7 @@
       } catch (e) { throw { code: 'sin-ia' }; }
       let cuerpo = {};
       try { cuerpo = await r.json(); } catch (e) {}
-      if (r.status === 401 && /clave/.test(cuerpo.error || '')) throw { code: 'clave' };
+      if (r.status === 401 && /clave/.test(cuerpo.error || '')) { pideClave = true; throw { code: 'clave' }; }
       if (!r.ok || !cuerpo.receta) throw { code: 'sin-ia', message: cuerpo.error };
       return cuerpo.receta;
     }
@@ -218,7 +222,7 @@
       remotas = {};
       (filas || []).forEach((f) => { remotas[f.id] = f; });
       estado = DEMO ? 'demo' : 'ok';
-      await cargarPendientes();
+      await Promise.all([cargarPendientes(), mirarClave()]);
     } catch (e) {
       estado = e.code === 'sin-tablas' ? 'sin-tablas' : 'sin-conexion';
     }
@@ -226,6 +230,12 @@
     // No se repinta un formulario que ya se está rellenando.
     if (!document.getElementById('f1') && !document.getElementById('f2')) render();
     pintarModo();
+  }
+
+  // Sin clave de la familia (lo normal) no se pide nada; solo si en Supabase se pone una.
+  async function mirarClave() {
+    if (DEMO) return;
+    try { pideClave = !(await api.comprobarClave('')); } catch (e) { /* se queda como estaba */ }
   }
 
   async function cargarPendientes() {
@@ -898,14 +908,14 @@
 
   const clave = () => leer('recetas-clave') || '';
   function campoClave() {
-    if (DEMO || clave()) return '';
+    if (DEMO || !pideClave || clave()) return '';
     return '<div class="field"><label for="f-clave">Clave de la familia</label>' +
       '<input class="input" id="f-clave" type="password" autocomplete="current-password" value="' + esc(form.claveTmp || '') + '">' +
       '<p class="hint">La que habéis acordado para poder añadir recetas. Solo se pide una vez en cada móvil u ordenador.</p>' +
       (form.errores.clave ? '<p class="err">' + esc(form.errores.clave) + '</p>' : '') + '</div>';
   }
   async function validarClave() {
-    if (DEMO || clave()) return true;
+    if (DEMO || !pideClave || clave()) return true;
     const c = (form.claveTmp || '').trim();
     if (!c) { form.errores.clave = 'Escribe la clave de la familia.'; return false; }
     try {
