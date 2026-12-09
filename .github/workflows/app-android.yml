@@ -1,0 +1,100 @@
+# Construye la app de Android (recetas.apk) con la misma web, guardada dentro del móvil,
+# y la publica en https://github.com/Perico3838/Recetas/releases/download/app/recetas.apk
+# Se hace sola cada vez que cambia la web (las recetas nuevas no hacen falta: la app las trae de internet).
+# Necesita un secreto CLAVE_APP (cualquier contraseña larga) para firmar la app; ver README.
+name: App de Android
+
+on:
+  push:
+    branches: [prueba-app]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'config.js'
+      - 'recetas.json'
+      - '*.jpg'
+      - 'icono-*.png'
+      - 'fuentes/**'
+      - 'mammoth.browser.min.js'
+      - 'app-android/**'
+      - '!app-android/firma.enc'
+      - '.github/workflows/app-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      CLAVE: clave-de-prueba-temporal-no-usar
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Firma de la app
+        run: |
+          if [ -z "$CLAVE" ]; then
+            echo "::error title=Falta la clave::Añade el secreto CLAVE_APP en Settings → Secrets and variables → Actions (ver README)."
+            exit 1
+          fi
+          if [ -f app-android/firma.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app-android/firma.enc -out firma.jks -pass env:CLAVE
+          else
+            # La primera vez se crea la firma y se guarda cifrada con CLAVE_APP: todas las versiones llevan la misma
+            # (si cambiara, Android no dejaría actualizar la app sin desinstalarla).
+            keytool -genkeypair -keystore firma.jks -storetype PKCS12 -alias recetas -keyalg RSA -keysize 3072 -validity 36500 \
+              -storepass "$CLAVE" -keypass "$CLAVE" -dname "CN=Recetas de cocina familiares"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in firma.jks -out app-android/firma.enc -pass env:CLAVE
+          fi
+
+      - name: Web dentro de la app
+        run: |
+          mkdir -p app-android/www
+          cp index.html app.js config.js recetas.json mammoth.browser.min.js mammoth-LICENSE.txt icono-*.png *.jpg app-android/www/
+          cp -r fuentes app-android/www/
+          echo '{"version": ${{ github.run_number }}}' > app-android/www/version-app.json
+
+      - name: Proyecto de Android
+        working-directory: app-android
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+          cp -r res/. android/app/src/main/res/
+          # Pantalla de arranque blanca con el icono (en lugar de la de Capacitor)
+          sed -i 's|<item name="android:background">@drawable/splash</item>|<item name="android:background">@android:color/white</item>\n        <item name="windowSplashScreenBackground">#FFFFFF</item>|' android/app/src/main/res/values/styles.xml
+          sed -i 's/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName "1.0"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
+      - name: Construir
+        working-directory: app-android/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Firmar
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -p -f 4 app-android/android/app/build/outputs/apk/release/app-release-unsigned.apk alineada.apk
+          "$BT/apksigner" sign --ks firma.jks --ks-pass env:CLAVE --ks-key-alias recetas --key-pass env:CLAVE --out recetas.apk alineada.apk
+          "$BT/apksigner" verify --print-certs recetas.apk | head -3
+          ls -la recetas.apk
+
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete prueba-app --yes --cleanup-tag 2>/dev/null || true
+          gh release create prueba-app recetas.apk --title "Prueba ${{ github.run_number }}" --notes "Prueba" --prerelease --target prueba-app
