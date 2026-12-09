@@ -215,6 +215,7 @@
     estado = DEMO ? 'demo' : 'cargando';
     render();
     await cargarRemotas();
+    mirarVersion();
   }
 
   async function cargarRemotas() {
@@ -224,6 +225,7 @@
       deCopia = false;
       remotas = {};
       (filas || []).forEach((f) => { remotas[f.id] = f; });
+      guardarFotos();
       estado = DEMO ? 'demo' : 'ok';
       await Promise.all([cargarPendientes(), mirarClave()]);
     } catch (e) {
@@ -276,12 +278,22 @@
   }
   const ir = (vista, id) => { location.hash = enlace(vista, id); };
   const enMarco = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  // Dentro de la app de Android (Capacitor) la web va guardada en el móvil.
+  const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const plugin = (n) => NATIVO && window.Capacitor.Plugins ? window.Capacitor.Plugins[n] : null;
+  const APK = 'https://github.com/Perico3838/Recetas/releases/download/app/recetas.apk';
+  const esAndroid = /Android/i.test(navigator.userAgent);
 
   const ICONO_COMPARTIR = '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 
   // Compartir: en el móvil abre el menú del teléfono (WhatsApp, Telegram, correo, SMS…);
   // donde no lo hay, una ventana con varias opciones y «Copiar enlace».
   async function compartir(titulo, texto, url) {
+    const nativo = plugin('Share');
+    if (nativo) {
+      try { await nativo.share({ title: titulo, text: texto, url: url, dialogTitle: 'Compartir' }); return; }
+      catch (e) { if (/cancel/i.test(String(e && e.message))) return; }
+    }
     if (navigator.share && !enMarco) {
       try { await navigator.share({ title: titulo, text: texto, url: url }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -341,6 +353,35 @@
   }
   window.addEventListener('hashchange', () => { render(); });
 
+  /* ---------- app de Android ---------- */
+  // Las fotos de las recetas nuevas (las del libro ya van dentro de la app) se guardan para verlas sin internet.
+  async function guardarFotos() {
+    if (!NATIVO || !window.caches) return;
+    try {
+      const c = await caches.open('recetas-fotos');
+      const urls = Object.values(remotas).flatMap((f) => (f.datos && f.datos.fotos) || []).filter((u) => /^https:/.test(u));
+      for (const u of urls) if (!(await c.match(u))) await c.add(u).catch(() => {});
+    } catch (e) {}
+  }
+  document.addEventListener('error', async (e) => {
+    const img = e.target;
+    if (!NATIVO || !(img instanceof HTMLImageElement) || !/^https:/.test(img.src) || img.dataset.copia || !window.caches) return;
+    img.dataset.copia = '1';
+    try { const r = await caches.match(img.src); if (r) img.src = URL.createObjectURL(await r.blob()); } catch (x) {}
+  }, true);
+  // Avisa si hay una versión nueva de la app para descargar.
+  let versionNueva = false;
+  async function mirarVersion() {
+    if (!NATIVO) return;
+    try {
+      const mia = (await (await fetch('version-app.json', { cache: 'no-store' })).json()).version;
+      const rel = await (await fetch('https://api.github.com/repos/Perico3838/Recetas/releases/tags/app', { cache: 'no-store' })).json();
+      const otra = +((rel.name || '').match(/\d+/) || [0])[0];
+      if (otra > mia) { versionNueva = true; if (ruta().vista === 'inicio') render(); }
+    } catch (e) {}
+  }
+  // (Los enlaces a otras webs, como el de descargar, la app los abre en el navegador del móvil.)
+
   /* ---------- instalar como app y funcionar sin internet ---------- */
   const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const esIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -349,17 +390,25 @@
   window.addEventListener('appinstalled', () => { pedirInstalar = null; pintarInstalar(); });
   function pintarInstalar() {
     const b = document.getElementById('instalar');
-    if (b) b.hidden = enMarco || instalada() || !(pedirInstalar || esIOS);
+    if (!b) return;
+    if (esAndroid && !NATIVO && !enMarco) { b.hidden = false; b.textContent = 'Descargar la app'; return; }
+    b.hidden = NATIVO || enMarco || instalada() || !(pedirInstalar || esIOS);
   }
   document.addEventListener('click', (e) => {
     if (e.target.closest('#compartir-web')) compartir('Recetas de cocina familiares', 'El recetario de la familia', WEB);
   });
   document.addEventListener('click', async (e) => {
     if (!e.target.closest('#instalar')) return;
+    if (esAndroid && !NATIVO) {
+      const ok = await preguntar('Se descargará la app de Android («recetas.apk»). Ábrela al terminar y pulsa «Instalar». ' +
+        'Si el móvil pregunta, permite instalar apps de este navegador.', 'Descargar');
+      if (ok) location.href = APK;
+      return;
+    }
     if (pedirInstalar) { pedirInstalar.prompt(); await pedirInstalar.userChoice.catch(() => {}); pedirInstalar = null; pintarInstalar(); return; }
     preguntar('Para tenerla como una app: en Safari pulsa el botón Compartir (el cuadrado con una flecha hacia arriba) y luego «Añadir a pantalla de inicio».', 'Entendido', false, true);
   });
-  if ('serviceWorker' in navigator && !enMarco && location.protocol === 'https:') {
+  if ('serviceWorker' in navigator && !enMarco && !NATIVO && location.protocol === 'https:') {
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
   window.addEventListener('scroll', () => { document.getElementById('bar').classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
@@ -441,6 +490,10 @@
   }
 
   function avisoEstado() {
+    if (versionNueva) return '<p class="notice">Hay una versión nueva de la app. <a href="' + APK + '">Descargarla</a> y abrir el archivo para instalarla (no se pierde nada).</p>' + avisoConexion();
+    return avisoConexion();
+  }
+  function avisoConexion() {
     if (estado === 'sin-conexion') return deCopia
       ? '<p class="notice warn">Sin conexión. Se muestran las recetas guardadas en este móvil; para añadir o editar hace falta internet.</p>'
       : '<p class="notice warn">No se ha podido conectar para ver las recetas nuevas. Se muestran las del libro.</p>';
@@ -723,7 +776,7 @@
           '<div class="recipe-actions">' +
             '<a class="btn" href="#inicio">← Índice</a>' +
             (DEMO && !r.deLibro ? '' : '<button class="btn compartir-btn" id="compartir" type="button">' + ICONO_COMPARTIR + 'Compartir</button>') +
-            (enMarco ? '' : '<button class="btn" id="imprimir" type="button">Imprimir</button>') +
+            (enMarco || NATIVO ? '' : '<button class="btn" id="imprimir" type="button">Imprimir</button>') +
             '<a class="btn quiet" href="' + enlace('editar', r.id) + '">Editar</a>' +
           '</div>' +
           (sello ? '<p class="stamp">' + esc(sello) + '</p>' : '') +

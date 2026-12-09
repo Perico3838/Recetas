@@ -33,6 +33,8 @@ Todo va en la misma carpeta (así se puede subir a GitHub de una vez desde la ta
 | `reescribir-receta.ts` | La función que reescribe las recetas nuevas al estilo del libro (opcional, se pega en Supabase) |
 | `mammoth.browser.min.js` | Lector de archivos Word (licencia BSD en `mammoth-LICENSE.txt`) |
 | `sw.js`, `manifest.webmanifest`, `icono-*.png` | Lo que permite instalarla como app y verla sin internet |
+| carpeta `fuentes/` | Las tipografías, para que se vean igual sin internet |
+| carpeta `app-android/` y `.github/` | La app de Android (ver más abajo) |
 | carpeta `r/` y `portada-compartir.jpg` | Una página por receta del libro para que al compartirla salgan su foto y su título |
 
 ## Ponerla en marcha (una sola vez, todo se puede hacer desde la tablet con Chrome)
@@ -75,6 +77,22 @@ La app de GitHub para Android no deja subir archivos: usa github.com en el naveg
     Te tiene que llegar el correo (mira también en Spam la primera vez). Pulsa «Revisar y aprobar» → **Aprobar y publicar**.
 12. Manda a la familia el enlace de la web.
 
+## App de Android
+
+La app es la misma web, pero guardada dentro del móvil: las 53 recetas del libro, sus fotos y las tipografías vienen dentro,
+así que se ven sin internet. Las recetas nuevas se descargan solas cuando hay conexión y se quedan guardadas (también sus fotos).
+
+- **Descargarla:** desde la web en un móvil Android, botón **«Descargar la app»** en el índice, o directamente
+  `https://github.com/Perico3838/Recetas/releases/download/app/recetas.apk`.
+  Al abrir el archivo, Android pide permiso para «instalar apps de origen desconocido» desde el navegador: se acepta una vez.
+- **Actualizarla:** GitHub construye una versión nueva sola cada vez que cambia la web (no hace falta para las recetas nuevas).
+  La app avisa en el índice y basta con descargarla e instalarla encima: no se pierde nada (favoritas incluidas).
+- **iPhone:** las apps de iPhone no se pueden instalar con un archivo; allí se usa la web con «Instalar app» (Compartir → «Añadir a pantalla de inicio»).
+- **Firma:** para que Android acepte las actualizaciones, todas las versiones van firmadas con la misma firma. Se crea sola la primera vez
+  y se guarda cifrada en `app-android/firma.enc`; la contraseña es el secreto `CLAVE_APP` de GitHub
+  (Settings → Secrets and variables → Actions). **No borres ese secreto ni `firma.enc`**: sin ellos, para actualizar habría que desinstalar la app.
+- Cómo se construye: `.github/workflows/app-android.yml` (Capacitor). Para construirla a mano: en GitHub → Actions → «App de Android» → Run workflow.
+
 ## Cambiar cosas más adelante
 
 - **Poner una clave de la familia** (si algún día hace falta), en SQL Editor. La web la pedirá sola una vez en cada móvil:
@@ -88,7 +106,7 @@ La app de GitHub para Android no deja subir archivos: usa github.com en el naveg
 
 ## Notas
 
-- Las tipografías del libro (Noe Display y Founders Grotesk) son de pago; la web usa Fraunces y Hanken Grotesk, gratuitas y muy parecidas.
+- Las tipografías del libro (Noe Display y Founders Grotesk) son de pago; la web usa Fraunces y Hanken Grotesk, gratuitas (licencia SIL OFL) y muy parecidas.
 - Las recetas nuevas guardan también el texto tal como lo escribió cada uno (`texto_original`), por si hay que recuperarlo.
 - Si en `config.js` se dejan vacíos `url` y `anonKey`, la web funciona en modo prueba (como en Claude): lo que se añade se queda solo en ese navegador,
   y en lugar de mandar el correo enseña directamente el enlace de revisión.

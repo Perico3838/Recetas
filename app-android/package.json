@@ -1,0 +1,12 @@
+{
+  "name": "recetas-app",
+  "private": true,
+  "description": "App de Android de Recetas de cocina familiares: la misma web, guardada dentro del móvil.",
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/share": "^8.0.0"
+  }
+}
