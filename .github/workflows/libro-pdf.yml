@@ -1,0 +1,59 @@
+# Hace el libro en PDF con todas las recetas (las del libro y las que se van añadiendo en la web)
+# y lo deja en https://github.com/Perico3838/Recetas/releases/download/libro/recetas-de-cocina-familiares.pdf
+# Se hace solo cada noche, cuando cambia la web nueva, y a mano desde la pestaña Actions.
+name: Libro en PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'nueva/**'
+      - '.github/workflows/libro-pdf.yml'
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: libro-pdf
+  cancel-in-progress: true
+
+jobs:
+  libro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Preparar el navegador
+        working-directory: nueva/herramientas
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Hacer el PDF
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          node nueva/herramientas/libro-pdf.mjs http://localhost:8080/nueva/ recetas-de-cocina-familiares.pdf
+          ls -l recetas-de-cocina-familiares.pdf
+
+      - name: Publicar el PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FECHA=$(TZ=Europe/Madrid date +%d/%m/%Y)
+          NOTAS="Libro de recetas de cocina familiares en PDF, con todas las recetas. Se actualiza solo cada día."
+          if gh release view libro >/dev/null 2>&1; then
+            gh release upload libro recetas-de-cocina-familiares.pdf --clobber
+            gh release edit libro --title "Libro de recetas ($FECHA)" --notes "$NOTAS"
+          else
+            gh release create libro recetas-de-cocina-familiares.pdf --title "Libro de recetas ($FECHA)" --notes "$NOTAS" --latest=false
+          fi
