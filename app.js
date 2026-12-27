@@ -275,6 +275,8 @@
     if (v) return { vista: 'revisar', id: v[1], token: v[2] };
     if (h === 'enviado') return { vista: 'enviado', id: '' };
     if (h === 'compra' || h === 'libro') return { vista: h, id: '' };
+    const est = h.match(/^estadisticas(?:-(.+))?$/);
+    if (est) return { vista: 'estadisticas', id: est[1] || '' };
     return { vista: h === 'nueva' ? 'nueva' : 'inicio', id: '' };
   }
   const ir = (vista, id) => { location.hash = enlace(vista, id); };
@@ -399,7 +401,7 @@
     b.hidden = NATIVO || enMarco || instalada() || !(pedirInstalar || esIOS);
   }
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#compartir-web')) compartir('Recetas de cocina familiares', 'El recetario de la familia', WEB);
+    if (e.target.closest('#compartir-web')) contar('compartir', 'web') || compartir('Recetas de cocina familiares', 'El recetario de la familia', WEB);
   });
   document.addEventListener('click', async (e) => {
     if (!e.target.closest('#instalar')) return;
@@ -422,6 +424,7 @@
     const key = r.vista + '/' + r.id;
     const cambio = key !== rutaAnterior;
     if (cambio && rutaAnterior === 'inicio/') scrollIndice = window.scrollY;
+    if (cambio && (r.vista === 'receta' || r.vista === 'compra' || r.vista === 'libro')) contar(r.vista === 'receta' ? 'receta' : r.vista + '-ver', r.id);
     document.getElementById('btn-nueva').hidden = r.vista === 'nueva' || r.vista === 'editar';
     if (r.vista !== 'receta' && bloqueoPantalla) mantenerPantalla(false);
     if (r.vista === 'receta') vistaReceta(r.id);
@@ -431,6 +434,7 @@
     else if (r.vista === 'enviado') vistaEnviado();
     else if (r.vista === 'compra') vistaCompra();
     else if (r.vista === 'libro') vistaLibro();
+    else if (r.vista === 'estadisticas') vistaEstadisticas(r.id);
     else vistaInicio();
     if (cambio && rutaAnterior) window.scrollTo(0, r.vista === 'inicio' ? scrollIndice : 0);
     rutaAnterior = key;
@@ -1007,7 +1011,7 @@
   const WEB = CFG.web || (/\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://perico3838.github.io/Recetas/');
   // Las recetas del libro tienen su propia página (r/<id>) para que en WhatsApp salgan su foto y su título.
   const enlacePublico = (r) => r.deLibro && libro.some((x) => x.id === r.id) ? WEB + 'r/' + r.id : WEB + '#receta-' + encodeURIComponent(r.id);
-  const compartirReceta = (r) => compartir(r.titulo, r.titulo + (r.autor ? ' · receta de ' + r.autor : ''), enlacePublico(r));
+  const compartirReceta = (r) => contar('compartir', r.id) || compartir(r.titulo, r.titulo + (r.autor ? ' · receta de ' + r.autor : ''), enlacePublico(r));
 
   const ICONO_CESTA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
 
@@ -1071,6 +1075,7 @@
       e.target.closest('.item').classList.toggle('hecho', e.target.checked);
     });
     $c.addEventListener('click', async (e) => {
+      if (e.target.closest('a.buscar')) contar('mercadona-buscar');
       const t = e.target.closest('[data-modo]');
       if (t) { compra.modo(t.dataset.modo); vistaCompra(); return; }
       const p = e.target.closest('[data-d][data-id]');
@@ -1090,7 +1095,7 @@
         if (await preguntar('¿Vaciar la lista de la compra? Se quitan todas las recetas y lo que hayas añadido.', 'Vaciar', true)) { compra.vaciar(); vistaCompra(); }
         return;
       }
-      if (e.target.closest('#compartir-lista')) compartir('Lista de la compra', textoLista(), '');
+      if (e.target.closest('#compartir-lista')) { contar('compra-compartir'); compartir('Lista de la compra', textoLista(), ''); }
     });
     document.getElementById('f-extra').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1161,7 +1166,7 @@
         '<h1 class="serif">El libro en PDF</h1>' +
         '<p>Todas las recetas (' + lista.length + '), con portada e índice y una receta por página, como el libro.</p>' +
         '<div class="form-actions">' +
-          '<a class="btn solid" href="' + PDF_LIBRO + '" target="_blank" rel="noopener">Descargar el PDF</a>' +
+          '<a class="btn solid" id="descargar-libro" href="' + PDF_LIBRO + '" target="_blank" rel="noopener">Descargar el PDF</a>' +
           (enMarco || NATIVO ? '' : '<button class="btn" type="button" id="imprimir-libro">Imprimir o guardar como PDF</button>') +
         '</div>' +
         '<p class="small muted">El PDF se actualiza solo cada día con las recetas nuevas. «Imprimir» usa las recetas tal como están ahora mismo.</p>' +
@@ -1185,7 +1190,8 @@
           '</div><span class="num">' + pag.get(r.id) + '</span></section>').join('') +
       '</div>';
     const imp = document.getElementById('imprimir-libro');
-    if (imp) imp.addEventListener('click', () => window.print());
+    if (imp) imp.addEventListener('click', () => { contar('libro-imprimir'); window.print(); });
+    document.getElementById('descargar-libro').addEventListener('click', () => contar('libro-pdf'));
     document.getElementById('libro').addEventListener('click', (e) => {
       const a = e.target.closest('a.ent');
       if (!a) return;
@@ -1215,6 +1221,212 @@
       while (sobra(s) && fs > 5.4) { fs -= 0.2; s.style.fontSize = fs.toFixed(1) + 'pt'; }
     });
     if (ruta().vista === 'libro') document.body.dataset.libroListo = '1';
+  }
+
+  /* ---------- estadísticas: solo se cuenta cuántas veces pasa cada cosa (sin datos de nadie) ---------- */
+  const NO_CONTAR = 'recetas-no-contar', CLAVE_EST = 'recetas-estadisticas';
+  function contar(tipo, ref) {
+    if (DEMO || enMarco || navigator.webdriver || leer(NO_CONTAR) === '1') return;
+    try {
+      fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/rpc/contar_visita', {
+        method: 'POST', keepalive: true, headers: cabeceras({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_tipo: tipo, p_ref: String(ref || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80) })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  function contarVisita() {
+    try { if (sessionStorage.getItem('recetas-contada')) return; sessionStorage.setItem('recetas-contada', '1'); } catch (e) {}
+    contar('visita', NATIVO ? 'app' : instalada() ? 'instalada' : 'web');
+  }
+
+  const USOS = [
+    ['compra-ver', 'Lista de la compra abierta'],
+    ['compra-anadir', 'Recetas añadidas a la lista'],
+    ['compra-compartir', 'Listas compartidas'],
+    ['mercadona-buscar', 'Búsquedas en Mercadona'],
+    ['libro-ver', 'Libro en PDF abierto'],
+    ['libro-pdf', 'PDF descargado'],
+    ['libro-imprimir', 'Libro impreso'],
+    ['compartir', 'Recetas o web compartidas'],
+    ['imprimir', 'Recetas impresas'],
+    ['cocinar', 'Modo cocina activado']
+  ];
+  const DIAS_SEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  let estDias = 30;
+  const fmtN = (n) => Number(n || 0).toLocaleString('es-ES');
+  const fechaLarga = (s) => { const d = new Date(s + 'T12:00:00'); return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear(); };
+
+  async function vistaEstadisticas(claveEnlace) {
+    document.title = 'Estadísticas · Recetas de cocina familiares';
+    if (claveEnlace) {
+      escribir(CLAVE_EST, claveEnlace);
+      if (leer(NO_CONTAR) === null) escribir(NO_CONTAR, '1');   // tus visitas no cuentan
+      history.replaceState(null, '', '#estadisticas');                 // que la clave no quede a la vista
+    }
+    const cab = '<p class="caps volver"><a href="#inicio">← Índice</a></p><h1 class="serif">Estadísticas</h1>';
+    if (DEMO) {
+      $app.innerHTML = '<div class="estad">' + cab + '<p>Las estadísticas solo funcionan en la web publicada.</p></div>';
+      return;
+    }
+    const clave = (leer(CLAVE_EST) || '');
+    if (!clave) return pedirClaveEst(cab, '');
+    $app.innerHTML = '<div class="estad">' + cab + '<p class="muted">Cargando…</p></div>';
+    let d;
+    const diasPedidos = estDias === 365 ? (() => { const h = new Date(), i = new Date(h.getFullYear(), h.getMonth() - 11, 1); return Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - i) / 864e5) + 1; })() : estDias;
+    try { d = await rpc('ver_estadisticas', { p_clave: clave, p_dias: diasPedidos }); }
+    catch (e) {
+      if (ruta().vista !== 'estadisticas') return;
+      $app.innerHTML = '<div class="estad">' + cab + '<p>No se han podido cargar ahora mismo (¿hay internet?). <a href="#estadisticas" id="reintentar">Volver a intentarlo</a></p></div>';
+      document.getElementById('reintentar').addEventListener('click', (ev) => { ev.preventDefault(); vistaEstadisticas(); });
+      return;
+    }
+    if (ruta().vista !== 'estadisticas') return;
+    if (!d) { escribir(CLAVE_EST, null); return pedirClaveEst(cab, 'Esa clave ya no vale. Escribe la nueva.'); }
+    pintarEstadisticas(cab, d);
+  }
+
+  function pedirClaveEst(cab, aviso) {
+    $app.innerHTML = '<div class="estad">' + cab +
+      '<p>Las estadísticas son privadas. Escribe la clave de estadísticas (o abre el enlace con la clave).</p>' +
+      '<form id="f-est" class="extra"><input class="input" id="clave-est" type="password" autocomplete="current-password" aria-label="Clave de estadísticas" placeholder="Clave de estadísticas"><button class="btn solid" type="submit">Entrar</button></form>' +
+      '<p class="small aviso-est" role="alert">' + esc(aviso) + '</p></div>';
+    document.getElementById('f-est').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = document.getElementById('clave-est').value.trim();
+      if (!v) return;
+      let ok = null;
+      try { ok = await rpc('ver_estadisticas', { p_clave: v, p_dias: 1 }); } catch (x) {}
+      if (!ok) { document.querySelector('.aviso-est').textContent = 'Esa clave no es correcta.'; return; }
+      escribir(CLAVE_EST, v);
+      if (leer(NO_CONTAR) === null) escribir(NO_CONTAR, '1');
+      vistaEstadisticas();
+    });
+  }
+
+  function pintarEstadisticas(cab, d) {
+    const filas = d.filas || [];
+    const suma = (t, f) => filas.reduce((s, x) => s + (x.t === t && (!f || f(x)) ? x.n : 0), 0);
+    const porRef = (t) => {
+      const m = new Map();
+      filas.forEach((x) => { if (x.t === t) m.set(x.r, (m.get(x.r) || 0) + x.n); });
+      return [...m].sort((a, b) => b[1] - a[1]);
+    };
+    const titulo = (id) => id === 'web' ? 'La web entera' : ((recetas.find((r) => r.id === id) || {}).titulo || id);
+
+    // Visitas por día (o por mes si es el año entero), con los días sin visitas a cero.
+    const mensual = estDias > 62;
+    const cubos = [];
+    const ini = new Date(d.desde + 'T12:00:00'), fin = new Date(d.hoy + 'T12:00:00');
+    const clave = (dt) => mensual ? dt.toISOString().slice(0, 7) : dt.toISOString().slice(0, 10);
+    for (const dt = new Date(ini); dt <= fin; dt.setDate(dt.getDate() + 1)) {
+      const k = clave(dt);
+      if (!cubos.length || cubos[cubos.length - 1].k !== k) cubos.push({ k, n: 0, dt: new Date(dt) });
+    }
+    const idx = new Map(cubos.map((c, i) => [c.k, i]));
+    filas.forEach((x) => { if (x.t === 'visita') { const i = idx.get(mensual ? x.d.slice(0, 7) : x.d); if (i !== undefined) cubos[i].n += x.n; } });
+    const etiqueta = (c) => mensual ? MESES[c.dt.getMonth()] + ' ' + c.dt.getFullYear() : DIAS_SEM[c.dt.getDay()] + ' ' + c.dt.getDate() + ' ' + MESES[c.dt.getMonth()].slice(0, 3);
+    const corta = (c) => mensual ? MESES[c.dt.getMonth()].slice(0, 3) : c.dt.getDate() + ' ' + MESES[c.dt.getMonth()].slice(0, 3);
+    const max = Math.max(1, ...cubos.map((c) => c.n));
+    const tope = max <= 5 ? max : Math.ceil(max / 5) * 5;
+    const marcas = [0, Math.floor((cubos.length - 1) / 2), cubos.length - 1].filter((v, i, a) => a.indexOf(v) === i);
+
+    const visitas = suma('visita');
+    const hoy = filas.reduce((s, x) => s + (x.t === 'visita' && x.d === d.hoy ? x.n : 0), 0);
+    const nombrePeriodo = estDias === 7 ? 'los últimos 7 días' : estDias === 30 ? 'los últimos 30 días' : 'los últimos 12 meses';
+    const tile = (n, t) => '<div class="tile"><span class="num-g">' + fmtN(n) + '</span><span class="lab">' + t + '</span></div>';
+    const lista = (pares, vacio, n) => {
+      const top = pares.slice(0, n || 10);
+      if (!top.length) return '<p class="muted small">' + vacio + '</p>';
+      const m = top[0][1];
+      return '<ol class="ranking">' + top.map(([id, v]) =>
+        '<li><span class="t">' + (id && id !== 'web' && recetas.some((r) => r.id === id) ? '<a href="' + enlace('receta', id) + '">' + esc(titulo(id)) + '</a>' : esc(titulo(id))) + '</span>' +
+        '<span class="v">' + fmtN(v) + '</span><span class="barra" style="width:' + (v / m * 100).toFixed(1) + '%"></span></li>').join('') + '</ol>';
+    };
+    const origen = porRef('visita');
+    const nomOrigen = { web: 'Navegador', instalada: 'Instalada en el móvil (desde la web)', app: 'App de Android' };
+
+    $app.innerHTML =
+      '<div class="estad">' + cab +
+      '<p class="small muted privado">Solo las ves tú: hacen falta la clave, que está guardada en este dispositivo. No se guarda nada de las personas (ni nombres, ni IP, ni cookies): solo cuántas veces pasa cada cosa.</p>' +
+      '<div class="pestanas" role="tablist" aria-label="Periodo">' +
+        [[7, '7 días'], [30, '30 días'], [365, '12 meses']].map(([v, t]) => '<button type="button" role="tab" data-dias="' + v + '" aria-selected="' + (estDias === v) + '">' + t + '</button>').join('') +
+      '</div>' +
+      '<div class="tiles">' +
+        tile(visitas, 'visitas en ' + nombrePeriodo) + tile(hoy, 'visitas hoy') + tile(suma('receta'), 'recetas abiertas') +
+        tile(suma('compra-anadir'), 'recetas añadidas a la lista de la compra') + tile(d.anadidas_periodo, 'recetas nuevas añadidas') +
+      '</div>' +
+      '<section class="bloque"><h2 class="caps">Visitas ' + (mensual ? 'por mes' : 'por día') + '</h2>' +
+        '<div class="grafica" role="img" aria-label="Visitas ' + (mensual ? 'por mes' : 'por día') + ' en ' + nombrePeriodo + '; máximo ' + max + '">' +
+          '<div class="eje-y"><span>' + fmtN(tope) + '</span><span>0</span></div>' +
+          '<div class="zona"><span class="guia"></span><div class="barras">' +
+            cubos.map((c, i) => '<span class="b" tabindex="0" data-i="' + i + '"><span class="r" style="height:' + (c.n / tope * 100).toFixed(2) + '%"></span></span>').join('') +
+          '</div><div class="eje-x">' + marcas.map((i) => '<span style="left:' + ((i + .5) / cubos.length * 100).toFixed(2) + '%">' + corta(cubos[i]) + '</span>').join('') + '</div>' +
+          '<div class="globo" hidden></div></div>' +
+        '</div>' +
+        '<details class="datos"><summary>Ver los datos</summary><table><thead><tr><th>' + (mensual ? 'Mes' : 'Día') + '</th><th>Visitas</th></tr></thead><tbody>' +
+          cubos.slice().reverse().map((c) => '<tr><td>' + etiqueta(c) + '</td><td>' + fmtN(c.n) + '</td></tr>').join('') + '</tbody></table></details>' +
+      '</section>' +
+      '<div class="dos-col">' +
+        '<section class="bloque"><h2 class="caps">Recetas más vistas</h2>' + lista(porRef('receta'), 'Todavía ninguna.') + '</section>' +
+        '<section class="bloque"><h2 class="caps">Más añadidas a la lista de la compra</h2>' + lista(porRef('compra-anadir'), 'Todavía ninguna.', 5) +
+          '<h2 class="caps sub">Más compartidas</h2>' + lista(porRef('compartir'), 'Todavía ninguna.', 5) + '</section>' +
+      '</div>' +
+      '<div class="dos-col">' +
+        '<section class="bloque"><h2 class="caps">Cómo se usa</h2><table class="usos"><tbody>' +
+          USOS.map(([t, n]) => '<tr><td>' + n + '</td><td>' + fmtN(suma(t)) + '</td></tr>').join('') + '</tbody></table></section>' +
+        '<section class="bloque"><h2 class="caps">Desde dónde entran</h2><table class="usos"><tbody>' +
+          (origen.length ? origen.map(([r, n]) => '<tr><td>' + esc(nomOrigen[r] || r) + '</td><td>' + fmtN(n) + '</td></tr>').join('') : '<tr><td class="muted">Todavía nada</td><td></td></tr>') +
+          '</tbody></table>' +
+          '<h2 class="caps sub">Desde siempre</h2><table class="usos"><tbody>' +
+          '<tr><td>Recetas añadidas en la web</td><td>' + fmtN(d.recetas_anadidas) + '</td></tr>' +
+          '<tr><td>Cambios esperando tu aprobación</td><td>' + fmtN(d.cambios_pendientes) + '</td></tr>' +
+          '<tr><td>Descargas de la app (según GitHub)</td><td id="desc-app">…</td></tr>' +
+          '<tr><td>Descargas del PDF (según GitHub)</td><td id="desc-pdf">…</td></tr>' +
+          '</tbody></table></section>' +
+      '</div>' +
+      '<p class="small muted">Se empezó a contar el ' + (d.primer_dia ? fechaLarga(d.primer_dia) : fechaLarga(d.hoy)) + '. Las visitas se cuentan una vez cada vez que alguien abre la web.</p>' +
+      '<div class="ajustes-est">' +
+        '<label><input type="checkbox" id="no-contar"' + (leer(NO_CONTAR) === '1' ? ' checked' : '') + '> No contar mis visitas desde este dispositivo</label>' +
+        '<button type="button" class="btn quiet" id="olvidar-est">Olvidar la clave en este dispositivo</button>' +
+      '</div></div>';
+
+    const $e = $app.querySelector('.estad');
+    $e.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-dias]');
+      if (t) { estDias = +t.dataset.dias; vistaEstadisticas(); return; }
+      if (e.target.closest('#olvidar-est')) { escribir(CLAVE_EST, null); vistaEstadisticas(); }
+    });
+    document.getElementById('no-contar').addEventListener('change', (e) => escribir(NO_CONTAR, e.target.checked ? '1' : '0'));
+
+    // Globo con el valor de cada barra (ratón, dedo o teclado).
+    const $area = $e.querySelector('.zona'), $g = $e.querySelector('.globo');
+    const ver = (b) => {
+      if (!b) { $g.hidden = true; return; }
+      const c = cubos[+b.dataset.i];
+      $g.innerHTML = '<b>' + fmtN(c.n) + '</b> ' + (c.n === 1 ? 'visita' : 'visitas') + '<span>' + etiqueta(c) + '</span>';
+      $g.hidden = false;
+      const ra = $area.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const x = rb.left - ra.left + rb.width / 2;
+      const rr = b.querySelector('.r').getBoundingClientRect();
+      $g.style.top = Math.max(0, rr.top - ra.top - 8) + 'px';
+      $g.style.left = Math.max($g.offsetWidth / 2, Math.min(ra.width - $g.offsetWidth / 2, x)) + 'px';
+      $e.querySelectorAll('.b.activa').forEach((y) => y.classList.remove('activa'));
+      b.classList.add('activa');
+    };
+    $area.addEventListener('pointermove', (e) => { const b = e.target.closest('.b'); if (b) ver(b); });
+    $area.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { ver(null); $e.querySelectorAll('.b.activa').forEach((y) => y.classList.remove('activa')); } });
+    $area.addEventListener('focusin', (e) => ver(e.target.closest('.b')));
+    $area.addEventListener('focusout', () => { ver(null); $e.querySelectorAll('.b.activa').forEach((y) => y.classList.remove('activa')); });
+
+    // Descargas totales, de GitHub.
+    fetch('https://api.github.com/repos/Perico3838/Recetas/releases', { cache: 'no-store' }).then((r) => r.json()).then((rs) => {
+      const n = (tag, nombre) => { const r = rs.find((x) => x.tag_name === tag); const a = r && r.assets.find((x) => x.name === nombre); return a ? fmtN(a.download_count) : '—'; };
+      const a = document.getElementById('desc-app'), p = document.getElementById('desc-pdf');
+      if (a) a.textContent = n('app', 'recetas.apk');
+      if (p) p.textContent = n('libro', 'recetas-de-cocina-familiares.pdf');
+    }).catch(() => {
+      ['desc-app', 'desc-pdf'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
+    });
   }
 
   function botonCompra(r) {
@@ -1256,13 +1468,14 @@
     document.getElementById('compra-acciones').addEventListener('click', (e) => {
       if (!e.target.closest('#a-compra')) return;
       compra.poner(r.id, enCocina.personas || basePersonas(r));
+      contar('compra-anadir', r.id);
       document.getElementById('compra-acciones').innerHTML = botonCompra(r);
       const v = document.querySelector('#compra-acciones a'); if (v) v.focus();
     });
     const comp = document.getElementById('compartir');
     if (comp) comp.addEventListener('click', () => compartirReceta(r));
     const imp = document.getElementById('imprimir');
-    if (imp) imp.addEventListener('click', () => window.print());
+    if (imp) imp.addEventListener('click', () => { contar('imprimir', r.id); window.print(); });
     if (modoCocina) mantenerPantalla(true);
 
     const $h = document.getElementById('hoja');
@@ -1289,6 +1502,7 @@
       }
       if (e.target.closest('.cocina-btn')) {
         modoCocina = !modoCocina;
+        if (modoCocina) contar('cocinar', r.id);
         await mantenerPantalla(modoCocina);
         pintar();
         $h.querySelector('.cocina-btn').focus();
@@ -2101,6 +2315,8 @@
     if (lista.length) setTimeout(pintar, 0);
     return { nuevo };
   })();
+
+  contarVisita();
 
   // Para pruebas desde la consola.
   window.__recetas = { ordenarTexto, conTiempos, adivinarCategoria, clasificar, cantidadDe, listaMercadona, estado: () => estado };

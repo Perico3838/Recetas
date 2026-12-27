@@ -220,3 +220,56 @@ on conflict (id) do update set public = true, file_size_limit = excluded.file_si
 drop policy if exists "recetas: subir fotos" on storage.objects;
 create policy "recetas: subir fotos" on storage.objects
   for insert to anon, authenticated with check (bucket_id = 'recetas');
+
+-- ---------- Estadísticas (solo las ve quien tiene la clave de estadísticas) ----------
+-- Solo se guarda cuántas veces pasa cada cosa cada día: ni IP, ni nombres, ni cookies.
+create table if not exists public.recetas_visitas (
+  dia date not null default (now() at time zone 'Europe/Madrid')::date,
+  tipo text not null,
+  ref text not null default '',
+  n integer not null default 0,
+  primary key (dia, tipo, ref)
+);
+alter table public.recetas_visitas enable row level security;  -- sin políticas: solo con las funciones de abajo
+
+create or replace function public.contar_visita(p_tipo text, p_ref text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_tipo not in ('visita', 'receta', 'compra-anadir', 'compra-ver', 'compra-compartir', 'mercadona-buscar',
+                    'libro-ver', 'libro-pdf', 'libro-imprimir', 'compartir', 'imprimir', 'cocinar', 'buscar', 'receta-nueva')
+     or coalesce(p_ref, '') !~ '^[a-z0-9-]{0,80}$' then
+    return;
+  end if;
+  insert into recetas_visitas as v (dia, tipo, ref, n)
+    values ((now() at time zone 'Europe/Madrid')::date, p_tipo, coalesce(p_ref, ''), 1)
+    on conflict (dia, tipo, ref) do update set n = v.n + 1;
+end $$;
+
+-- La clave se guarda cifrada (su huella sha256), nunca tal cual.
+create or replace function public.ver_estadisticas(p_clave text, p_dias integer) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare desde date := (now() at time zone 'Europe/Madrid')::date - greatest(1, least(coalesce(p_dias, 30), 3660)) + 1;
+begin
+  if not exists (select 1 from recetas_ajustes where clave = 'clave_estadisticas'
+                 and valor <> '' and valor = encode(sha256(convert_to(coalesce(p_clave, ''), 'UTF8')), 'hex')) then
+    return null;
+  end if;
+  return jsonb_build_object(
+    'desde', desde,
+    'hoy', (now() at time zone 'Europe/Madrid')::date,
+    'filas', coalesce((select jsonb_agg(jsonb_build_object('d', dia, 't', tipo, 'r', ref, 'n', n) order by dia)
+                       from recetas_visitas where dia >= desde), '[]'::jsonb),
+    'primer_dia', (select min(dia) from recetas_visitas),
+    'recetas_anadidas', (select count(*) from recetas r where not r.borrada and not exists (select 1 from recetas_libro l where l.id = r.id)),
+    'anadidas_periodo', (select count(*) from recetas r where not r.borrada and r.creada >= desde and not exists (select 1 from recetas_libro l where l.id = r.id)),
+    'cambios_pendientes', (select count(*) from recetas_cambios where estado = 'pendiente')
+  );
+end $$;
+
+revoke all on function public.contar_visita(text, text) from public;
+revoke all on function public.ver_estadisticas(text, integer) from public;
+grant execute on function public.contar_visita(text, text) to anon, authenticated;
+grant execute on function public.ver_estadisticas(text, integer) to anon, authenticated;
+-- Para poner o cambiar la clave de estadísticas (se guarda su huella, no la clave):
+--   insert into public.recetas_ajustes (clave, valor) values ('clave_estadisticas', encode(sha256(convert_to('LA-CLAVE', 'UTF8')), 'hex'))
+--   on conflict (clave) do update set valor = excluded.valor;

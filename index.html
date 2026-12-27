@@ -455,6 +455,53 @@ footer.foot { padding: 30px var(--pad) 40px; display: flex; justify-content: spa
   .pestanas { width: 100%; } .pestanas button { flex: 1; }
 }
 
+/* ---------- Estadísticas (privadas) ---------- */
+.estad { padding: 36px var(--pad) 80px; max-width: 1000px; }
+.estad > h1 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 10px; line-height: 1; }
+.estad .privado { max-width: 46em; margin: 0 0 20px; }
+.estad .aviso-est { color: #a3261c; min-height: 1.4em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--rule); margin: 6px 0 10px; }
+.tile { padding: 14px 16px 16px 0; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #e6e6e6; }
+.tile .num-g { font: 600 34px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.tile .lab { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.estad .bloque { margin-top: 30px; }
+.estad .bloque h2.caps { margin: 0 0 12px; border-top: 1px solid var(--rule); padding-top: 12px; font-size: 11.5px; }
+.estad .bloque h2.caps.sub { margin-top: 26px; }
+.grafica { display: grid; grid-template-columns: auto 1fr; gap: 8px; height: 220px; margin-top: 18px; }
+.eje-y { display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: var(--muted); text-align: right; padding-bottom: 22px; margin-top: -6px; font-variant-numeric: tabular-nums; }
+.zona { position: relative; padding-bottom: 22px; }
+.zona .guia { position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed #d9d9d9; }
+.barras { position: relative; height: 100%; display: flex; align-items: flex-end; border-bottom: 1px solid var(--ink); }
+.barras .b { flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 0 1px; cursor: default; outline: none; }
+.barras .b .r { display: block; width: 100%; background: var(--ink); border-radius: 4px 4px 0 0; min-height: 0; }
+.barras .b:hover .r, .barras .b.activa .r { background: #555; }
+.barras .b:focus-visible { box-shadow: inset 0 0 0 2px #888; }
+.eje-x { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; font-size: 11px; color: var(--muted); }
+.eje-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.eje-x span:first-child { transform: none; left: 0 !important; }
+.eje-x span:last-child:not(:first-child) { transform: none; left: auto !important; right: 0; }
+.globo { position: absolute; top: 0; transform: translate(-50%, -100%); background: var(--ink); color: var(--paper); font-size: 12.5px; padding: 6px 9px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.globo span { display: block; opacity: .75; font-size: 11.5px; }
+.datos { margin-top: 12px; font-size: 13px; }
+.datos summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.datos table, .usos { border-collapse: collapse; width: 100%; max-width: 420px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.datos td, .datos th, .usos td { text-align: left; padding: 6px 0; border-bottom: 1px solid #ececec; font-weight: 400; }
+.datos th { color: var(--muted); font-size: 12px; }
+.datos td + td, .datos th + th, .usos td + td { text-align: right; }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.ranking { list-style: none; margin: 0; padding: 0; }
+.ranking li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 7px 0 9px; border-bottom: 1px solid #ececec; font-variant-numeric: tabular-nums; }
+.ranking li .t a { text-decoration: none; } .ranking li .t a:hover { text-decoration: underline; }
+.ranking .barra { position: absolute; left: 0; bottom: 3px; height: 2px; background: var(--ink); border-radius: 0 2px 2px 0; }
+.ajustes-est { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; }
+.ajustes-est label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.ajustes-est input { width: 18px; height: 18px; accent-color: var(--ink); }
+@media (max-width: 700px) {
+  .dos-col { grid-template-columns: 1fr; }
+  .grafica { height: 180px; }
+  .tile .num-g { font-size: 28px; }
+}
+
 /* ---------- El libro en PDF: hojas A4 apaisadas, iguales en pantalla y al imprimir ---------- */
 .libro-barra { padding-bottom: 6px; max-width: 760px; }
 .libro-barra .vista-previa { margin: 28px 0 0; }
@@ -505,7 +552,7 @@ footer.foot { padding: 30px var(--pad) 40px; display: flex; justify-content: spa
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="foot small muted"><span>Recetas de cocina familiares</span><span id="modo"></span></footer>
-<script src="config.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

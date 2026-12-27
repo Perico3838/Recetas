@@ -110,6 +110,14 @@ así que se ven sin internet. Las recetas nuevas se descargan solas cuando hay c
   - «Imprimir o guardar como PDF» lo hace al momento desde el navegador.
   - GitHub para las tareas de cada noche si el repositorio pasa 60 días sin cambios; se vuelven a activar en Actions → Libro en PDF.
 
+## Estadísticas (solo para ti)
+
+La web cuenta cuántas veces pasa cada cosa (visitas, recetas abiertas, listas de la compra, PDF descargado…),
+sin guardar nada de las personas: ni nombres, ni IP, ni cookies. Se ven en `#estadisticas`, que no sale en ningún menú
+y pide la **clave de estadísticas**. Abriendo una vez el enlace con la clave (`…/Recetas/#estadisticas-LA-CLAVE`)
+queda guardada en ese móvil u ordenador, y desde ese dispositivo ya no se cuentan tus visitas.
+La base de datos solo guarda la huella de la clave; para cambiarla, ver el final de `recetas.sql`.
+
 ## Cambiar cosas más adelante
 
 - **Poner una clave de la familia** (si algún día hace falta), en SQL Editor. La web la pedirá sola una vez en cada móvil:
