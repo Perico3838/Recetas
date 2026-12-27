@@ -1,13 +1,16 @@
 # Hace el libro en PDF con todas las recetas (las del libro y las que se van añadiendo en la web)
 # y lo deja en https://github.com/Perico3838/Recetas/releases/download/libro/recetas-de-cocina-familiares.pdf
-# Se hace solo cada noche, cuando cambia la web nueva, y a mano desde la pestaña Actions.
+# Se hace solo cada noche, cuando cambia la web, y a mano desde la pestaña Actions.
 name: Libro en PDF
 
 on:
   push:
     branches: [main]
     paths:
-      - 'nueva/**'
+      - 'index.html'
+      - 'app.js'
+      - 'recetas.json'
+      - 'herramientas/libro-pdf.mjs'
       - '.github/workflows/libro-pdf.yml'
   schedule:
     - cron: '23 3 * * *'
@@ -32,7 +35,7 @@ jobs:
           node-version: 22
 
       - name: Preparar el navegador
-        working-directory: nueva/herramientas
+        working-directory: herramientas
         run: |
           npm init -y >/dev/null
           npm install --no-save playwright@1
@@ -42,7 +45,7 @@ jobs:
         run: |
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
-          node nueva/herramientas/libro-pdf.mjs http://localhost:8080/nueva/ recetas-de-cocina-familiares.pdf
+          node herramientas/libro-pdf.mjs http://localhost:8080/ recetas-de-cocina-familiares.pdf
           ls -l recetas-de-cocina-familiares.pdf
 
       - name: Publicar el PDF

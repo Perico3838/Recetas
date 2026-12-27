@@ -274,6 +274,7 @@
     const v = h.match(/^revisar-([0-9a-f-]{36})-([0-9a-f]{16,128})$/);
     if (v) return { vista: 'revisar', id: v[1], token: v[2] };
     if (h === 'enviado') return { vista: 'enviado', id: '' };
+    if (h === 'compra' || h === 'libro') return { vista: h, id: '' };
     return { vista: h === 'nueva' ? 'nueva' : 'inicio', id: '' };
   }
   const ir = (vista, id) => { location.hash = enlace(vista, id); };
@@ -291,15 +292,15 @@
   async function compartir(titulo, texto, url) {
     const nativo = plugin('Share');
     if (nativo) {
-      try { await nativo.share({ title: titulo, text: texto, url: url, dialogTitle: 'Compartir' }); return; }
+      try { await nativo.share(Object.assign({ title: titulo, text: texto, dialogTitle: 'Compartir' }, url ? { url } : {})); return; }
       catch (e) { if (/cancel/i.test(String(e && e.message))) return; }
     }
     if (navigator.share && !enMarco) {
-      try { await navigator.share({ title: titulo, text: texto, url: url }); return; }
+      try { await navigator.share(Object.assign({ title: titulo, text: texto }, url ? { url } : {})); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
-    const todo = texto + '\n' + url, c = encodeURIComponent;
-    const opciones = [
+    const todo = url ? texto + '\n' + url : texto, c = encodeURIComponent;
+    let opciones = [
       ['WhatsApp', 'https://wa.me/?text=' + c(todo)],
       ['Telegram', 'https://t.me/share/url?url=' + c(url) + '&text=' + c(texto)],
       ['Correo', 'mailto:?subject=' + c(titulo) + '&body=' + c(todo)],
@@ -307,14 +308,17 @@
       ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + c(url)],
       ['X (Twitter)', 'https://twitter.com/intent/tweet?text=' + c(texto) + '&url=' + c(url)]
     ];
+    if (!url) opciones = opciones.filter(([n]) => ['WhatsApp', 'Correo', 'SMS'].includes(n)).concat([['Telegram', 'https://t.me/share/url?url=' + c(' ') + '&text=' + c(texto)]]);
     const d = document.createElement('div');
     d.className = 'dialogo';
     d.innerHTML = '<div class="caja compartir" role="dialog" aria-modal="true" aria-labelledby="dlg-c"><p id="dlg-c"></p>' +
       '<div class="opciones">' + opciones.map(([n, u]) => '<a class="btn" target="_blank" rel="noopener" href="' + esc(u) + '">' + esc(n) + '</a>').join('') + '</div>' +
-      '<div class="copiar"><input class="input" readonly aria-label="Enlace"><button class="btn solid" type="button" data-copiar>Copiar enlace</button></div>' +
+      '<div class="copiar">' + (url ? '<input class="input" readonly aria-label="Enlace">' : '<textarea class="input" readonly rows="4" aria-label="Texto"></textarea>') +
+      '<button class="btn solid" type="button" data-copiar>' + (url ? 'Copiar enlace' : 'Copiar') + '</button></div>' +
       '<div class="form-actions"><button class="btn quiet" type="button" data-cerrar>Cerrar</button></div></div>';
-    d.querySelector('p').textContent = 'Compartir «' + titulo + '»';
-    const campo = d.querySelector('input'); campo.value = url;
+    d.querySelector('p').textContent = url ? 'Compartir «' + titulo + '»' : 'Compartir la ' + titulo.toLowerCase();
+    const valor = url || texto;
+    const campo = d.querySelector('.copiar .input'); campo.value = valor;
     const cerrar = () => { d.remove(); document.removeEventListener('keydown', tecla); };
     const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
     d.addEventListener('click', async (e) => {
@@ -322,7 +326,7 @@
       const b = e.target.closest('[data-copiar]');
       if (b) {
         let ok = false;
-        try { await navigator.clipboard.writeText(url); ok = true; } catch (x) {
+        try { await navigator.clipboard.writeText(valor); ok = true; } catch (x) {
           campo.focus(); campo.select(); try { ok = document.execCommand('copy'); } catch (y) {}
         }
         b.textContent = ok ? '✓ Copiado' : 'Cópialo de la casilla';
@@ -425,11 +429,15 @@
     else if (r.vista === 'editar') vistaFormulario(r.id);
     else if (r.vista === 'revisar') vistaRevisar(r.id, r.token);
     else if (r.vista === 'enviado') vistaEnviado();
+    else if (r.vista === 'compra') vistaCompra();
+    else if (r.vista === 'libro') vistaLibro();
     else vistaInicio();
     if (cambio && rutaAnterior) window.scrollTo(0, r.vista === 'inicio' ? scrollIndice : 0);
     rutaAnterior = key;
+    document.body.classList.toggle('vista-libro', r.vista === 'libro');
     pintarModo();
     pintarInstalar();
+    pintarCuentaCompra();
   }
 
   /* ---------- portada e índice ---------- */
@@ -449,6 +457,8 @@
           '<div class="tools">' +
             '<input class="search" id="buscar" type="search" placeholder="Buscar receta o ingrediente" value="' + esc(filtro.q) + '" aria-label="Buscar">' +
             '<a class="btn" href="#nueva">+ Añadir receta</a>' +
+            '<a class="btn" href="#compra">' + ICONO_CESTA + 'Lista de la compra</a>' +
+            '<a class="btn" href="#libro">Libro en PDF</a>' +
             '<button class="btn quiet" id="compartir-web" type="button">Compartir la web</button>' +
             '<button class="btn quiet" id="instalar" type="button" hidden>Instalar app</button>' +
           '</div>' +
@@ -590,6 +600,246 @@
     return a + b + m[0].match(/\s*$/)[0] + resto;
   }
   const basePersonas = (r) => { const m = (r.raciones || '').match(/\d+/); return m ? +m[0] : 0; };
+
+  /* ---------- lista de la compra ---------- */
+  // Secciones con los nombres que usa Mercadona, en un orden razonable para recorrer la tienda.
+  const SECCIONES = ['Fruta y verdura', 'Panadería y pastelería', 'Carne', 'Marisco y pescado', 'Charcutería y quesos',
+    'Huevos, leche y mantequilla', 'Postres y yogures', 'Aceite, especias y salsas', 'Arroz, legumbres y pasta',
+    'Conservas, caldos y cremas', 'Azúcar, caramelos y chocolate', 'Aperitivos', 'Bodega', 'Otros'];
+  const [FV, PAN, CAR, PES, CHQ, HUE, YOG, ACE, ARR, CON, AZU, APE, BOD] = SECCIONES;
+  // [qué buscar en el ingrediente (sin tildes), producto, sección, ¿básico que suele haber en casa?, palabra para el buscador]
+  // El orden importa: lo más concreto primero («tomate frito» antes que «tomate», «pimentón» antes que «pimiento»).
+  const PRODUCTOS = [
+    [/agua de azahar/, 'Agua de azahar', PAN],
+    [/tomate frito|tomate ida/, 'Tomate frito', CON],
+    [/pure de patata/, 'Puré de patata', CON],
+    [/caldo de pescado|fume|fumet/, 'Caldo de pescado (fumet)', CON, false, 'caldo pescado'],
+    [/caldo de pollo/, 'Caldo de pollo', CON],
+    [/caldo de (carne|verdura)/, 'Caldo de carne o de verduras', CON, false, 'caldo'],
+    [/\bpasas\b/, 'Pasas', APE],
+    [/limon para limpiar/, 'Limones', FV, false, 'limón'],
+    [/carne picada/, 'Carne picada', CAR],
+    [/\bagua\b/, null],
+    [/tinta de calamar/, 'Tinta de calamar', PES],
+    [/sepia|jibia/, 'Sepia', PES],
+    [/calamar|chipiron|chopito/, 'Calamares o chipirones', PES, false, 'calamar'],
+    [/almeja/, 'Almejas', PES],
+    [/mejillon/, 'Mejillones', PES],
+    [/gamba/, 'Gambas', PES],
+    [/bacalao/, 'Bacalao', PES],
+    [/caballa/, 'Caballa', PES],
+    [/merluza|pescadilla/, 'Merluza o pescadilla', PES, false, 'merluza'],
+    [/\brape\b/, 'Rape', PES],
+    [/salmon ahumado/, 'Salmón ahumado', PES],
+    [/anchoa/, 'Anchoas', CON],
+    [/\batun|bonito/, 'Atún en lata', CON, false, 'atún'],
+    [/\bpescado\b/, 'Pescado', PES],
+    [/callos|menudo/, 'Callos', CAR],
+    [/\brabo\b/, 'Rabo de toro o de ternera', CAR, false, 'rabo'],
+    [/ossobuco/, 'Ossobuco de ternera', CAR, false, 'ossobuco'],
+    [/codillos? salmuer|codillos\b/, 'Codillo', CAR],
+    [/hueso o codillo de jamon|hueso de jamon/, 'Hueso de jamón', CHQ],
+    [/hueso/, 'Hueso para caldo', CAR, false, 'hueso caldo'],
+    [/lomo de cerdo/, 'Lomo de cerdo', CAR],
+    [/solomillo/, 'Solomillo de ternera', CAR],
+    [/cordero/, 'Cordero', CAR],
+    [/perdic|codorni/, 'Perdices o codornices', CAR, false, 'codorniz'],
+    [/pollo/, 'Carcasas de pollo', CAR, false, 'carcasa pollo'],
+    [/morcillo|carne de segunda|fada|costilla de vacuno/, 'Carne de vacuno para guisar', CAR, false, 'ternera guisar'],
+    [/chorizo/, 'Chorizo', CHQ],
+    [/jamon york/, 'Jamón york', CHQ, false, 'jamón cocido'],
+    [/taquitos de jamon/, 'Taquitos de jamón', CHQ],
+    [/jamon/, 'Jamón serrano', CHQ],
+    [/queso.*(parmesano|grana)|(parmesano|grana padano)/, 'Queso grana padano o parmesano', CHQ, false, 'grana padano'],
+    [/filadelfia|queso crema|queso de untar/, 'Queso crema', CHQ],
+    [/queso/, 'Queso en lonchas', CHQ],
+    [/huevo|yema/, 'Huevos', HUE],
+    [/leche evaporada|nata/, 'Nata para cocinar o leche evaporada', HUE, false, 'nata cocinar'],
+    [/leche/, 'Leche', HUE],
+    [/mantequilla/, 'Mantequilla', HUE],
+    [/yogurt? natural/, 'Yogur natural', YOG, false, 'yogur natural'],
+    [/mayonesa/, 'Mayonesa', ACE],
+    [/mostaza/, 'Mostaza', ACE],
+    [/worcester/, 'Salsa Worcestershire', ACE, false, 'salsa worcestershire'],
+    [/tabasco/, 'Tabasco', ACE],
+    [/vinagre balsamico/, 'Vinagre balsámico', ACE],
+    [/vinagre/, 'Vinagre', ACE, true],
+    [/aceite|\baove\b/, 'Aceite de oliva', ACE, true],
+    [/sal y pimienta/, 'Sal y pimienta', ACE, true, 'pimienta'],
+    [/pimenton/, 'Pimentón', ACE],
+    [/pimienta/, 'Pimienta', ACE, true],
+    [/^no sal\b/, null],
+    [/\bsal\b/, 'Sal', ACE, true],
+    [/azafran|colorante/, 'Azafrán o colorante', ACE, false, 'azafrán'],
+    [/laurel/, 'Laurel', ACE, true],
+    [/nuez moscada/, 'Nuez moscada', ACE],
+    [/comino/, 'Comino', ACE],
+    [/cilantro/, 'Cilantro en grano', ACE, false, 'cilantro'],
+    [/clavo/, 'Clavo', ACE],
+    [/ajo en polvo/, 'Ajo en polvo', ACE],
+    [/especias/, 'Especias', ACE],
+    [/romero|tomillo/, 'Tomillo o romero', ACE, false, 'tomillo'],
+    [/\bmalta\b/, 'Malta', PAN],
+    [/alcaparra/, 'Alcaparras', CON],
+    [/aceituna/, 'Aceitunas', CON],
+    [/piquillo/, 'Pimientos del piquillo', CON],
+    [/chucrut/, 'Chucrut', CON],
+    [/pimientos? secos?|nora/, 'Ñoras (pimientos secos)', ACE, false, 'ñora'],
+    [/(bote|cocidas?).*judias|judias blancas cocidas|bote de judias/, 'Judías blancas cocidas (bote)', CON, false, 'alubia cocida'],
+    [/judias/, 'Judías blancas', ARR, false, 'alubia blanca'],
+    [/garbanzo/, 'Garbanzos', ARR],
+    [/lenteja|legumbre/, 'Legumbres', ARR],
+    [/arroz/, 'Arroz', ARR],
+    [/espagueti/, 'Espaguetis', ARR],
+    [/canelon/, 'Placas de canelones', ARR, false, 'canelones'],
+    [/pasta brisa|hojaldre/, 'Masa brisa u hojaldre', PAN, false, 'masa hojaldre'],
+    [/semola/, 'Sémola de trigo', PAN],
+    [/harina/, 'Harina', PAN, true],
+    [/levadura/, 'Levadura', PAN],
+    [/pan rallado/, 'Pan rallado', PAN],
+    [/english muffin|pan de molde|volovan/, 'Pan de molde', PAN],
+    [/\bpan\b/, 'Pan', PAN],
+    [/azucar/, 'Azúcar', AZU, true],
+    [/\bmiel\b/, 'Miel', AZU],
+    [/mermelada/, 'Mermelada', AZU],
+    [/sirope/, 'Sirope de arce', AZU],
+    [/almendra/, 'Almendras', APE],
+    [/pinones/, 'Piñones', APE],
+    [/vino blanco/, 'Vino blanco', BOD],
+    [/vino tinto/, 'Vino tinto', BOD],
+    [/jerez|vino anejo/, 'Vino de Jerez', BOD],
+    [/cebolla tierna|cebolleta/, 'Cebolleta', FV],
+    [/tomate/, 'Tomates', FV, false, 'tomate'],
+    [/cebolla/, 'Cebollas', FV, false, 'cebolla'],
+    [/\bajos?\b/, 'Ajos', FV, false, 'ajo'],
+    [/pimiento/, 'Pimientos', FV, false, 'pimiento'],
+    [/patata/, 'Patatas', FV, false, 'patata'],
+    [/zanahoria/, 'Zanahorias', FV, false, 'zanahoria'],
+    [/puerro/, 'Puerros', FV, false, 'puerro'],
+    [/calabacin/, 'Calabacín', FV],
+    [/berenjena/, 'Berenjenas', FV, false, 'berenjena'],
+    [/calabaza/, 'Calabaza', FV],
+    [/\bapio\b/, 'Apio', FV],
+    [/\bnabo/, 'Nabo', FV],
+    [/coliflor/, 'Coliflor', FV],
+    [/acelga/, 'Acelgas', FV],
+    [/espinaca/, 'Espinacas', FV],
+    [/alcachofa/, 'Alcachofas', FV],
+    [/esparrago/, 'Espárragos trigueros', FV],
+    [/hinojo/, 'Hinojos', FV, false, 'hinojo'],
+    [/endivia/, 'Endivias', FV],
+    [/rucula/, 'Rúcula', FV],
+    [/canonigo/, 'Canónigos', FV],
+    [/lechuga|brotes/, 'Lechuga o brotes tiernos', FV, false, 'lechuga'],
+    [/limon/, 'Limones', FV, false, 'limón'],
+    [/naranja/, 'Naranjas', FV, false, 'naranja'],
+    [/manzana/, 'Manzanas', FV, false, 'manzana'],
+    [/melocoton/, 'Melocotones', FV, false, 'melocotón'],
+    [/perejil/, 'Perejil', FV],
+    [/hierbabuena|menta/, 'Hierbabuena o menta', FV, false, 'hierbabuena']
+  ];
+  // Líneas que no son ingredientes (títulos como «Para la bechamel:» o restos de una línea anterior).
+  const noEsIngrediente = (t) => /^para\b|:\s*$|^(alino|salsa)\.?$/i.test(sinTildes(t).trim());
+
+  const PALABRAS_N = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, media: 0.5, medio: 0.5 };
+  const RE_UNIDAD = /^(kg|kilos?|g|gr|grs|gramos?|ml|cl|l|litros?|cucharadas? (?:soperas?|de postre|pequenas?)|cucharadas?|cucharaditas?|cucharas? (?:grandes?)?|cucharas?|vasos?|botes?|latas?|latitas?|bolsas?|bolsitas?|sobres?|manojos?|dientes?|ramas?|ramitas?|hojas?|trozos?|rebanadas?|lomos?|filetes?|rodajas?|punados?|medidas?|granos?|paquetes?|cajas?|pizcas?|chorros?|chorritos?)\b\.?/;
+  // Cantidad y unidad de una línea ya ajustada a las personas: «2 dientes de ajo» → { n: 2, unidad: 'dientes', texto: '2 dientes' }
+  function cantidadDe(linea) {
+    let t = String(linea).trim(), n = null;
+    const m = t.match(RE_CANT);
+    const fr = t.match(/^(\d+)\/(\d+)/);
+    if (fr) { n = +fr[1] / +fr[2]; t = t.slice(fr[0].length).trim(); }
+    else if (m) { n = aNumero(m[1]); t = t.slice(m[0].length).trim(); if (m[3]) n = aNumero(m[3]); }
+    else {
+      const w = sinTildes(t).match(/^(un|una|uno|dos|tres|cuatro|cinco|seis|media|medio)\b/);
+      if (w) { n = PALABRAS_N[w[1]]; t = t.slice(w[0].length).trim(); }
+    }
+    if (n == null) return { n: null, unidad: '', texto: '' };
+    t = t.replace(/^de\s+/i, '');
+    const u = sinTildes(t).match(RE_UNIDAD);
+    let unidad = '';
+    if (u) unidad = t.slice(0, u[0].length).replace(/\.$/, '').trim().toLowerCase();
+    const texto = (fr ? fr[0] : m ? m[0].trim() : fNum(n)) + (unidad ? ' ' + unidad : '');
+    return { n, unidad, texto: texto.replace(/\s+/g, ' ') };
+  }
+  function clasificar(linea) {
+    const t = sinTildes(linea);
+    for (const p of PRODUCTOS) {
+      if (p[0].test(t)) return p[1] ? { nombre: p[1], seccion: p[2], basico: !!p[3], buscar: p[4] || p[1].toLowerCase() } : null;
+    }
+    return undefined;
+  }
+  const fNum = (v) => {
+    const ent = Math.floor(v + 1e-9), resto = v - ent;
+    const fr = Math.abs(resto - 0.5) < 0.01 ? '½' : Math.abs(resto - 0.25) < 0.01 ? '¼' : Math.abs(resto - 0.75) < 0.01 ? '¾' : '';
+    if (fr || resto < 0.01) return (ent ? String(ent) : '') + fr || '0';
+    return v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+  };
+  const unidadBase = (u) => sinTildes(u).replace(/s\b/g, '').replace(/^(gr|gramo)$/, 'g').replace(/^kilo$/, 'kg').replace(/^litro$/, 'l');
+
+  const compra = (() => {
+    let d;
+    try { d = JSON.parse(leer('recetas-compra') || 'null'); } catch (e) { d = null; }
+    d = Object.assign({ recetas: [], hechos: {}, extra: [], modo: 'recetas' }, d || {});
+    const guardar = () => { escribir('recetas-compra', JSON.stringify(d)); pintarCuentaCompra(); };
+    return {
+      datos: () => d,
+      tiene: (id) => d.recetas.some((x) => x.id === id),
+      cuantas: () => d.recetas.filter((x) => recetas.some((r) => r.id === x.id)).length + d.extra.length,
+      poner(id, personas) { const x = d.recetas.find((y) => y.id === id); if (x) x.personas = personas; else d.recetas.push({ id, personas }); guardar(); },
+      quitar(id) { d.recetas = d.recetas.filter((x) => x.id !== id); Object.keys(d.hechos).forEach((k) => { if (k.startsWith('r:' + id + ':')) delete d.hechos[k]; }); guardar(); },
+      marcar(k, si) { if (si) d.hechos[k] = 1; else delete d.hechos[k]; guardar(); },
+      hecho: (k) => !!d.hechos[k],
+      anadir(t) { t = String(t || '').trim().slice(0, 120); if (t) { d.extra.push(t); guardar(); } },
+      quitarExtra(i) { d.extra.splice(i, 1); guardar(); },
+      modo(m) { if (m) { d.modo = m; guardar(); } return d.modo; },
+      vaciar() { d = { recetas: [], hechos: {}, extra: [], modo: d.modo }; guardar(); },
+      limpiarHechos() { d.hechos = {}; guardar(); }
+    };
+  })();
+  function pintarCuentaCompra() {
+    const b = document.getElementById('cuenta-compra');
+    if (!b) return;
+    const n = compra.cuantas();
+    b.textContent = n || '';
+    b.hidden = !n;
+  }
+
+  // Lo que hay que comprar de cada receta, ya ajustado a las personas elegidas.
+  function lineasDe(x) {
+    const r = recetas.find((y) => y.id === x.id);
+    if (!r) return null;
+    const base = basePersonas(r);
+    const factor = base && x.personas ? x.personas / base : 1;
+    return { r, base, lineas: (r.ingredientes || []).map((i, k) => ({ k, texto: escalar(i, factor) })).filter((l) => l.texto && l.texto.trim() && !noEsIngrediente(l.texto)) };
+  }
+
+  // Lista para Mercadona: todo junto, por producto y por sección.
+  function listaMercadona() {
+    const prod = {};
+    const meter = (texto, receta, k) => {
+      const c = clasificar(texto);
+      if (c === null) return; // agua, «no sal»…
+      if (c === undefined && /^[a-zñáéíóú]/.test(texto.trim()) && texto.trim().split(/\s+/).length <= 3) return; // resto de una línea anterior
+      const info = c || { nombre: mayus(texto.replace(/\.$/, '')), seccion: 'Otros', basico: false, buscar: texto };
+      const p = prod[info.nombre] || (prod[info.nombre] = Object.assign({ usos: [] }, info));
+      p.usos.push({ receta, cant: cantidadDe(texto), original: texto, k });
+    };
+    compra.datos().recetas.forEach((x) => { const l = lineasDe(x); if (l) l.lineas.forEach((li) => meter(li.texto, l.r.titulo)); });
+    compra.datos().extra.forEach((t) => meter(t, ''));
+    Object.values(prod).forEach((p) => {
+      // Si todas las cantidades tienen la misma unidad, se suman.
+      const us = p.usos;
+      const misma = us.every((u) => u.cant.n != null) && new Set(us.map((u) => unidadBase(u.cant.unidad))).size === 1;
+      if (misma) p.total = fNum(us.reduce((s, u) => s + u.cant.n, 0)) + (us[0].cant.unidad ? ' ' + us[0].cant.unidad : '');
+      else p.total = '';
+    });
+    const secciones = SECCIONES.map((s) => ({ s, items: Object.values(prod).filter((p) => p.seccion === s && !p.basico).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')) }))
+      .filter((x) => x.items.length);
+    const basicos = Object.values(prod).filter((p) => p.basico).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    return { secciones, basicos };
+  }
+  const urlMercadona = (q) => 'https://tienda.mercadona.es/search-results?query=' + encodeURIComponent(q);
 
   /* ---------- tiempos de los pasos: «10 minutos», «media hora», «de 15 a 20mins»… se convierten en botones ---------- */
   const PALABRAS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12,
@@ -759,6 +1009,222 @@
   const enlacePublico = (r) => r.deLibro && libro.some((x) => x.id === r.id) ? WEB + 'r/' + r.id : WEB + '#receta-' + encodeURIComponent(r.id);
   const compartirReceta = (r) => compartir(r.titulo, r.titulo + (r.autor ? ' · receta de ' + r.autor : ''), enlacePublico(r));
 
+  const ICONO_CESTA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+
+  function vistaCompra() {
+    document.title = 'Lista de la compra · Recetas de cocina familiares';
+    const d = compra.datos();
+    const modo = d.modo === 'mercadona' ? 'mercadona' : 'recetas';
+    const filas = d.recetas.map((x) => ({ x, l: lineasDe(x) })).filter((f) => f.l);
+    const vacia = !filas.length && !d.extra.length;
+    const caja = (k, contenido, extraClase) =>
+      '<li class="item' + (compra.hecho(k) ? ' hecho' : '') + (extraClase ? ' ' + extraClase : '') + '"><label><input type="checkbox" data-k="' + esc(k) + '"' + (compra.hecho(k) ? ' checked' : '') + '><span class="texto">' + contenido + '</span></label>';
+    let cuerpo = '';
+    if (modo === 'recetas') {
+      cuerpo = filas.map(({ x, l }) =>
+        '<section class="grupo"><h2 class="serif"><a href="' + enlace('receta', x.id) + '">' + esc(l.r.titulo) + '</a></h2>' +
+        '<ul class="items">' + l.lineas.map((li) => caja('r:' + x.id + ':' + li.k, esc(li.texto)) + '</li>').join('') + '</ul></section>').join('') +
+        (d.extra.length ? '<section class="grupo"><h2 class="serif">Otras cosas</h2><ul class="items">' +
+          d.extra.map((t, i) => caja('e:' + t, esc(t)) + '<button type="button" class="quitar-extra" data-i="' + i + '" aria-label="Quitar ' + esc(t) + '">×</button></li>').join('') + '</ul></section>' : '');
+    } else {
+      const m = listaMercadona();
+      const fila = (p) => caja('m:' + p.nombre,
+        '<span class="prod">' + esc(p.nombre) + '</span>' + (p.total ? ' <span class="total">' + esc(p.total) + '</span>' : '') +
+        '<span class="det">' + p.usos.map((u) => esc([p.usos.length === 1 && p.total ? '' : u.cant.texto, u.receta || 'añadido por ti'].filter(Boolean).join(' · '))).join('<br>') + '</span>') +
+        '<a class="buscar" href="' + esc(urlMercadona(p.buscar)) + '" target="_blank" rel="noopener" aria-label="Buscar ' + esc(p.nombre) + ' en Mercadona">Buscar</a></li>';
+      cuerpo = '<p class="small muted ayuda">Todo junto y ordenado por las secciones de Mercadona. Si un ingrediente sale en varias recetas, se suma. «Buscar» lo abre en la web de Mercadona.</p>' +
+        m.secciones.map((s) => '<section class="grupo"><h2 class="caps">' + esc(s.s) + '</h2><ul class="items">' + s.items.map(fila).join('') + '</ul></section>').join('') +
+        (m.basicos.length ? '<section class="grupo basicos"><h2 class="caps">Lo básico: mira si te falta</h2><ul class="items">' + m.basicos.map(fila).join('') + '</ul></section>' : '');
+    }
+    $app.innerHTML =
+      '<div class="compra">' +
+        '<p class="caps volver"><a href="#inicio">← Índice</a></p>' +
+        '<h1 class="serif">Lista de la compra</h1>' +
+        (vacia
+          ? '<p class="vacia">Todavía no hay nada. Abre una receta, elige para cuántas personas y pulsa <b>«Añadir a la lista de la compra»</b>.</p>' +
+            '<p><a class="btn" href="#inicio">Ver las recetas</a></p>'
+          : '<div class="pestanas" role="tablist" aria-label="Tipo de lista">' +
+              '<button type="button" role="tab" data-modo="recetas" aria-selected="' + (modo === 'recetas') + '">Por recetas</button>' +
+              '<button type="button" role="tab" data-modo="mercadona" aria-selected="' + (modo === 'mercadona') + '">Para Mercadona</button>' +
+            '</div>' +
+            (filas.length ? '<div class="en-lista">' + filas.map(({ x, l }) =>
+              '<div class="chip-receta"><span class="t">' + esc(l.r.titulo) + '</span>' +
+              (l.base ? '<span class="personas mini" role="group" aria-label="Personas para ' + esc(l.r.titulo) + '">' +
+                '<button type="button" data-id="' + esc(x.id) + '" data-d="-1" aria-label="Menos personas"' + (x.personas <= 1 ? ' disabled' : '') + '>−</button>' +
+                '<output>' + x.personas + ' pers.</output>' +
+                '<button type="button" data-id="' + esc(x.id) + '" data-d="1" aria-label="Más personas"' + (x.personas >= 40 ? ' disabled' : '') + '>+</button></span>' : '') +
+              '<button type="button" class="quitar" data-quitar="' + esc(x.id) + '" aria-label="Quitar ' + esc(l.r.titulo) + ' de la lista">×</button></div>').join('') + '</div>' : '') +
+            cuerpo) +
+        '<form class="extra" id="f-extra"><input class="input" id="extra-t" maxlength="120" placeholder="Añadir algo más (por ejemplo, papel de cocina)" aria-label="Añadir algo más a la lista"><button class="btn" type="submit">Añadir</button></form>' +
+        (vacia ? '' : '<div class="form-actions acciones-compra">' +
+          '<button type="button" class="btn solid" id="compartir-lista">' + ICONO_COMPARTIR + 'Compartir la lista</button>' +
+          '<button type="button" class="btn" id="desmarcar">Desmarcar todo</button>' +
+          '<button type="button" class="btn quiet" id="vaciar">Vaciar la lista</button></div>' +
+          '<p class="small muted">La lista se guarda en este móvil u ordenador. Lo que vas tachando no se comparte.</p>') +
+      '</div>';
+
+    const $c = $app.querySelector('.compra');
+    $c.addEventListener('change', (e) => {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (!k) return;
+      compra.marcar(k, e.target.checked);
+      e.target.closest('.item').classList.toggle('hecho', e.target.checked);
+    });
+    $c.addEventListener('click', async (e) => {
+      const t = e.target.closest('[data-modo]');
+      if (t) { compra.modo(t.dataset.modo); vistaCompra(); return; }
+      const p = e.target.closest('[data-d][data-id]');
+      if (p) {
+        const x = compra.datos().recetas.find((y) => y.id === p.dataset.id);
+        if (x) { compra.poner(x.id, Math.min(40, Math.max(1, x.personas + +p.dataset.d))); vistaCompra(); }
+        const igual = $app.querySelector('[data-id="' + p.dataset.id + '"][data-d="' + p.dataset.d + '"]');
+        if (igual && !igual.disabled) igual.focus();
+        return;
+      }
+      const q = e.target.closest('[data-quitar]');
+      if (q) { compra.quitar(q.dataset.quitar); vistaCompra(); return; }
+      const qe = e.target.closest('.quitar-extra');
+      if (qe) { compra.quitarExtra(+qe.dataset.i); vistaCompra(); return; }
+      if (e.target.closest('#desmarcar')) { compra.limpiarHechos(); vistaCompra(); return; }
+      if (e.target.closest('#vaciar')) {
+        if (await preguntar('¿Vaciar la lista de la compra? Se quitan todas las recetas y lo que hayas añadido.', 'Vaciar', true)) { compra.vaciar(); vistaCompra(); }
+        return;
+      }
+      if (e.target.closest('#compartir-lista')) compartir('Lista de la compra', textoLista(), '');
+    });
+    document.getElementById('f-extra').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const i = document.getElementById('extra-t');
+      compra.anadir(i.value);
+      vistaCompra();
+      const n = document.getElementById('extra-t'); if (n) n.focus();
+    });
+  }
+
+  // La lista como texto para mandarla (solo lo que queda por comprar).
+  function textoLista() {
+    const d = compra.datos();
+    const out = [];
+    if (d.modo === 'mercadona') {
+      out.push('Lista de la compra para Mercadona');
+      const m = listaMercadona();
+      const linea = (p) => compra.hecho('m:' + p.nombre) ? null : '- ' + p.nombre + (p.total ? ': ' + p.total : '');
+      m.secciones.forEach((s) => { const ls = s.items.map(linea).filter(Boolean); if (ls.length) out.push('', s.s.toUpperCase(), ...ls); });
+      const bs = m.basicos.map(linea).filter(Boolean);
+      if (bs.length) out.push('', 'LO BÁSICO (MIRA SI TE FALTA)', ...bs);
+    } else {
+      out.push('Lista de la compra');
+      d.recetas.forEach((x) => {
+        const l = lineasDe(x); if (!l) return;
+        const ls = l.lineas.filter((li) => !compra.hecho('r:' + x.id + ':' + li.k)).map((li) => '- ' + li.texto);
+        if (ls.length) out.push('', l.r.titulo + (l.base ? ' (' + x.personas + ' personas)' : ''), ...ls);
+      });
+      const es = d.extra.filter((t) => !compra.hecho('e:' + t)).map((t) => '- ' + t);
+      if (es.length) out.push('', 'Otras cosas', ...es);
+    }
+    return out.join('\n');
+  }
+
+  /* ---------- el libro en PDF: portada, índice y una receta por página, como el libro ---------- */
+  const PDF_LIBRO = 'https://github.com/Perico3838/Recetas/releases/download/libro/recetas-de-cocina-familiares.pdf';
+  const OTRAS = 'Otras recetas';
+  const catDe = (r) => CATEGORIAS.includes(r.categoria) ? r.categoria : OTRAS;
+  function ordenLibro() {
+    const cats = CATEGORIAS.concat([OTRAS]);
+    return recetas.slice().sort((a, b) => cats.indexOf(catDe(a)) - cats.indexOf(catDe(b)) || sinTildes(a.titulo).localeCompare(sinTildes(b.titulo), 'es'));
+  }
+  function vistaLibro() {
+    document.title = 'El libro en PDF · Recetas de cocina familiares';
+    delete document.body.dataset.libroListo;
+    if (estado === 'cargando') { $app.innerHTML = '<div class="form-wrap"><p class="muted">Preparando el libro…</p></div>'; return; }
+    const lista = ordenLibro();
+    // Índice: las categorías y sus recetas, repartidas en páginas de tres columnas.
+    const lineas = [];
+    let cat = null;
+    lista.forEach((r) => { if (catDe(r) !== cat) { cat = catDe(r); lineas.push({ cat }); } lineas.push({ r }); });
+    const paginasIndice = [];
+    let actual = [], usadas = 0;
+    lineas.forEach((l, i) => {
+      const coste = l.cat ? 3 : 1;
+      const tope = paginasIndice.length ? 120 : 108;
+      // Una categoría no se queda sola al final de una página.
+      if (usadas + coste + (l.cat ? 1 : 0) > tope) { paginasIndice.push(actual); actual = []; usadas = 0; }
+      actual.push(l); usadas += coste;
+    });
+    if (actual.length) paginasIndice.push(actual);
+    const primera = 2 + paginasIndice.length;
+    const pag = new Map(lista.map((r, i) => [r.id, primera + i]));
+    const hoy = new Date();
+    $app.innerHTML =
+      '<div class="libro-barra form-wrap">' +
+        '<p class="caps volver"><a href="#inicio">← Índice</a></p>' +
+        '<h1 class="serif">El libro en PDF</h1>' +
+        '<p>Todas las recetas (' + lista.length + '), con portada e índice y una receta por página, como el libro.</p>' +
+        '<div class="form-actions">' +
+          '<a class="btn solid" href="' + PDF_LIBRO + '" target="_blank" rel="noopener">Descargar el PDF</a>' +
+          (enMarco || NATIVO ? '' : '<button class="btn" type="button" id="imprimir-libro">Imprimir o guardar como PDF</button>') +
+        '</div>' +
+        '<p class="small muted">El PDF se actualiza solo cada día con las recetas nuevas. «Imprimir» usa las recetas tal como están ahora mismo.</p>' +
+        '<p class="caps vista-previa">Vista previa</p>' +
+      '</div>' +
+      '<div class="libro" id="libro">' +
+        '<section class="hoja portada"><div class="portada-in">' +
+          '<h1 class="serif">Recetas de cocina<br>familiares</h1>' +
+          '<p class="caps">' + lista.length + ' recetas · ' + MESES[hoy.getMonth()] + ' de ' + hoy.getFullYear() + '</p>' +
+        '</div></section>' +
+        paginasIndice.map((p, n) =>
+          '<section class="hoja indice' + (n ? ' sigue' : '') + '">' + (n ? '' : '<h2 class="serif">Índice</h2>') +
+          '<div class="indice-cols">' + p.map((l) => l.cat
+            ? '<h3>' + esc(l.cat) + '</h3>'
+            : '<a class="ent" href="#pag-' + pag.get(l.r.id) + '"><span>' + esc(l.r.titulo) + '</span><span class="pn">' + pag.get(l.r.id) + '</span></a>').join('') +
+          '</div><span class="num">' + (2 + n) + '</span></section>').join('') +
+        lista.map((r) =>
+          '<section class="hoja receta" id="pag-' + pag.get(r.id) + '"><div class="spread">' +
+            '<div class="page">' + hojaHTML(r, {}) + '</div>' +
+            '<div class="page photo-page">' + fotosHTML(r) + '</div>' +
+          '</div><span class="num">' + pag.get(r.id) + '</span></section>').join('') +
+      '</div>';
+    const imp = document.getElementById('imprimir-libro');
+    if (imp) imp.addEventListener('click', () => window.print());
+    document.getElementById('libro').addEventListener('click', (e) => {
+      const a = e.target.closest('a.ent');
+      if (!a) return;
+      e.preventDefault();
+      const destino = document.getElementById(a.getAttribute('href').slice(1));
+      if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    ajustarLibro();
+  }
+  // En pantalla el libro se ve reducido para que quepa; al imprimir, a tamaño real.
+  function zoomLibro() {
+    const el = document.getElementById('libro');
+    if (el) el.style.setProperty('--z', Math.min(1, (document.documentElement.clientWidth - 24) / (273 * 96 / 25.4)).toFixed(3));
+  }
+  window.addEventListener('resize', zoomLibro);
+  // Las recetas muy largas llevan la letra un poco más pequeña, hasta que caben en su página.
+  async function ajustarLibro() {
+    const el = document.getElementById('libro');
+    if (!el) return;
+    zoomLibro();
+    try { await document.fonts.ready; } catch (e) {}
+    await Promise.all([...el.querySelectorAll('img')].map((i) => i.complete ? 0 : new Promise((ok) => { i.onload = i.onerror = ok; })));
+    if (document.getElementById('libro') !== el) return;
+    const sobra = (s) => s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1;
+    el.querySelectorAll('.hoja.receta .spread, .hoja.indice').forEach((s) => {
+      let fs = s.classList.contains('spread') ? 7.3 : 7.6;
+      while (sobra(s) && fs > 5.4) { fs -= 0.2; s.style.fontSize = fs.toFixed(1) + 'pt'; }
+    });
+    if (ruta().vista === 'libro') document.body.dataset.libroListo = '1';
+  }
+
+  function botonCompra(r) {
+    const x = compra.datos().recetas.find((y) => y.id === r.id);
+    const ahora = enCocina.id === r.id ? enCocina.personas : basePersonas(r);
+    if (x && x.personas === ahora) return '<span class="en-la-lista">' + ICONO_CESTA + 'En la lista de la compra' + (x.personas ? ' (' + x.personas + ' personas)' : '') + '</span> <a class="btn" href="#compra">Ver la lista</a>';
+    return '<button type="button" class="btn" id="a-compra">' + ICONO_CESTA + (x ? 'Cambiar en la lista a ' + ahora + ' personas' : 'Añadir a la lista de la compra') + '</button>' +
+      (x ? ' <a class="btn quiet" href="#compra">Ver la lista</a>' : '');
+  }
+
   function vistaReceta(id) {
     const r = recetas.find((x) => x.id === id);
     if (!r) {
@@ -779,12 +1245,20 @@
             (enMarco || NATIVO ? '' : '<button class="btn" id="imprimir" type="button">Imprimir</button>') +
             '<a class="btn quiet" href="' + enlace('editar', r.id) + '">Editar</a>' +
           '</div>' +
+          '<div class="recipe-actions compra-acciones" id="compra-acciones">' + botonCompra(r) +
+          '</div>' +
           (sello ? '<p class="stamp">' + esc(sello) + '</p>' : '') +
           (pendientes.has(r.id) ? '<p class="stamp">Hay un cambio de esta receta esperando a que lo aprueben.</p>' : '') +
           pasarPagina(r) +
         '</div>' +
         '<div class="page photo-page">' + fotosHTML(r) + '</div>' +
       '</div>';
+    document.getElementById('compra-acciones').addEventListener('click', (e) => {
+      if (!e.target.closest('#a-compra')) return;
+      compra.poner(r.id, enCocina.personas || basePersonas(r));
+      document.getElementById('compra-acciones').innerHTML = botonCompra(r);
+      const v = document.querySelector('#compra-acciones a'); if (v) v.focus();
+    });
     const comp = document.getElementById('compartir');
     if (comp) comp.addEventListener('click', () => compartirReceta(r));
     const imp = document.getElementById('imprimir');
@@ -800,6 +1274,7 @@
       if (n) {
         enCocina.personas = Math.min(40, Math.max(1, enCocina.personas + +n.dataset.d));
         pintar();
+        document.getElementById('compra-acciones').innerHTML = botonCompra(r);
         const igual = $h.querySelector('.paso-n[data-d="' + n.dataset.d + '"]');
         if (igual && !igual.disabled) igual.focus();
         return;
@@ -807,6 +1282,7 @@
       if (e.target.closest('.restablecer')) {
         enCocina.personas = basePersonas(r);
         pintar();
+        document.getElementById('compra-acciones').innerHTML = botonCompra(r);
         const mas = $h.querySelector('.paso-n[data-d="1"]');
         if (mas) mas.focus();
         return;
@@ -1627,7 +2103,7 @@
   })();
 
   // Para pruebas desde la consola.
-  window.__recetas = { ordenarTexto, conTiempos, adivinarCategoria };
+  window.__recetas = { ordenarTexto, conTiempos, adivinarCategoria, clasificar, cantidadDe, listaMercadona, estado: () => estado };
 
   cargar();
 })();

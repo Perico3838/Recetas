@@ -399,16 +399,113 @@ footer.foot { padding: 30px var(--pad) 40px; display: flex; justify-content: spa
   .photos img + img, .photos img:has(+ img) { max-height: 88mm; width: auto; max-width: 100%; }
   .spread.larga { font-size: 6.8pt; }
 }
+
+/* ---------- Lista de la compra ---------- */
+.btn-compra { gap: 6px; }
+.btn-compra .cuenta { background: var(--ink); color: var(--paper); font-size: 11px; line-height: 1; min-width: 18px; padding: 3px 5px; text-align: center; border-radius: 9px; }
+.btn .cuenta[hidden] { display: none; }
+.compra { padding: 36px var(--pad) 80px; max-width: 760px; }
+.compra > h1 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 18px; line-height: 1; }
+.volver { margin: 0 0 18px; } .volver a { text-decoration: none; }
+.compra .vacia { font-size: 17px; max-width: 34em; }
+.pestanas { display: flex; border: 1px solid var(--ink); width: fit-content; max-width: 100%; margin: 0 0 18px; }
+.pestanas button { border: 0; background: var(--paper); padding: 10px 16px; cursor: pointer; font-weight: 500; }
+.pestanas button + button { border-left: 1px solid var(--ink); }
+.pestanas button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.en-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip-receta { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #cfcfcf; padding: 4px 4px 4px 12px; font-size: 14px; max-width: 100%; }
+.chip-receta .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 15em; }
+.personas.mini { display: inline-flex; align-items: center; border: 1px solid #cfcfcf; }
+.personas.mini button { border: 0; background: none; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+.personas.mini button:disabled { opacity: .35; cursor: default; }
+.personas.mini output { font-size: 13px; min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.chip-receta .quitar { border: 0; background: none; font-size: 20px; width: 32px; height: 32px; cursor: pointer; line-height: 1; }
+.compra .grupo { margin-top: 26px; }
+.compra .grupo h2.serif { font-size: 22px; margin: 0 0 6px; border-top: 1px solid var(--rule); padding-top: 12px; line-height: 1.15; }
+.compra .grupo h2.serif a { text-decoration: none; }
+.compra .grupo h2.caps { margin: 0 0 4px; border-top: 1px solid var(--rule); padding-top: 12px; font-size: 11.5px; }
+.compra .ayuda { margin: 18px 0 0; max-width: 40em; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px solid #ececec; }
+.item label { flex: 1; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.item input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
+.item .texto { flex: 1; }
+.item .prod { font-weight: 600; }
+.item .total { font-variant-numeric: tabular-nums; }
+.item .det { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.item.hecho .texto { text-decoration: line-through; color: #a0a0a0; }
+.item.hecho .det { text-decoration: none; }
+.item .buscar { align-self: center; font-size: 13px; padding: 6px 10px; border: 1px solid #cfcfcf; text-decoration: none; white-space: nowrap; }
+.item .buscar:hover { border-color: var(--ink); }
+.item .quitar-extra { align-self: center; border: 0; background: none; font-size: 20px; width: 34px; height: 34px; cursor: pointer; }
+.basicos .item .prod { font-weight: 500; }
+.compra .extra { display: flex; gap: 8px; margin-top: 26px; }
+.compra .extra .input { flex: 1; min-width: 0; }
+.acciones-compra { margin-top: 22px; }
+.acciones-compra .btn svg { flex: none; }
+.compra-acciones { margin-top: 12px; align-items: center; }
+.en-la-lista { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+.caja.compartir textarea.input { font-size: 13px; resize: none; }
+#btn-nueva { white-space: nowrap; }
+@media (max-width: 600px) {
+  .bar nav { gap: 8px; }
+  .bar nav .btn { padding-inline: 12px; }
+  .btn-compra .txt { display: none; }
+  .btn-compra { padding-inline: 10px; }
+  .pestanas { width: 100%; } .pestanas button { flex: 1; }
+}
+
+/* ---------- El libro en PDF: hojas A4 apaisadas, iguales en pantalla y al imprimir ---------- */
+.libro-barra { padding-bottom: 6px; max-width: 760px; }
+.libro-barra .vista-previa { margin: 28px 0 0; }
+.libro { --z: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 14px 12px 60px; background: var(--soft); }
+.libro .hoja { zoom: var(--z); width: 273mm; height: 189mm; background: #fff; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  font-size: 7.3pt; line-height: 1.4; flex: none; }
+.libro .hoja .num { position: absolute; right: 8mm; bottom: 0; font-size: 7pt; color: var(--muted); font-variant-numeric: tabular-nums; }
+.libro .portada-in { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 16mm; }
+.libro .portada h1 { font-size: 50pt; line-height: 1.02; margin: 0; }
+.libro .portada .caps { font-size: 8pt; }
+.libro .indice { padding: 0 8mm; }
+.libro .indice h2 { font-size: 24pt; margin: 0 0 7mm; border-top: 1px solid var(--rule); padding-top: 5mm; line-height: 1; }
+.libro .indice-cols { column-count: 3; column-gap: 12mm; column-fill: auto; height: calc(100% - 26mm); }
+.libro .indice.sigue .indice-cols { height: calc(100% - 12mm); padding-top: 6mm; }
+.libro .indice h3 { font: 600 6.6pt/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; margin: 4mm 0 1.6mm; break-after: avoid; }
+.libro .indice h3:first-child { margin-top: 0; }
+.libro .ent { display: flex; gap: 3mm; text-decoration: none; break-inside: avoid; padding: .35mm 0; }
+.libro .ent span:first-child { flex: 1; }
+.libro .ent .pn { font-variant-numeric: tabular-nums; }
+.libro .spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; height: calc(100% - 5mm); overflow: hidden; }
+.libro .spread .page { padding: 0 8mm; border: 0; }
+.libro .spread .page + .page { border-left: 1px solid var(--rule); border-top: 0; }
+.libro .spread .page.photo-page { order: 0; }
+.libro .sheet { max-width: none; }
+.libro .sheet h1 { font-size: 16pt; margin-top: 4mm; min-height: 2.2em; }
+.libro .prep .intro + ol, .libro .prep .intro + .nota { margin-top: 1.4em; }
+.libro .cols { min-height: 135mm; grid-template-columns: 36% 1fr; margin-top: 8mm; }
+.libro .cols > div { padding-top: 4mm; padding-bottom: 4mm; }
+.libro .cols .ing { border-right: 1px solid var(--rule); border-bottom: 0; padding-right: 12px; }
+.libro .cols .prep { padding-left: 14px; }
+.libro .photos { max-width: none; }
+.libro .photos img { max-height: 120mm; object-fit: contain; }
+.libro .photos img + img, .libro .photos img:has(+ img) { max-height: 88mm; width: auto; max-width: 100%; }
+.libro .nophoto { display: none; }
+@media print {
+  .libro-barra, .compra .extra, .acciones-compra, .item .buscar { display: none !important; }
+  body.vista-libro { padding: 0; }
+  .libro { display: block; padding: 0; background: none; }
+  .libro .hoja { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; }
+  .libro .hoja:last-child { break-after: auto; }
+}
 </style>
 </head>
 <body>
 <header class="bar" id="bar">
   <a class="brand" href="#inicio">Recetas de cocina familiares</a>
-  <nav><a class="btn solid" href="#nueva" id="btn-nueva">+ Añadir receta</a></nav>
+  <nav><a class="btn btn-compra" href="#compra" aria-label="Lista de la compra" title="Lista de la compra"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="txt">Lista</span><span class="cuenta" id="cuenta-compra" hidden></span></a><a class="btn solid" href="#nueva" id="btn-nueva">+ Añadir receta</a></nav>
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="foot small muted"><span>Recetas de cocina familiares</span><span id="modo"></span></footer>
-<script src="config.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

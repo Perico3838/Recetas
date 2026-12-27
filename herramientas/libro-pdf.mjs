@@ -1,9 +1,9 @@
 // Genera el libro en PDF con todas las recetas (portada, índice y una receta por página).
-// Uso: node libro-pdf.mjs <dirección de la web nueva> <archivo.pdf>
+// Uso: node libro-pdf.mjs <dirección de la web> <archivo.pdf>
 // Lo usa el flujo .github/workflows/libro-pdf.yml cada día y cuando cambia la web.
 import { chromium } from 'playwright';
 
-const url = process.argv[2] || 'http://localhost:8080/nueva/';
+const url = process.argv[2] || 'http://localhost:8080/';
 const salida = process.argv[3] || 'recetas-de-cocina-familiares.pdf';
 
 const navegador = await chromium.launch();

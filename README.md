@@ -93,10 +93,7 @@ así que se ven sin internet. Las recetas nuevas se descargan solas cuando hay c
   (Settings → Secrets and variables → Actions). **No borres ese secreto ni `firma.enc`**: sin ellos, para actualizar habría que desinstalar la app.
 - Cómo se construye: `.github/workflows/app-android.yml` (Capacitor). Para construirla a mano: en GitHub → Actions → «App de Android» → Run workflow.
 
-## Web nueva (con lista de la compra y libro en PDF)
-
-En https://perico3838.github.io/Recetas/nueva/ hay una copia idéntica de la web, con las mismas recetas
-(usa la misma base de datos: lo que se añade en una sale en la otra), y dos cosas más:
+## Lista de la compra y libro en PDF
 
 - **Lista de la compra.** En cada receta, «Añadir a la lista de la compra» (con las personas que tengas puestas).
   El carrito de arriba lleva a la lista, que tiene dos pestañas:
@@ -108,12 +105,10 @@ En https://perico3838.github.io/Recetas/nueva/ hay una copia idéntica de la web
   - La lista se guarda en cada móvil u ordenador.
 - **Libro en PDF.** Botón «Libro en PDF» en el índice: portada, índice con páginas y una receta por página, como el libro.
   - «Descargar el PDF» baja `recetas-de-cocina-familiares.pdf`, que GitHub rehace solo cada noche (y cada vez que cambia
-    `nueva/`), con las recetas añadidas. Lo hace `.github/workflows/libro-pdf.yml` con `nueva/herramientas/libro-pdf.mjs`
+    la web), con las recetas añadidas. Lo hace `.github/workflows/libro-pdf.yml` con `herramientas/libro-pdf.mjs`
     y queda en https://github.com/Perico3838/Recetas/releases/download/libro/recetas-de-cocina-familiares.pdf
   - «Imprimir o guardar como PDF» lo hace al momento desde el navegador.
   - GitHub para las tareas de cada noche si el repositorio pasa 60 días sin cambios; se vuelven a activar en Actions → Libro en PDF.
-
-La web y la app de antes no cambian. Si te gusta la nueva, se puede poner en lugar de la de antes.
 
 ## Cambiar cosas más adelante
 
